@@ -12,6 +12,7 @@
 
 import argparse
 import json
+import textwrap
 from pathlib import Path
 
 import matplotlib
@@ -93,6 +94,17 @@ def png_to_axes(ax, png_bytes):
     ax.axis("off")
 
 
+# 그림은 본문에서 폭 17 cm(6.69 인치)로 줄여 들어간다. 그림을 넓게 그릴수록
+# 글자는 그만큼 작게 찍힌다. 12 인치로 그리면 7 pt 가 본문에서 3.9 pt 가 되어
+# 읽을 수 없다. 그래서 글자 크기를 그림 폭에서 거꾸로 계산한다.
+DISPLAY_W_IN = 6.69
+
+
+def pt(fig_w_in, want_pt):
+    """본문에서 want_pt 로 보이게 하려면 그림 안에서 몇 pt 여야 하는가."""
+    return round(want_pt * fig_w_in / DISPLAY_W_IN, 1)
+
+
 def figure_route(res_dir, names, out_path):
     """경로 그림. 각 단계를 반응물 + 반응물 -> 생성물로 그린다."""
     steps = json.loads((res_dir / "raw" / "route_reactions.json").read_text(encoding="utf-8"))
@@ -102,9 +114,15 @@ def figure_route(res_dir, names, out_path):
         left, right = s["forward_reaction_smiles"].split(">>")
         rows.append((left.split("."), right, s))
 
+    # 그림은 본문에서 폭 17 cm(약 6.7인치)로 줄여 들어간다. 그림을 넓게
+    # 그릴수록 글자는 그만큼 작게 찍힌다. 15인치로 그리면 9 pt 가 본문에서
+    # 4 pt 가 된다 — 읽을 수 없다. 그래서 폭을 좁히고 글자를 키운다.
+    #   본문에 찍히는 크기 = fontsize x 6.7 / (그림 폭, 인치)
     n_cols = max(len(r[0]) * 2 for r in rows) + 1
+    fig_w = 2.3 * n_cols
+    name_pt = pt(fig_w, 7.2)
     fig, axes = plt.subplots(
-        len(rows), n_cols, figsize=(3.0 * n_cols, 3.1 * len(rows)), dpi=200
+        len(rows), n_cols, figsize=(fig_w, 2.5 * len(rows)), dpi=200
     )
     if len(rows) == 1:
         axes = [axes]
@@ -117,23 +135,23 @@ def figure_route(res_dir, names, out_path):
         for i, smi in enumerate(reactants):
             png_to_axes(row[col], draw_molecule(smi))
             label = names.get(smi, {}).get("ko", "")
-            row[col].set_title(label, fontsize=9, color=INK, pad=2)
+            row[col].set_title(label, fontsize=name_pt, color=INK, pad=3)
             col += 1
             if i < len(reactants) - 1:
                 row[col].text(0.5, 0.5, "+", ha="center", va="center",
-                              fontsize=20, color=MUTED)
+                              fontsize=name_pt * 2.2, color=MUTED)
                 col += 1
         row[col].text(0.5, 0.56, "→", ha="center", va="center",
-                      fontsize=26, color=ACCENT)
-        row[col].text(0.5, 0.30, f"{step['forward_step']}단계",
-                      ha="center", va="center", fontsize=9, color=MUTED)
+                      fontsize=name_pt * 2.8, color=ACCENT)
+        row[col].text(0.5, 0.28, f"{step['forward_step']}단계",
+                      ha="center", va="center", fontsize=name_pt, color=MUTED)
         col += 1
         png_to_axes(row[col], draw_molecule(product))
         row[col].set_title(names.get(product, {}).get("ko", ""),
-                           fontsize=9, color=INK, pad=2)
-
-    fig.suptitle("그림 1. 예측된 합성 경로", fontsize=13, color=INK, y=0.99)
-    fig.tight_layout(rect=(0, 0, 1, 0.96))
+                           fontsize=name_pt, color=INK, pad=3)
+    # 그림 안에 제목을 넣지 않는다. 보고서가 그림 바로 아래에
+    # 같은 번호의 설명을 달기 때문에 제목이 두 번 보이게 된다.
+    fig.tight_layout()
     fig.savefig(out_path, bbox_inches="tight", facecolor="white")
     plt.close(fig)
     print(f"  {out_path.name}")
@@ -173,8 +191,10 @@ def figure_conditions(res_dir, names_table, out_path):
          "2단계 · Buchwald–Hartwig 커플링"),
     ]
 
-    fig, axes = plt.subplots(2, 2, figsize=(12, 7), dpi=200)
-    fig.suptitle("그림 2. 두 조건 모델의 상위 후보", fontsize=13, color=INK)
+    fw = 11.0
+    fig, axes = plt.subplots(2, 2, figsize=(fw, 5.4), dpi=200)
+    # 그림 안에 제목을 넣지 않는다. 보고서가 그림 바로 아래에
+    # 같은 번호의 설명을 달기 때문에 제목이 두 번 보이게 된다.
 
     for r, (key, rxn, title) in enumerate(steps):
         # 왼쪽: ASKCOS
@@ -186,14 +206,15 @@ def figure_conditions(res_dir, names_table, out_path):
                      for a in c["agents"] if not a.get("role")]
             temp = c.get("temperature")
             tc = f"{temp - 273.15:.0f} °C" if temp else "온도 없음"
-            labels.append(f"{i}위 · {tc}\n{' + '.join(parts) if parts else '(추가 성분 없음)'}")
+            joined = " + ".join(parts) if parts else "(추가 성분 없음)"
+            labels.append(f"{i}위 · {tc}\n" + "\n".join(textwrap.wrap(joined, 17)))
             scores.append(c["score"])
         y = range(len(scores))[::-1]
-        ax.barh(list(y), scores, color=ACCENT, height=0.5)
+        ax.barh(list(y), scores, color=ACCENT, height=0.62)
         ax.set_yticks(list(y))
-        ax.set_yticklabels(labels, fontsize=7)
-        ax.set_xlabel("ASKCOS score (시약 확률의 곱)", fontsize=8)
-        ax.set_title(f"ASKCOS · {title}", fontsize=10, color=INK)
+        ax.set_yticklabels(labels, fontsize=pt(fw, 6.4))
+        ax.set_xlabel("ASKCOS score (시약 확률의 곱)", fontsize=pt(fw, 6.8))
+        ax.set_title(f"ASKCOS · {title}", fontsize=pt(fw, 7.8), color=INK)
         ax.spines[["top", "right"]].set_visible(False)
 
         # 오른쪽: Parrot
@@ -207,21 +228,22 @@ def figure_conditions(res_dir, names_table, out_path):
             slots = [pretty(c[k], names_table)
                      for k in ("catalyst1", "solvent1", "solvent2", "reagent1", "reagent2")
                      if c[k]]
-            labels.append(f"{c['top_k']}\n{' + '.join(slots) if slots else '(모든 칸이 빔)'}")
+            joined = " + ".join(slots) if slots else "(모든 칸이 빔)"
+            labels.append(f"{c['top_k']}\n" + "\n".join(textwrap.wrap(joined, 17)))
             scores.append(c["score"])
         y = range(len(scores))[::-1]
-        ax.barh(list(y), scores, color=WARN, height=0.5)
+        ax.barh(list(y), scores, color=WARN, height=0.62)
         ax.set_yticks(list(y))
-        ax.set_yticklabels(labels, fontsize=7)
-        ax.set_xlabel("Parrot score (빔서치 순위 점수, 음수)", fontsize=8)
-        ax.set_title(f"Parrot · {title}", fontsize=10, color=INK)
+        ax.set_yticklabels(labels, fontsize=pt(fw, 6.4))
+        ax.set_xlabel("Parrot score (빔서치 순위 점수, 음수)", fontsize=pt(fw, 6.8))
+        ax.set_title(f"Parrot · {title}", fontsize=pt(fw, 7.8), color=INK)
         ax.spines[["top", "right"]].set_visible(False)
 
     fig.text(0.5, 0.005,
              "두 점수는 정의가 달라 서로 비교하지 않는다. "
              "ASKCOS는 시약 확률의 곱이고, Parrot은 빔서치 순위 점수다.",
-             ha="center", fontsize=8, color=MUTED)
-    fig.tight_layout(rect=(0, 0.03, 1, 0.95))
+             ha="center", fontsize=pt(fw, 6.6), color=MUTED)
+    fig.tight_layout(rect=(0, 0.03, 1, 1))
     fig.savefig(out_path, bbox_inches="tight", facecolor="white")
     plt.close(fig)
     print(f"  {out_path.name}")
@@ -232,8 +254,10 @@ def figure_yields(res_dir, out_path):
     drfp = json.loads((res_dir / "raw" / "drfp_yield.json").read_text(encoding="utf-8"))
     ybert = json.loads((res_dir / "raw" / "yieldbert_yield.json").read_text(encoding="utf-8"))
 
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12, 4.6), dpi=200)
-    fig.suptitle("그림 3. 산출율 모델의 적용 범위와 예측", fontsize=13, color=INK)
+    fw = 11.0
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(fw, 4.4), dpi=200)
+    # 그림 안에 제목을 넣지 않는다. 보고서가 그림 바로 아래에
+    # 같은 번호의 설명을 달기 때문에 제목이 두 번 보이게 된다.
 
     # 왼쪽: 범위 안 성능 비교
     models = ["Yield-BERT", "DRFP + 랜덤포레스트"]
@@ -242,12 +266,12 @@ def figure_yields(res_dir, out_path):
     x = range(len(models))
     bars = ax1.bar(list(x), maes, color=[ACCENT, WARN], width=0.45)
     ax1.set_xticks(list(x))
-    ax1.set_xticklabels(models, fontsize=9)
-    ax1.set_ylabel("평균절대오차 (%포인트)", fontsize=9)
-    ax1.set_title("학습 범위 안에서의 정확도", fontsize=10, color=INK)
+    ax1.set_xticklabels(models, fontsize=pt(fw, 6.7))
+    ax1.set_ylabel("평균절대오차 (%포인트)", fontsize=pt(fw, 6.7))
+    ax1.set_title("학습 범위 안에서의 정확도", fontsize=pt(fw, 7.4), color=INK)
     for b, mae, r2 in zip(bars, maes, r2s):
         ax1.text(b.get_x() + b.get_width() / 2, b.get_height() + 0.6,
-                 f"{mae:.2f} %p\nR² {r2:.3f}", ha="center", fontsize=8, color=INK)
+                 f"{mae:.2f} %p\nR² {r2:.3f}", ha="center", fontsize=pt(fw, 5.9), color=INK)
     ax1.set_ylim(0, max(maes) * 1.35)
     ax1.spines[["top", "right"]].set_visible(False)
 
@@ -260,30 +284,30 @@ def figure_yields(res_dir, out_path):
     ax2.set_xlim(0, 100)
     ax2.set_ylim(0, 2)
     ax2.set_yticks([1.35, 0.6])
-    ax2.set_yticklabels(["Yield-BERT", "DRFP +\n랜덤포레스트"], fontsize=9)
-    ax2.set_xlabel("산출율 (%)", fontsize=9)
-    ax2.set_title("표적 2단계에 대한 판정", fontsize=10, color=INK)
+    ax2.set_yticklabels(["Yield-BERT", "DRFP +\n랜덤포레스트"], fontsize=pt(fw, 6.7))
+    ax2.set_xlabel("산출율 (%)", fontsize=pt(fw, 6.7))
+    ax2.set_title("표적 2단계에 대한 판정", fontsize=pt(fw, 7.4), color=INK)
     ax2.spines[["top", "right", "left"]].set_visible(False)
     ax2.tick_params(axis="y", length=0)
 
     # Yield-BERT: 적용 불가. 값을 찍지 않고 띠만 회색으로 둔다.
     ax2.add_patch(plt.Rectangle((0, 1.18), 100, 0.34, color=LIGHT))
     ax2.text(50, 1.35, "적용 불가 — 학습 아민이 4-메틸아닐린으로 고정",
-             ha="center", va="center", fontsize=8.5, color=WARN)
+             ha="center", va="center", fontsize=pt(fw, 6.3), color=WARN)
     ax2.text(50, 1.02, "정확하지만 쓸 수 없다", ha="center", va="center",
-             fontsize=8, color=MUTED, style="italic")
+             fontsize=pt(fw, 5.9), color=MUTED, style="italic")
 
     # DRFP: 예측값과 나무들의 흩어짐을 함께 보인다.
     ax2.add_patch(plt.Rectangle((lo, 0.45), hi - lo, 0.3, color=ACCENT, alpha=0.25))
     ax2.plot([pred, pred], [0.42, 0.78], color=ACCENT, lw=2.5)
-    ax2.text(pred, 0.86, f"{pred:.1f} %", ha="center", fontsize=9,
+    ax2.text(pred, 0.86, f"{pred:.1f} %", ha="center", fontsize=pt(fw, 6.7),
              color=ACCENT, weight="bold")
     ax2.text(hi + 2, 0.6, f"±{std:.1f} %포인트\n(나무 1000그루의 표준편차)",
-             va="center", fontsize=7.5, color=MUTED)
+             va="center", fontsize=pt(fw, 5.5), color=MUTED)
     ax2.text(50, 0.18, "쓸 수 있지만 정확하지 않다", ha="center", va="center",
-             fontsize=8, color=MUTED, style="italic")
+             fontsize=pt(fw, 5.9), color=MUTED, style="italic")
 
-    fig.tight_layout(rect=(0, 0, 1, 0.92))
+    fig.tight_layout()
     fig.savefig(out_path, bbox_inches="tight", facecolor="white")
     plt.close(fig)
     print(f"  {out_path.name}")
@@ -302,7 +326,8 @@ def figure_extra(res_dir, out_path):
         print("  (가산점 분석 결과가 없어 건너뜀)")
         return
 
-    fig, axes = plt.subplots(1, 3, figsize=(15.5, 5.2))
+    fw = 12.0
+    fig, axes = plt.subplots(1, 3, figsize=(fw, 4.4))
 
     # --- 왼쪽: 온도와 상태 ------------------------------------------------
     # 피페라진은 2단계에만 들어가므로 2단계 후보만 보인다.
@@ -318,17 +343,19 @@ def figure_extra(res_dir, out_path):
     ax.barh(y, values, color=WARN, height=0.55, zorder=2)
     ax.axvline(mp, color=INK, linestyle="--", linewidth=1.4, zorder=3)
     ax.set_yticks(y)
-    ax.set_yticklabels(labels, fontsize=9.5)
+    ax.set_yticklabels(labels, fontsize=pt(fw, 7.0))
     ax.invert_yaxis()
     ax.set_xlim(0, 150)
     ax.set_ylim(len(values) - 0.3, -1.25)
-    ax.set_xlabel("ASKCOS가 2단계에 제시한 온도 (°C)", fontsize=9)
-    ax.set_title("가. 추천 온도에서 피페라진은 고체다", fontsize=10.5, color=INK)
+    ax.set_xlabel("ASKCOS가 2단계에 제시한 온도 (°C)", fontsize=pt(fw, 6.7))
+    ax.set_title("가. 추천 온도에서 피페라진은 고체다", fontsize=pt(fw, 7.8), color=INK)
     for i, v in enumerate(values):
-        ax.text(v + 2, i, f"{v:.1f}", va="center", fontsize=9, color=MUTED)
-    ax.text(mp + 3, -1.05, f"피페라진 녹는점\n{mp} °C (실험값)",
-            fontsize=8.5, color=INK, va="top", ha="left")
-    ax.text(95, -1.05, "통상 범위\n80~110 °C", fontsize=8.5, color=ACCENT,
+        ax.text(v + 2, i, f"{v:.1f}", va="center", fontsize=pt(fw, 6.7), color=MUTED)
+    # 두 설명을 같은 자리에 두면 글자가 겹친다. 녹는점은 오른쪽 끝에 붙여
+    # 칸 밖으로 넘치지 않게 하고, 통상 범위는 그 아래 띠 안에 둔다.
+    ax.text(148, -1.18, f"피페라진 녹는점\n{mp} °C (실험값)",
+            fontsize=pt(fw, 6.3), color=INK, va="top", ha="right")
+    ax.text(95, -0.42, "통상 범위\n80~110 °C", fontsize=pt(fw, 6.3), color=ACCENT,
             va="top", ha="center")
     ax.spines[["top", "right"]].set_visible(False)
 
@@ -352,16 +379,16 @@ def figure_extra(res_dir, out_path):
         ax.plot([pka], [0], "o", color=color, markersize=11, zorder=3)
         ax.annotate(label, (pka, 0), xytext=(pka, 0.30 * side),
                     ha="center", va="bottom" if side > 0 else "top",
-                    fontsize=8.4, color=INK,
+                    fontsize=pt(fw, 6.2), color=INK,
                     arrowprops=dict(arrowstyle="-", color=MUTED, linewidth=0.8))
     ax.annotate("", xy=(3.0, 0.82), xytext=(19.0, 0.82),
                 arrowprops=dict(arrowstyle="<-", color=MUTED, linewidth=1.1))
     ax.text(11, 0.88, "오른쪽일수록 센 염기", ha="center",
-            fontsize=8.4, color=MUTED)
+            fontsize=pt(fw, 6.2), color=MUTED)
     ax.set_yticks([])
-    ax.set_xlabel("pKa (작을수록 센 산)", fontsize=9)
+    ax.set_xlabel("pKa (작을수록 센 산)", fontsize=pt(fw, 6.7))
     ax.set_title("나. 추천된 염기는 싸이올의 수소를 뗄 수 있다",
-                 fontsize=10.5, color=INK)
+                 fontsize=pt(fw, 7.8), color=INK)
     ax.spines[["top", "right", "left"]].set_visible(False)
 
     # --- 오른쪽: 접근성 ---------------------------------------------------
@@ -379,22 +406,19 @@ def figure_extra(res_dir, out_path):
     bars = ax.bar(range(len(order)), vals, color=cols, width=0.55,
                   edgecolor=INK, linewidth=0.6)
     ax.set_xticks(range(len(order)))
-    ax.set_xticklabels([short[k] for k in order], fontsize=9)
-    ax.set_ylabel("가로막는 원자 수 (개)", fontsize=9)
+    ax.set_xticklabels([short[k] for k in order], fontsize=pt(fw, 6.7))
+    ax.set_ylabel("가로막는 원자 수 (개)", fontsize=pt(fw, 6.7))
     ax.set_ylim(0, max(vals) * 1.55 + 0.5)
     ax.set_title("다. 중간체의 C–Br 자리만 가려져 있다",
-                 fontsize=10.5, color=INK)
+                 fontsize=pt(fw, 7.8), color=INK)
     for bar, v, k in zip(bars, vals, order):
         d = acc[k]["perpendicular_to_ring"]["mean_nearest_distance_A"]
         ax.text(bar.get_x() + bar.get_width() / 2, v + 0.12,
                 f"{v:.2f}개\n가장 가까운 원자 {d:.2f} Å",
-                ha="center", fontsize=8.2, color=INK)
+                ha="center", fontsize=pt(fw, 6.1), color=INK)
     ax.spines[["top", "right"]].set_visible(False)
-
-    fig.suptitle(
-        "그림 4. 가산점 분석 — 상태·염기·접근성",
-        fontsize=12, color=INK, y=0.99,
-    )
+    # 그림 안에 제목을 넣지 않는다. 보고서가 그림 바로 아래에
+    # 같은 번호의 설명을 달기 때문에 제목이 두 번 보이게 된다.
     # 형태 개수는 분자마다 다르다. 지어내지 말고 실제로 쓴 개수를 적는다.
     used = sorted({acc[k]["conformers_used"] for k in acc})
     used_text = (
@@ -405,8 +429,8 @@ def figure_extra(res_dir, out_path):
              "가: EPI Suite MPBPWIN v1.44  ·  "
              f"나: {base['method']['program']} PM6, 탈양성자화 에너지는 COSMO(물)  ·  "
              f"다: RDKit ETKDG + MMFF94, 분자별 {used_text}의 평균",
-             ha="center", fontsize=8, color=MUTED)
-    fig.tight_layout(rect=(0, 0.04, 1, 0.95))
+             ha="center", fontsize=pt(fw, 5.9), color=MUTED)
+    fig.tight_layout(rect=(0, 0.04, 1, 1))
     fig.savefig(out_path, dpi=200, facecolor="white")
     plt.close(fig)
     print(f"  {out_path.name}")

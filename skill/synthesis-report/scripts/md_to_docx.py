@@ -26,8 +26,16 @@ from docx.shared import Cm, Pt, RGBColor
 # 20쪽 제한은 공지의 하드 조건이다. 기본 서식으로 넘치면 --compact 로
 # 글꼴과 줄간격만 조인다. 보고서 글은 건드리지 않는다.
 BODY_SIZE = 10.5
-LINE_SPACING = 1.45
+LINE_SPACING = 1.30      # 1.45 는 넓어 보였다. 1.30 에서 17쪽이 16쪽이 됐다.
 PAGE_LIMIT = 20
+
+# 표. 격자를 전부 긋지 않는다. 머리글 아래와 표 끝에만 선을 두고 세로줄은
+# 없앤다. 칸 폭을 정해 두지 않으면 Word 가 제멋대로 나눠 줄바꿈이 어긋난다.
+TABLE_SIZE = 9.0
+TABLE_WIDTH_CM = 17.0
+RULE = "595959"          # 머리글 아래·표 끝의 선
+HAIRLINE = "D9D9D9"      # 행과 행 사이의 옅은 선
+HEAD_FILL = "F2F2F2"
 
 BODY_FONT = "맑은 고딕"
 MONO_FONT = "Consolas"
@@ -119,22 +127,159 @@ def add_bullet(doc, text, ordered=False):
     return p
 
 
+def _border(el, edge, color, size=8):
+    """칸 한쪽에 선을 긋는다. size 는 1/8 pt 단위다."""
+    tcPr = el.get_or_add_tcPr()
+    borders = tcPr.find(qn("w:tcBorders"))
+    if borders is None:
+        borders = OxmlElement("w:tcBorders")
+        tcPr.append(borders)
+    for old_edge in borders.findall(qn(f"w:{edge}")):
+        borders.remove(old_edge)
+    line = OxmlElement(f"w:{edge}")
+    line.set(qn("w:val"), "single" if color else "nil")
+    line.set(qn("w:sz"), str(size))
+    line.set(qn("w:color"), color or "auto")
+    borders.append(line)
+
+
+def _shade(el, color):
+    tcPr = el.get_or_add_tcPr()
+    sh = OxmlElement("w:shd")
+    sh.set(qn("w:val"), "clear")
+    sh.set(qn("w:fill"), color)
+    tcPr.append(sh)
+
+
+# 9 pt 에서 글자 하나가 차지하는 폭(cm). 한글은 ASCII 의 두 배쯤 된다.
+# 대문자는 소문자보다 넓어서 'ASKCOS' 가 한 글자 차이로 끊겼다. 넉넉히 잡는다.
+CH_KO, CH_EN = 0.34, 0.20
+CELL_PAD = 0.50          # 칸 좌우 안쪽 여백
+TOKEN_SAFETY = 1.10      # 낱말이 끊기지 않게 두는 여유
+
+
+def _text_cm(s):
+    """글이 한 줄로 차지하는 폭을 cm 로 어림한다."""
+    ko = sum(1 for c in s if ord(c) > 0x2000)
+    return ko * CH_KO + (len(s) - ko) * CH_EN
+
+
+def _col_widths(rows, total_cm):
+    """칸 폭을 정한다. 폭을 안 정하면 Word 가 제멋대로 나눠 줄바꿈이 어긋난다.
+
+    두 가지를 함께 지킨다.
+      - 머리글은 한 줄에 들어가야 한다. 머리글이 접히면 표가 지저분해진다.
+      - 내용이 긴 칸이 넓어야 하되, 혼자 표를 다 먹으면 안 된다.
+    그래서 길이를 그대로 쓰지 않고 0.6 제곱으로 눌러 차이를 좁힌다.
+    """
+    n = len(rows[0])
+    need = [max(_text_cm(r[c]) if c < len(r) else 0 for r in rows) + CELL_PAD
+            for c in range(n)]
+
+    # 바닥은 '끊을 수 없는 낱말' 로 잡는다. 머리글만 보면 'ASKCOS' 가
+    # 'ASKC / OS' 로, '0.050250' 이 '0.0502 / 50' 으로 쪼개진다. 한 낱말이
+    # 줄 중간에서 끊기면 표가 아니라 사고로 보인다.
+    def longest_token(c):
+        best = 0.0
+        for r in rows:
+            if c >= len(r):
+                continue
+            for tok in r[c].split():
+                best = max(best, _text_cm(tok))
+        return best
+
+    # 바닥은 낱말 하나가 들어갈 폭이면 된다. 머리글 전체를 한 줄에 넣으려
+    # 들면 ('Yield-BERT 적용' 같은 것) 바닥의 합이 표 폭을 넘어 모든 칸이
+    # 눌리고, 정작 긴 칸이 일곱 줄로 늘어난다. 머리글은 접혀도 된다.
+    floor = [longest_token(c) * TOKEN_SAFETY + CELL_PAD for c in range(n)]
+    # 한 칸이 표를 독차지하지 않도록 바닥에도 천장을 둔다.
+    floor = [min(f, total_cm / n * 2.2) for f in floor]
+    if sum(floor) > total_cm:        # 칸이 너무 많으면 바닥을 고르게 줄인다
+        k = total_cm / sum(floor)
+        floor = [f * k for f in floor]
+
+    # 먼저 모든 칸에 바닥을 깔고, 남은 폭을 '더 필요한 만큼' 에 비례해 나눈다.
+    # 길이에 그냥 비례시키면 긴 칸이 표를 독차지하고, 제곱으로 누르면 반대로
+    # 긴 칸이 좁아져 줄이 일곱 개로 늘어난다. 이 방식은 둘 다 피한다.
+    extra = [max(nd - f, 0.0) for nd, f in zip(need, floor)]
+    spare = total_cm - sum(floor)
+    if spare <= 0 or sum(extra) <= 0:
+        widths = list(floor)
+    else:
+        widths = [f + spare * e / sum(extra) for f, e in zip(floor, extra)]
+    scale = total_cm / sum(widths)
+    return [w * scale for w in widths]
+
+
+def add_rich(para, text, size):
+    """칸 안의 '**굵게**' 와 '`코드`' 를 살려 넣는다.
+
+    이 처리가 없으면 별표가 글자 그대로 찍힌다.
+    """
+    for part in re.split(r"(\*\*.+?\*\*|`[^`]+`)", text):
+        if not part:
+            continue
+        if part.startswith("**") and part.endswith("**"):
+            set_font(para.add_run(part[2:-2]), size=size, bold=True)
+        elif part.startswith("`") and part.endswith("`"):
+            set_font(para.add_run(part[1:-1]), name=MONO_FONT, size=size - 0.5)
+        else:
+            set_font(para.add_run(part), size=size)
+
+
+def _keep_rows_whole(table):
+    """표가 쪽을 넘어갈 때를 대비한다.
+
+    - 머리글 줄은 다음 쪽에도 다시 찍는다. 안 그러면 넘어간 쪽에서 어느
+      칸이 무엇인지 알 수 없다.
+    - 한 줄이 쪽 경계에서 반으로 잘리지 않게 한다.
+    """
+    head = table.rows[0]._tr.get_or_add_trPr()
+    mark = OxmlElement("w:tblHeader")
+    mark.set(qn("w:val"), "true")
+    head.append(mark)
+    for row in table.rows:
+        no_split = OxmlElement("w:cantSplit")
+        row._tr.get_or_add_trPr().append(no_split)
+
+
 def add_table(doc, rows):
     header, body = rows[0], rows[1:]
     table = doc.add_table(rows=len(rows), cols=len(header))
     table.style = "Table Grid"
     table.alignment = WD_TABLE_ALIGNMENT.CENTER
-    for c, cell_text in enumerate(header):
-        cell = table.cell(0, c)
-        cell.text = ""
-        set_font(cell.paragraphs[0].add_run(cell_text), size=9, bold=True)
-    for r, row in enumerate(body, 1):
+    table.autofit = False
+
+    widths = _col_widths(rows, TABLE_WIDTH_CM)
+    last = len(rows) - 1
+    for r, row in enumerate(rows):
         for c in range(len(header)):
             cell = table.cell(r, c)
+            cell.width = Cm(widths[c])
             cell.text = ""
+            para = cell.paragraphs[0]
+            para.paragraph_format.space_before = Pt(2)
+            para.paragraph_format.space_after = Pt(2)
+            para.paragraph_format.line_spacing = 1.15
             value = row[c] if c < len(row) else ""
-            set_font(cell.paragraphs[0].add_run(value), size=9)
-    doc.add_paragraph().paragraph_format.space_after = Pt(4)
+            if r == 0:
+                set_font(para.add_run(value), size=TABLE_SIZE, bold=True)
+            else:
+                add_rich(para, value, TABLE_SIZE)
+
+            # 세로줄은 긋지 않는다. 가로선만으로 칸이 충분히 읽힌다.
+            tc = cell._tc
+            _border(tc, "left", None)
+            _border(tc, "right", None)
+            if r == 0:
+                _shade(tc, HEAD_FILL)
+                _border(tc, "top", RULE, 8)
+                _border(tc, "bottom", RULE, 8)
+            else:
+                _border(tc, "top", HAIRLINE, 4)
+                _border(tc, "bottom", RULE if r == last else HAIRLINE,
+                        8 if r == last else 4)
+    _keep_rows_whole(table)
     return table
 
 
@@ -281,6 +426,11 @@ def convert(md_path, out_path, base_dir, title):
         if stripped.startswith("|"):
             rows, i = parse_table_block(lines, i)
             if rows:
+                # 표 앞에 숨 쉴 자리를 둔다. 본문 크기의 빈 문단을 쓰면
+                # 틈이 너무 벌어지므로 작은 문단 하나로 대신한다.
+                gap = doc.add_paragraph()
+                gap.paragraph_format.space_after = Pt(0)
+                set_font(gap.add_run(""), size=4)
                 add_table(doc, rows)
             continue
 
