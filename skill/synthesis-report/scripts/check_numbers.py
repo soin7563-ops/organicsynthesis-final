@@ -60,21 +60,39 @@ FIGURES = ["fig1_route", "fig2_conditions", "fig3_yields", "fig4_extra"]
 # 글자가 더 많은데 쪽수가 적었다. 표가 많으면 칸 안에 접히기 때문이다.
 # 그래서 쪽수는 md_to_docx.py 가 Word 에게 직접 물어본다. 여기서는 글의
 # 균형만 본다 ― 어느 절이 혼자 부풀었는지.
-TARGET_CHARS = 15000     # 절별 목표의 합. 상한이 아니라 겨냥하는 값이다.
-WARN_CHARS = 18000       # 이쯤부터는 줄일 자리가 있다는 뜻이다.
-MAX_CHARS = 24000        # 여기를 넘으면 쪽수와 무관하게 너무 길다.
+# 분량은 '줄글' 만 센다. 표와 그림은 빼고 센다.
+#   표를 글자 수에 넣으면 두 가지가 한꺼번에 망가진다.
+#   1) 표가 많은 절이 혼자 부풀어 보인다. 실제로 참고 절은 줄글이 43자인데
+#      표 796자 때문에 '목표의 1.5배'로 잡혔다.
+#   2) 분량을 줄이라고 하면 모델이 표를 지워 버린다. 표와 그림은 배점이고,
+#      줄일 수 있는 것은 줄글뿐이다. 그 길을 막아 둔다.
+TARGET_CHARS = 12500     # 절별 목표의 합(줄글). 상한이 아니라 겨냥하는 값이다.
+WARN_CHARS = 15000       # 이쯤부터는 줄일 자리가 있다는 뜻이다.
+MAX_CHARS = 19000        # 여기를 넘으면 쪽수와 무관하게 너무 길다.
 MAX_TABLE_ROWS = 150     # 표 머리와 구분선을 포함한 줄 수
 
 # 절별 목표 글자 수. 합계 15,000자. SKILL.md 5절과 같은 값이다.
 # 총량만 알려 주면 어디를 줄여야 할지 알 수 없어, 절마다 따로 센다.
 SECTION_BUDGET = {
+    # 줄글만 센 값이다. 실제로 쓰인 분량을 재어 거기서 조금 줄여 잡았다.
+    # 한 절이 계속 넘치면 그 절의 예산이 틀린 것이다. 모델을 더 조이지 말고
+    # 이 숫자를 고친다.
     "요약": 500,
-    "1": 900, "2": 2200, "3": 2100, "4": 1500,
-    "5": 2300, "6": 1500, "7": 3000, "8": 400,
-    "참고": 600,
+    "1": 700,     # 선정 근거. 짧아도 되지만 '왜 골랐나'는 반드시 있어야 한다
+    "2": 1300,    # 표 둘 + 그림 하나가 따로 들어간다
+    "3": 1300,    # 표 둘 + 그림 하나
+    "4": 1300,    # 표 둘 + 그림 하나
+    "5": 2600,    # 하위절 셋 + 표 셋 + 그림 하나. 다른 절보다 길 수밖에 없다
+    "6": 1400,
+    "7": 2800,    # 담을 것이 가장 많은 절
+    "8": 400,
+    "참고": 200,   # 거의 표다. 줄글은 몇 줄이면 된다
 }
 # 목표의 몇 배까지 봐주는가. 절 하나가 1.5배를 넘으면 그 절을 줄인다.
 SECTION_SLACK = 1.5
+SECTION_FLOOR = 0.35   # 예산의 35 % 에 못 미치면 쓴 것이 아니라 뺀 것이다
+# 거의 표로 이루어진 절. 줄글이 몇 줄뿐인 것이 정상이라 미달 검사에서 뺀다.
+TABLE_SECTIONS = {"참고"}
 
 
 def compares_scores(sentence):
@@ -134,9 +152,11 @@ def main():
     parser = argparse.ArgumentParser("check_numbers")
     parser.add_argument("--report", required=True)
     parser.add_argument("--results", required=True)
-    # 문단은 대체로 세 문장이 좋다. 다만 세 문장을 넘기면 무조건 지적하면
-    # 지적이 수십 건씩 쌓여 정작 중요한 것이 묻힌다. 네 문장까지 봐준다.
-    parser.add_argument("--max-sentences", type=int, default=4)
+    # 문단은 짧을수록 좋지만, 한도를 너무 낮게 잡으면 거의 모든 문단이 걸려
+    # 정작 긴 것이 묻히고 모델이 전부 다시 쓰려 든다. 실제로 재어 보니
+    # 한도 4 에서는 문단의 67 % 가 걸렸고, 가장 흔한 길이가 5 문장이었다.
+    # 6 으로 두면 정말 긴 것(7~10 문장)만 20 % 가 걸린다. 고칠 만한 양이다.
+    parser.add_argument("--max-sentences", type=int, default=6)
     args = parser.parse_args()
 
     report = Path(args.report)
@@ -241,18 +261,26 @@ def main():
     # 모델은 자기 글이 몇 쪽이 될지 세지 못한다. 그래서 글자 수로 바꾸어 본다.
     # 그림 네 장과 표를 넣고 맑은 고딕으로 변환해 Word로 쪽수를 직접 셌다.
     # 쪽수는 여기서 어림하지 않는다. md_to_docx.py 가 Word 에게 묻는다.
-    body_chars = len(re.sub(r"\s", "", text))
+    def is_prose(line):
+        """줄글인가. 표·그림·설명 줄은 분량에서 뺀다."""
+        s = line.strip()
+        return not (s.startswith("|") or s.startswith("![")
+                    or re.match(r"^\*(표|그림)\s*\d", s))
+
+    prose = "\n".join(l for l in lines if is_prose(l))
+    body_chars = len(re.sub(r"\s", "", prose))
     table_rows = len([l for l in lines if l.strip().startswith("|")])
-    if len(text) > MAX_CHARS:
+    text_len = len(prose)
+    if text_len > MAX_CHARS:
         problems.append((
             0, "분량 초과",
-            f"{len(text):,}자. {MAX_CHARS:,}자를 넘으면 쪽수와 상관없이 너무 길다. "
+            f"줄글 {text_len:,}자. {MAX_CHARS:,}자를 넘으면 쪽수와 상관없이 너무 길다. "
             f"표와 그림을 지우지 말고 줄글을 줄인다. 목표는 {TARGET_CHARS:,}자다"
         ))
-    elif len(text) > WARN_CHARS:
+    elif text_len > WARN_CHARS:
         problems.append((
             0, "분량이 목표보다 많다",
-            f"{len(text):,}자 — 목표 {TARGET_CHARS:,}자보다 많다. 다만 20쪽 제한에 "
+            f"줄글 {text_len:,}자 — 목표 {TARGET_CHARS:,}자보다 많다. 다만 20쪽 제한에 "
             f"걸리는지는 글자 수로 알 수 없다. md_to_docx.py 를 돌려 Word 가 세어 준 "
             f"쪽수를 보고 판단한다. 20쪽 안이면 줄이지 않아도 된다"
         ))
@@ -267,21 +295,26 @@ def main():
             cur = m.group(1) or m.group(2) or m.group(3)
             sections.setdefault(cur, 0)
             continue
-        if cur:
+        if cur and is_prose(line):
             sections[cur] += len(line)
 
-    over = []
     for name, budget in SECTION_BUDGET.items():
         got = sections.get(name, 0)
-        if got > budget * SECTION_SLACK:
-            over.append((name, got, budget))
-    for name, got, budget in over:
         label = name if name in ("요약", "참고") else f"{name}절"
-        problems.append((
-            0, "절이 너무 길다",
-            f"{label} {got:,}자 — 목표 {budget:,}자의 {got / budget:.1f}배. "
-            f"표와 그림은 두고 줄글을 줄인다"
-        ))
+        if got > budget * SECTION_SLACK:
+            problems.append((
+                0, "절이 너무 길다",
+                f"{label} 줄글 {got:,}자 — 목표 {budget:,}자의 {got / budget:.1f}배. "
+                f"표와 그림은 그대로 두고 줄글만 줄인다"
+            ))
+        elif got < budget * SECTION_FLOOR and name not in TABLE_SECTIONS:
+            # 초과만 보면 절을 통째로 빼먹은 보고서가 조용히 통과한다.
+            problems.append((
+                0, "절이 비었다",
+                f"{label} 줄글 {got:,}자 — 목표 {budget:,}자의 "
+                f"{got / budget * 100:.0f} %뿐이다. 짧게 쓴 것이 아니라 "
+                f"빠뜨린 것으로 본다. 그 절이 담아야 할 것을 다시 본다"
+            ))
 
     if table_rows > MAX_TABLE_ROWS:
         problems.append((
@@ -409,8 +442,8 @@ def main():
     print(f"보고서: {args.report}")
     print(f"대조 자료: {args.results}")
     print(f"허용 수치 {len(allowed)}개를 모았다.")
-    print(f"분량 {len(text):,}자 (공백 빼고 {body_chars:,}자) — "
-          f"표 {table_rows}행")
+    print(f"줄글 {text_len:,}자 (공백 빼고 {body_chars:,}자) · "
+          f"표 {table_rows}행은 분량에서 뺐다")
     if sections:
         print("절별 글자 수 (목표 대비):")
         for name, budget in SECTION_BUDGET.items():
