@@ -1,11 +1,13 @@
 """보고서용 그림을 만든다.
 
 배점에 "구조 정보를 이미지로 첨부해서 합성 경로를 정리할 것"이 명시되어 있다.
-그림 세 장을 만든다.
+그림 다섯 장을 만든다.
 
-  fig1_route.png      합성 경로. 구조식과 반응 화살표.
-  fig2_conditions.png 두 조건 모델의 상위 후보 비교.
-  fig3_yields.png     두 수율 모델의 적용 여부와 예측값, 불확실성.
+  fig1_funnel.png     경로 후보를 무엇으로 걸러 하나로 좁혔는가.
+  fig2_route.png      고른 합성 경로. 구조식과 반응 화살표.
+  fig3_conditions.png 두 조건 모델의 상위 후보 비교.
+  fig4_yields.png     두 수율 모델의 적용 여부와 예측값, 불확실성.
+  fig5_extra.png      가산점 분석 셋.
 
 모든 수치는 results/<이름>/raw/ 의 파일에서 읽는다. 코드에 숫자를 적지 않는다.
 """
@@ -112,6 +114,69 @@ DISPLAY_W_IN = 6.69
 def pt(fig_w_in, want_pt):
     """본문에서 want_pt 로 보이게 하려면 그림 안에서 몇 pt 여야 하는가."""
     return round(want_pt * fig_w_in / DISPLAY_W_IN, 1)
+
+
+
+def figure_funnel(res_dir, out_path):
+    """경로를 어떻게 좁혔는가. 내보낸 25개에서 고른 하나까지.
+
+    이 그림이 없으면 보고서가 '고른 경로는 7번이다' 라고 갑자기 말하게 된다.
+    몇 개에서 몇 개로 줄었고 무엇이 걸러냈는지를 먼저 보여 준다.
+
+    471개 탐색 / 238개 해결은 모델 안쪽 숫자라 여기 넣지 않는다. 깔때기는
+    사람이 판단한 구간만 보여 준다.
+    """
+    s = json.loads((res_dir / "summary.json").read_text(encoding="utf-8"))
+    r = s["route"]
+    cand, search = r["candidates"], r["search"]
+
+    gates = [
+        (cand["exported_route_count"], "내보낸 경로", None),
+        (cand["step_count_distribution"]["2"], "2단계 경로",
+         "1단계 경로는 산출율\n모델을 쓸 수 없어 제외"),
+        (cand["routes_with_pd_required_cn_step"], "팔라듐이 필요한\nC–N 단계가 있는 경로",
+         "C–N 단계가 없거나\n팔라듐 없이 되는 것 제외"),
+        (1, "고른 경로", "출발물질과 반응 유형이\n가장 표준적인 것"),
+    ]
+    assert search["exported_route_count"] == gates[0][0]
+
+    fw = 11.0
+    fig, ax = plt.subplots(figsize=(fw, 3.5), dpi=200)
+    top = gates[0][0]
+    xs = [i * 1.0 for i in range(len(gates))]
+    half = [g[0] / top / 2 for g in gates]
+
+    # 관문 사이를 사다리꼴로 잇는다. 줄어든 몫이 눈에 보이게.
+    for i in range(len(gates) - 1):
+        ax.fill(
+            [xs[i], xs[i + 1], xs[i + 1], xs[i]],
+            [half[i], half[i + 1], -half[i + 1], -half[i]],
+            color=ACCENT, alpha=0.16, linewidth=0, zorder=1,
+        )
+
+    for i, (n, name, why) in enumerate(gates):
+        last = i == len(gates) - 1
+        col = WARN if last else ACCENT
+        h = max(half[i], 0.012)        # 1개도 보이게 바닥을 둔다
+        ax.fill([xs[i] - 0.055, xs[i] + 0.055, xs[i] + 0.055, xs[i] - 0.055],
+                [h, h, -h, -h], color=col, zorder=3)
+        ax.text(xs[i], 0.60, name, ha="center", va="bottom",
+                fontsize=pt(fw, 7.4), color=INK, linespacing=1.4)
+        ax.text(xs[i], -0.62, f"{n}개", ha="center", va="top",
+                fontsize=pt(fw, 11.0), color=col, fontweight="bold")
+        if why:
+            ax.annotate("", xy=(xs[i] - 0.14, 0.0), xytext=(xs[i] - 0.86, 0.0),
+                        arrowprops=dict(arrowstyle="->", color=MUTED, linewidth=1.0))
+            ax.text(xs[i] - 0.5, 0.12, why, ha="center", va="bottom",
+                    fontsize=pt(fw, 6.6), color=MUTED, linespacing=1.4)
+
+    ax.set_xlim(-0.45, xs[-1] + 0.45)
+    ax.set_ylim(-1.08, 1.02)
+    ax.axis("off")
+    fig.tight_layout()
+    fig.savefig(out_path, bbox_inches="tight", facecolor="white")
+    plt.close(fig)
+    print(f"  {out_path.name}")
 
 
 def figure_route(res_dir, names, out_path):
@@ -489,10 +554,11 @@ def main():
     names_table = load_reagent_names(args.reagent_names)
 
     print("그림 생성:")
-    figure_route(res_dir, names, out_dir / "fig1_route.png")
-    figure_conditions(res_dir, names_table, out_dir / "fig2_conditions.png")
-    figure_yields(res_dir, out_dir / "fig3_yields.png")
-    figure_extra(res_dir, out_dir / "fig4_extra.png")
+    figure_funnel(res_dir, out_dir / "fig1_funnel.png")
+    figure_route(res_dir, names, out_dir / "fig2_route.png")
+    figure_conditions(res_dir, names_table, out_dir / "fig3_conditions.png")
+    figure_yields(res_dir, out_dir / "fig4_yields.png")
+    figure_extra(res_dir, out_dir / "fig5_extra.png")
     print(f"\n저장 위치: {out_dir}")
 
 

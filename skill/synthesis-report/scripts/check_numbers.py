@@ -90,6 +90,9 @@ SECTION_BUDGET = {
 }
 # 목표의 몇 배까지 봐주는가. 절 하나가 1.5배를 넘으면 그 절을 줄인다.
 SECTION_SLACK = 1.5
+# 표 하나의 길이 상한. 위의 MAX_TABLE_ROWS 와 다르다. 저쪽은 보고서
+# 전체의 표 행수 합이고, 이쪽은 표 한 개의 길이다.
+MAX_ROWS_ONE_TABLE = 15
 SECTION_FLOOR = 0.35   # 예산의 35 % 에 못 미치면 쓴 것이 아니라 뺀 것이다
 # 거의 표로 이루어진 절. 줄글이 몇 줄뿐인 것이 정상이라 미달 검사에서 뺀다.
 TABLE_SECTIONS = {"참고"}
@@ -98,16 +101,22 @@ TABLE_SECTIONS = {"참고"}
 #   표와 그림은 가독성 30점의 조건이다. 그런데 분량에서 뺐다고 안심할 수 없다.
 #   실제로 2판에서 모델이 5절의 표 셋을 통째로 줄글에 녹여 버렸고, 검사기는
 #   번호만 보고 있어서 '통과'라고 했다. 있어야 할 것이 있는지를 따로 센다.
-MIN_TABLES = {"1": 1, "2": 2, "3": 2, "4": 2, "5": 3, "참고": 1}
+MIN_TABLES = {"1": 1, "2": 2, "3": 2, "4": 2, "5": 3, "참고": 2}
 
 # 그림은 넉 장이고, 저마다 들어갈 절이 정해져 있다. 한 장을 두 절에 쓰거나
 # 한 장을 빠뜨리면 지적한다. 2판은 fig1 을 1절과 2절에 두 번 넣었다.
 FIGURE_HOME = {
-    "figures/fig1_route.png": "2",
-    "figures/fig2_conditions.png": "3",
-    "figures/fig3_yields.png": "4",
-    "figures/fig4_extra.png": "5",
+    "figures/fig1_funnel.png": "2",
+    "figures/fig2_route.png": "2",
+    "figures/fig3_conditions.png": "3",
+    "figures/fig4_yields.png": "4",
+    "figures/fig5_extra.png": "5",
 }
+
+# 그림이 둘 이상 들어가는 절에서는 순서가 정해져 있다. 좁혀간 과정을 먼저
+# 보여 주고 고른 것을 뒤에 둔다. 결과를 먼저 들이밀면 '7번'이 어디서 나온
+# 번호인지 알 수 없다.
+FIGURE_ORDER = ["figures/fig1_funnel.png", "figures/fig2_route.png"]
 
 
 def compares_scores(sentence):
@@ -332,6 +341,29 @@ def main():
         if fm and cur2:
             sec_figs.setdefault(fm.group(1).replace("\\", "/"), []).append(cur2)
 
+    # 본문의 표가 너무 길면 읽히지 않는다. 쪽을 넘겨 가며 보게 되고,
+    # 정작 그 표에서 무엇을 봐야 하는지가 묻힌다. 긴 목록은 참고로 보낸다.
+    cur3, n3, start3 = None, 0, 0
+    for i, line in enumerate(lines + [""], 1):
+        s = line.strip()
+        m = re.match(r"^(?:##\s+(?:(\d+)\.|(요약|참고)))", s)
+        if m:
+            cur3 = m.group(1) or m.group(2)
+        if s.startswith("|"):
+            if n3 == 0:
+                start3 = i
+            n3 += 1
+            continue
+        if n3:
+            if n3 > MAX_ROWS_ONE_TABLE and cur3 != "참고":
+                problems.append((
+                    start3, "표가 너무 길다",
+                    f"{n3}행 — 본문의 표는 {MAX_ROWS_ONE_TABLE}행까지다. "
+                    f"이만큼 긴 목록은 참고 절로 보내고 본문에서는 "
+                    f"'(참고 표 N)' 으로 가리킨다"
+                ))
+            n3 = 0
+
     for name, least in MIN_TABLES.items():
         got = sec_tables.get(name, 0)
         if got < least:
@@ -369,6 +401,17 @@ def main():
                 f"{line.strip()[:48]} — 바로 다음 줄에 "
                 f"'*그림 N. 제목*' 을 둔다. 없으면 번호 없는 그림이 된다"
             ))
+
+    seen = [f for f in
+            (re.match(r"^!\[.*?\]\((.+?)\)", l.strip()) for l in lines) if f]
+    seq = [m.group(1).replace("\\", "/") for m in seen]
+    want = [f for f in FIGURE_ORDER if f in seq]
+    if want != [f for f in seq if f in FIGURE_ORDER]:
+        problems.append((
+            0, "그림 차례가 뒤집혔다",
+            f"{' 다음에 '.join(FIGURE_ORDER)} 순서여야 한다. "
+            f"좁혀간 과정을 먼저 보여 주고 고른 것을 뒤에 둔다"
+        ))
 
     for path in sec_figs:
         if path not in FIGURE_HOME:
