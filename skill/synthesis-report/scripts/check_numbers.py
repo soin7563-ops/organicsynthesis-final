@@ -357,6 +357,19 @@ def main():
             problems.append((0, "그림이 엉뚱한 절에 있다",
                              f"{path} 가 {where[0]}절에 있다. {home}절이 제자리다"))
 
+    # 그림 바로 아래에 설명이 있는가. 2판은 그림 2 의 설명을 빠뜨렸는데
+    # 번호만 보던 검사기는 '그림 2 가 없다'가 아니라 아무 말도 하지 않았다.
+    for i, line in enumerate(lines):
+        if not re.match(r"^!\[.*?\]\(.+?\)", line.strip()):
+            continue
+        tail = [x.strip() for x in lines[i + 1:i + 3]]
+        if not any(re.match(r"^\*?그림\s*\d", x) for x in tail):
+            problems.append((
+                i + 1, "그림 설명이 없다",
+                f"{line.strip()[:48]} — 바로 다음 줄에 "
+                f"'*그림 N. 제목*' 을 둔다. 없으면 번호 없는 그림이 된다"
+            ))
+
     for path in sec_figs:
         if path not in FIGURE_HOME:
             problems.append((0, "모르는 그림",
