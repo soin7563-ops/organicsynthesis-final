@@ -54,10 +54,15 @@ FIGURES = ["fig1_route", "fig2_conditions", "fig3_yields", "fig4_extra"]
 
 # 분량. 그림 네 장을 넣고 맑은 고딕으로 변환해 쪽수를 직접 세어 얻은 값이다.
 # 19,197자가 21쪽이었다.
-CHARS_PER_PAGE = 914
-TARGET_CHARS = 15000     # 약 16쪽. 쪽수를 채우지 않는 것이 목표다.
-WARN_CHARS = 16000       # 약 17.5쪽. 여기를 넘으면 줄일 자리가 있다는 뜻이다.
-MAX_CHARS = 17500        # 약 19쪽. 20쪽 제한에 한 쪽을 남긴다.
+# 글자 수로 쪽수를 맞히려 하지 않는다. 재어 보니 맞지 않았다.
+#   17,000자 원고 -> 18쪽 (한 쪽에 944자)
+#   20,754자 원고 -> 17쪽 (한 쪽에 1,221자)
+# 글자가 더 많은데 쪽수가 적었다. 표가 많으면 칸 안에 접히기 때문이다.
+# 그래서 쪽수는 md_to_docx.py 가 Word 에게 직접 물어본다. 여기서는 글의
+# 균형만 본다 ― 어느 절이 혼자 부풀었는지.
+TARGET_CHARS = 15000     # 절별 목표의 합. 상한이 아니라 겨냥하는 값이다.
+WARN_CHARS = 18000       # 이쯤부터는 줄일 자리가 있다는 뜻이다.
+MAX_CHARS = 24000        # 여기를 넘으면 쪽수와 무관하게 너무 길다.
 MAX_TABLE_ROWS = 150     # 표 머리와 구분선을 포함한 줄 수
 
 # 절별 목표 글자 수. 합계 15,000자. SKILL.md 5절과 같은 값이다.
@@ -235,32 +240,31 @@ def main():
     #
     # 모델은 자기 글이 몇 쪽이 될지 세지 못한다. 그래서 글자 수로 바꾸어 본다.
     # 그림 네 장과 표를 넣고 맑은 고딕으로 변환해 Word로 쪽수를 직접 셌다.
-    # 여백 2.0 cm에서 19,197자가 21쪽, 17,000자가 18쪽이었다. 한 쪽에 914자다.
-    #
-    # 상한은 위의 MAX_CHARS 를 따른다. 20쪽 제한에 한 쪽을 남긴 값이다.
+    # 쪽수는 여기서 어림하지 않는다. md_to_docx.py 가 Word 에게 묻는다.
     body_chars = len(re.sub(r"\s", "", text))
     table_rows = len([l for l in lines if l.strip().startswith("|")])
-    est_pages = round(len(text) / CHARS_PER_PAGE, 1)
     if len(text) > MAX_CHARS:
         problems.append((
             0, "분량 초과",
-            f"{len(text):,}자 — 약 {est_pages}쪽. {MAX_CHARS:,}자(약 19쪽) 아래로 줄인다. "
+            f"{len(text):,}자. {MAX_CHARS:,}자를 넘으면 쪽수와 상관없이 너무 길다. "
             f"표와 그림을 지우지 말고 줄글을 줄인다. 목표는 {TARGET_CHARS:,}자다"
         ))
     elif len(text) > WARN_CHARS:
         problems.append((
             0, "분량이 목표보다 많다",
-            f"{len(text):,}자 — 약 {est_pages}쪽. 상한은 넘지 않았으나 목표 "
-            f"{TARGET_CHARS:,}자(약 {TARGET_CHARS / CHARS_PER_PAGE:.0f}쪽)보다 많다. "
-            f"쪽수를 채울 까닭은 없다. "
-            f"같은 말을 두 번 한 자리와 늘여 쓴 자리를 줄인다"
+            f"{len(text):,}자 — 목표 {TARGET_CHARS:,}자보다 많다. 다만 20쪽 제한에 "
+            f"걸리는지는 글자 수로 알 수 없다. md_to_docx.py 를 돌려 Word 가 세어 준 "
+            f"쪽수를 보고 판단한다. 20쪽 안이면 줄이지 않아도 된다"
         ))
     # 6-2-2. 절마다 따로 센다. 총량만 알려 주면 어디를 줄일지 알 수 없다.
     sections, cur = {}, None
     for line in lines:
-        m = re.match(r"^##\s+(?:(\d+)\.|(요약|참고))", line.strip())
+        # 요약과 참고는 '## 요약' 으로도, 굵게만 쓴 '**요약**' 으로도 나온다.
+        # 둘 다 절의 시작으로 본다. 앞엣것만 보면 요약을 0자로 세게 된다.
+        m = re.match(r"^(?:##\s+(?:(\d+)\.|(요약|참고))|\*\*(요약|참고)\*\*\s*$)",
+                     line.strip())
         if m:
-            cur = m.group(1) or m.group(2)
+            cur = m.group(1) or m.group(2) or m.group(3)
             sections.setdefault(cur, 0)
             continue
         if cur:
@@ -325,20 +329,26 @@ def main():
     table_caps = [(i + 1, int(m.group(2)))
                   for i, ln in enumerate(lines)
                   if (m := cap_re.match(ln.strip())) and m.group(1) == "표"]
-    if len(table_caps) != len(table_heads):
+    # 같은 번호를 위아래에 두 번 적는 일이 잦다. 그것은 변환기가 하나로
+    # 줄여 주므로 흠이 아니다. 번호의 가짓수로 센다.
+    cap_nums = [n for _, n in table_caps]
+    dup = sorted({n for n in cap_nums if cap_nums.count(n) > 1})
+    if dup:
+        print(f"  알림: 표 설명 {dup} 번이 두 번 적혀 있다. "
+              "변환할 때 하나로 줄인다 — 고치지 않아도 된다.")
+    uniq = sorted(set(cap_nums))
+    if len(uniq) != len(table_heads):
         problems.append((
             0, "표 설명",
-            f"표 {len(table_heads)}개 / 설명 {len(table_caps)}개 — 설명 없는 표가 "
+            f"표 {len(table_heads)}개 / 설명 {len(uniq)}개 — 설명 없는 표가 "
             "있으면 그 뒤 번호가 밀려 본문의 '표 N'이 다른 표를 가리킨다. "
             "표 바로 아래에 '*표 N. 제목*' 한 줄을 둔다"
         ))
-    for order, (line_no, num) in enumerate(table_caps, 1):
-        if num != order:
-            problems.append((
-                line_no, "표 번호",
-                f"'표 {num}' — 앞에서부터 세면 {order}번째다. 번호를 다시 매긴다"
-            ))
-            break
+    if uniq and uniq != list(range(1, len(uniq) + 1)):
+        problems.append((
+            0, "표 번호",
+            f"표 번호가 {uniq} 다. 1부터 빠짐없이 이어져야 한다"
+        ))
 
     # (4) 그림 파일이 실제로 있는가. 경로가 틀리면 변환기가 경고 한 줄만
     #     찍고 넘어가, 그림 없는 PDF가 만들어진다.
@@ -399,7 +409,7 @@ def main():
     print(f"보고서: {args.report}")
     print(f"대조 자료: {args.results}")
     print(f"허용 수치 {len(allowed)}개를 모았다.")
-    print(f"분량 {len(text):,}자 (공백 빼고 {body_chars:,}자) — 약 {est_pages}쪽, "
+    print(f"분량 {len(text):,}자 (공백 빼고 {body_chars:,}자) — "
           f"표 {table_rows}행")
     if sections:
         print("절별 글자 수 (목표 대비):")

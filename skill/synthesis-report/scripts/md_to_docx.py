@@ -196,10 +196,53 @@ def parse_table_block(lines, i):
     return rows, i
 
 
+def dedupe_captions(lines):
+    """같은 번호의 표·그림 설명이 두 번 들어갔으면 하나만 남긴다.
+
+    설명을 표 위에도 쓰고 아래에도 쓰면 PDF 에 같은 줄이 두 번 찍힌다.
+    번호가 같은 것끼리 묶어 더 자세한 쪽(긴 쪽)을 남기고, 길이가 같으면
+    뒤엣것을 남긴다. 스킬이 설명을 표 바로 아래에 두라고 했기 때문이다.
+    보고서의 글은 지우지 않는다. 겹친 설명만 지운다.
+    """
+    blocks, i = [], 0
+    while i < len(lines):
+        m = re.match(r"^\*(표|그림)\s*(\d+)", lines[i].strip())
+        if not m:
+            i += 1
+            continue
+        j, buf = i, []
+        while j < len(lines) and lines[j].strip():
+            buf.append(lines[j].strip())
+            closed = lines[j].rstrip().endswith("*")
+            j += 1
+            if closed:
+                break
+        blocks.append((i, j, m.group(1), int(m.group(2)), len(" ".join(buf))))
+        i = j
+
+    groups = {}
+    for b in blocks:
+        groups.setdefault((b[2], b[3]), []).append(b)
+
+    drop, removed = set(), 0
+    for group in groups.values():
+        if len(group) < 2:
+            continue
+        keep = max(group, key=lambda b: (b[4], b[0]))
+        for b in group:
+            if b is not keep:
+                drop.update(range(b[0], b[1]))
+                removed += 1
+    if removed:
+        print(f"  겹친 표·그림 설명 {removed}개를 지웠다 (같은 번호가 두 번 나왔다)")
+    return [ln for k, ln in enumerate(lines) if k not in drop]
+
+
 def convert(md_path, out_path, base_dir, title):
     # utf-8-sig로 읽어 파일 맨 앞의 BOM을 떼어 낸다. BOM이 남으면 첫 제목에
     # 보이지 않는 문자가 섞여 들어간다.
-    lines = Path(md_path).read_text(encoding="utf-8-sig").splitlines()
+    lines = dedupe_captions(
+        Path(md_path).read_text(encoding="utf-8-sig").splitlines())
     doc = Document()
     setup_page(doc, title)
 
@@ -282,30 +325,55 @@ def convert(md_path, out_path, base_dir, title):
 
 
 def count_pages(docx_path):
-    """Word 에게 쪽수를 직접 물어본다. 글자 수로 어림하지 않는다."""
+    """쪽수만 센다. PDF 도 만들 때는 쓰지 않는다 ― 그때는 to_pdf 가 함께 센다.
+
+    Word 를 두 번 띄웠다 닫으면 두 번째 호출이 실패한다. 그래서 둘을 한
+    번의 Word 실행 안에서 끝낸다.
+    """
+    return _in_word(docx_path, export_pdf=False)[0]
+
+
+def _in_word(docx_path, export_pdf):
+    """Word 를 한 번만 띄워 쪽수를 세고, 필요하면 PDF 까지 내보낸다.
+
+    돌려주는 값은 (쪽수·낱말수 또는 None, PDF 경로 또는 None).
+    """
+    docx_path = Path(docx_path)
+    pdf_path = docx_path.with_suffix(".pdf")
     try:
         import win32com.client
     except ImportError:
-        return None
-    word = None
+        print("  pywin32 가 없다: 쪽수도 PDF 도 건너뛴다")
+        return None, None
+
+    word = doc = None
+    stat = out_pdf = None
     try:
         word = win32com.client.Dispatch("Word.Application")
         word.Visible = False
-        d = word.Documents.Open(str(Path(docx_path).resolve()))
-        d.Repaginate()
-        pages = d.ComputeStatistics(2)   # 2 = wdStatisticPages
-        words = d.ComputeStatistics(0)   # 0 = wdStatisticWords
-        d.Close(False)
-        return pages, words
+        doc = word.Documents.Open(str(docx_path.resolve()))
+        doc.Repaginate()
+        stat = (doc.ComputeStatistics(2),   # 2 = wdStatisticPages
+                doc.ComputeStatistics(0))   # 0 = wdStatisticWords
+        if export_pdf:
+            doc.Fields.Update()   # 쪽 번호 같은 필드를 갱신한 뒤 내보낸다
+            doc.ExportAsFixedFormat(str(pdf_path.resolve()), 17)
+            out_pdf = pdf_path
+            print(f"저장: {pdf_path}")
     except Exception as exc:
-        print(f"  쪽수를 세지 못했다: {exc}")
-        return None
+        print(f"  Word 작업 실패: {exc}")
     finally:
+        if doc is not None:
+            try:
+                doc.Close(False)
+            except Exception:
+                pass
         if word is not None:
             try:
                 word.Quit()
             except Exception:
                 pass
+    return stat, out_pdf
 
 
 def to_pdf(docx_path):
@@ -363,7 +431,9 @@ def main():
     convert(md, out, md.parent, args.title)
 
     # 쪽수는 Word 에게 물어본다. 20쪽은 공지의 하드 조건이라 어림하면 안 된다.
-    stat = count_pages(out)
+    # 쪽수 세기와 PDF 내보내기를 한 번의 Word 실행 안에서 끝낸다. Word 를
+    # 두 번 띄웠다 닫으면 두 번째가 실패한다.
+    stat, _ = _in_word(out, export_pdf=not args.no_pdf)
     if stat:
         pages, words = stat
         print(f"쪽수 {pages}쪽 / 낱말 {words:,}개  (상한 {PAGE_LIMIT}쪽)")
@@ -378,10 +448,7 @@ def main():
                 print("     보고서 글을 직접 고치지 말고 SKILL.md의 분량 지시를")
                 print("     다듬어 다시 생성한다.")
     else:
-        print("쪽수를 세지 못했다 (Word 없음). PDF를 열어 직접 확인한다.")
-
-    if not args.no_pdf:
-        to_pdf(out)
+        print("쪽수를 세지 못했다 (Word 없음). docx 를 열어 직접 확인한다.")
 
     if MISSING_IMAGES:
         # 그림이 빠진 보고서는 가독성 30점의 근거가 통째로 사라진 보고서다.
