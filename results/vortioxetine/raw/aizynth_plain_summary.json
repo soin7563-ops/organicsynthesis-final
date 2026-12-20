@@ -1,0 +1,182 @@
+{
+  "name": "vortioxetine",
+  "name_ko": "보티옥세틴",
+  "target_smiles": "Cc1ccc(Sc2ccccc2N2CCNCC2)c(C)c1",
+  "target_in_original_stock": false,
+  "policy": "default USPTO expansion + ZINC stock (no custom templates, no catalog supplement)",
+  "filter_policy": [],
+  "aizynthfinder_version": "4.4.1",
+  "rdkit_version": "2023.9.6",
+  "search_limits": {
+    "iterations": 300,
+    "seconds": 120,
+    "max_transforms": 5,
+    "seed": 42
+  },
+  "elapsed_seconds": 36.12939500808716,
+  "statistics": {
+    "target": "Cc1ccc(Sc2ccccc2N2CCNCC2)c(C)c1",
+    "search_time": 36.02207970619202,
+    "first_solution_time": 0.11011695861816406,
+    "first_solution_iteration": 1,
+    "number_of_nodes": 855,
+    "max_transforms": 5,
+    "max_children": 41,
+    "number_of_routes": 471,
+    "number_of_solved_routes": 238,
+    "top_score": 0.9976287063411217,
+    "is_solved": true,
+    "number_of_steps": 1,
+    "number_of_precursors": 2,
+    "number_of_precursors_in_stock": 2,
+    "precursors_in_stock": "Cc1ccc(S)c(C)c1, Nc1ccccc1N1CCNCC1",
+    "precursors_not_in_stock": "",
+    "precursors_availability": "zinc;zinc",
+    "policy_used_counts": {
+      "uspto": 854
+    },
+    "profiling": {
+      "expansion_calls": 425,
+      "reactants_generations": 2977,
+      "iterations": 300
+    }
+  },
+  "exported_route_count": 25,
+  "exported_route_step_counts": [
+    1,
+    1,
+    1,
+    1,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+  ],
+  "min_exported_steps": 1,
+  "max_exported_steps": 2,
+  "stock_solved_multistep_routes": [
+    {
+      "index": 4,
+      "steps": 2,
+      "depth": 2
+    },
+    {
+      "index": 5,
+      "steps": 2,
+      "depth": 2
+    },
+    {
+      "index": 6,
+      "steps": 2,
+      "depth": 2
+    },
+    {
+      "index": 7,
+      "steps": 2,
+      "depth": 2
+    },
+    {
+      "index": 8,
+      "steps": 2,
+      "depth": 2
+    },
+    {
+      "index": 9,
+      "steps": 2,
+      "depth": 2
+    },
+    {
+      "index": 10,
+      "steps": 2,
+      "depth": 2
+    },
+    {
+      "index": 11,
+      "steps": 2,
+      "depth": 2
+    },
+    {
+      "index": 12,
+      "steps": 2,
+      "depth": 2
+    },
+    {
+      "index": 13,
+      "steps": 2,
+      "depth": 2
+    },
+    {
+      "index": 14,
+      "steps": 2,
+      "depth": 2
+    },
+    {
+      "index": 15,
+      "steps": 2,
+      "depth": 2
+    },
+    {
+      "index": 16,
+      "steps": 2,
+      "depth": 2
+    },
+    {
+      "index": 17,
+      "steps": 2,
+      "depth": 2
+    },
+    {
+      "index": 18,
+      "steps": 2,
+      "depth": 2
+    },
+    {
+      "index": 19,
+      "steps": 2,
+      "depth": 2
+    },
+    {
+      "index": 20,
+      "steps": 2,
+      "depth": 2
+    },
+    {
+      "index": 21,
+      "steps": 2,
+      "depth": 2
+    },
+    {
+      "index": 22,
+      "steps": 2,
+      "depth": 2
+    },
+    {
+      "index": 23,
+      "steps": 2,
+      "depth": 2
+    },
+    {
+      "index": 24,
+      "steps": 2,
+      "depth": 2
+    }
+  ],
+  "stock_solved_multistep_count": 21
+}

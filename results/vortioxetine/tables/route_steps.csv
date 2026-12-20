@@ -1,0 +1,3 @@
+﻿단계,식별자,반응,반응물,생성물,반응식 SMILES
+1,V2,aryl_thioether_formation_from_aryl_iodide,"2-브로모벤젠싸이올 + 1-아이오도-2,4-다이메틸벤젠","(2-브로모페닐)(2,4-다이메틸페닐)설페인",Sc1ccccc1Br.Cc1ccc(I)c(C)c1>>Cc1ccc(Sc2ccccc2Br)c(C)c1
+2,V1,buchwald_hartwig_cn_coupling,"피페라진 + (2-브로모페닐)(2,4-다이메틸페닐)설페인",보티옥세틴,C1CNCCN1.Cc1ccc(Sc2ccccc2Br)c(C)c1>>Cc1ccc(Sc2ccccc2N2CCNCC2)c(C)c1

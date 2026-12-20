@@ -1,0 +1,68 @@
+{
+  "model": "Yield-BERT (rxn_yields)",
+  "repository": "https://github.com/rxn4chemistry/rxn_yields",
+  "checkpoint": "trained_models\\buchwald_hartwig\\FullCV_01_split_2768\\checkpoint-1730-epoch-10",
+  "training_data": "Dreher & Doyle Buchwald-Hartwig HTE set (아릴 할라이드 15 x 리간드 4 x 염기 3 x 첨가제 22 = 3,955건)",
+  "fixed_training_components": {
+    "amine": "Cc1ccc(N)cc1",
+    "note": "학습 반응 전체에서 아민이 4-메틸아닐린 하나로 고정되어 있다.",
+    "source": "rxn_yields/data.py, generate_buchwald_hartwig_rxns"
+  },
+  "evaluation_sheet": "FullCV_01",
+  "train_rows": 2767,
+  "test_rows": 1188,
+  "label_standardization": {
+    "note": "학습 때 수율을 학습 집합의 평균·표준편차로 표준화했으므로 모델 출력은 z-점수다. 퍼센트로 읽으려면 되돌려야 한다.",
+    "train_mean_percent": 32.71,
+    "train_std_percentage_points": 27.16
+  },
+  "test_r2": 0.9485,
+  "test_mae_percentage_points": 4.23,
+  "in_domain_controls": [
+    {
+      "reaction_smiles": "Brc1ccccn1.Cc1ccc(N)cc1.O=S(=O)(O[Pd]1c2ccccc2-c2ccccc2N~1)C(F)(F)F.COc1ccc(OC)c(P(C(C)(C)C)C(C)(C)C)c1-c1c(C(C)C)cc(C(C)C)cc1C(C)C.CN(C)C(=NC(C)(C)C)N(C)C.c1ccc(CN(Cc2ccccc2)c2ccno2)cc1>>Cc1ccc(Nc2ccccn2)cc1",
+      "true_yield": 38.07,
+      "predicted_yield": 46.34,
+      "error": 8.27
+    },
+    {
+      "reaction_smiles": "Brc1cccnc1.Cc1ccc(N)cc1.O=S(=O)(O[Pd]1c2ccccc2-c2ccccc2N~1)C(F)(F)F.CC(C)c1cc(C(C)C)c(-c2ccccc2P(C(C)(C)C)C(C)(C)C)c(C(C)C)c1.CCN=P(N=P(N(C)C)(N(C)C)N(C)C)(N(C)C)N(C)C.COC(=O)c1ccno1>>Cc1ccc(Nc2cccnc2)cc1",
+      "true_yield": 14.82,
+      "predicted_yield": 12.15,
+      "error": -2.67
+    },
+    {
+      "reaction_smiles": "FC(F)(F)c1ccc(Br)cc1.Cc1ccc(N)cc1.O=S(=O)(O[Pd]1c2ccccc2-c2ccccc2N~1)C(F)(F)F.COc1ccc(OC)c(P([C@]23C[C@H]4C[C@H](C[C@H](C4)C2)C3)[C@]23C[C@H]4C[C@H](C[C@H](C4)C2)C3)c1-c1c(C(C)C)cc(C(C)C)cc1C(C)C.CCN=P(N=P(N(C)C)(N(C)C)N(C)C)(N(C)C)N(C)C.Fc1cccc(F)c1-c1ccno1>>Cc1ccc(Nc2ccc(C(F)(F)F)cc2)cc1",
+      "true_yield": 12.16,
+      "predicted_yield": 9.0,
+      "error": -3.17
+    },
+    {
+      "reaction_smiles": "FC(F)(F)c1ccc(Cl)cc1.Cc1ccc(N)cc1.O=S(=O)(O[Pd]1c2ccccc2-c2ccccc2N~1)C(F)(F)F.CC(C)c1cc(C(C)C)c(-c2ccccc2P(C2CCCCC2)C2CCCCC2)c(C(C)C)c1.CN1CCCN2CCCN=C12.CCOC(=O)c1cc(OC)no1>>Cc1ccc(Nc2ccc(C(F)(F)F)cc2)cc1",
+      "true_yield": 8.29,
+      "predicted_yield": 11.57,
+      "error": 3.29
+    },
+    {
+      "reaction_smiles": "COc1ccc(Cl)cc1.Cc1ccc(N)cc1.O=S(=O)(O[Pd]1c2ccccc2-c2ccccc2N~1)C(F)(F)F.COc1ccc(OC)c(P([C@]23C[C@H]4C[C@H](C[C@H](C4)C2)C3)[C@]23C[C@H]4C[C@H](C[C@H](C4)C2)C3)c1-c1c(C(C)C)cc(C(C)C)cc1C(C)C.CN1CCCN2CCCN=C12.c1ccc(-c2ccon2)cc1>>COc1ccc(Nc2ccc(C)cc2)cc1",
+      "true_yield": 1.07,
+      "predicted_yield": 1.87,
+      "error": 0.8
+    }
+  ],
+  "steps": {
+    "vortioxetine_step1": {
+      "label": "1단계 - 아릴 싸이오에터 형성",
+      "applicable_as_yield_prediction": false,
+      "judgement_reason": "황-탄소 결합을 만드는 반응으로 반응 유형이 학습 범위 밖이다.",
+      "predicted_yield": null
+    },
+    "vortioxetine_step2": {
+      "label": "2단계 - Buchwald-Hartwig C-N 커플링",
+      "applicable_as_yield_prediction": false,
+      "judgement_reason": "반응 유형은 학습 범위 안이다. 아릴 할라이드와 아민의 팔라듐 촉매 C-N 커플링이기 때문이다. 그러나 입력 구성이 다르다. 학습 반응 3,955건은 아민이 모두 4-메틸아닐린으로 고정되어 있고, 이 값은 저장소 코드에 상수로 적혀 있다. 표적 반응의 아민은 피페라진으로, 방향족 아민이 아닌 지방족 고리 이차 아민이다. 또한 학습 입력에는 첨가제 칸이 있으나 표적 반응의 조건에는 해당 성분이 없다. 두 번째 판정 기준을 만족하지 않으므로 산출율 수치를 내지 않는다.",
+      "predicted_yield": null
+    }
+  },
+  "run_at": "2026-12-18T03:20:27.400589+00:00"
+}

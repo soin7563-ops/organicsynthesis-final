@@ -1,0 +1,90 @@
+{
+  "model": "DRFP (2048 bit, radius 3) + RandomForestRegressor",
+  "repository": "https://github.com/reymond-group/drfp",
+  "training_data": "AstraZeneca ELN Buchwald-Hartwig set (data/az/az_no_rdkit.csv, 750건)",
+  "drfp_parameters": {
+    "n_folded_length": 2048,
+    "radius": 3,
+    "rings": true,
+    "include_hydrogens": true
+  },
+  "split_index": 0,
+  "n_estimators": 1000,
+  "random_state": 42,
+  "encoder_consistency_check": {
+    "checked": 50,
+    "identical": 22,
+    "all_match": false
+  },
+  "encoding_note": "우리 버전으로 전체 재인코딩(사전 인코딩과 불일치)",
+  "train_size": 577,
+  "test_size": 225,
+  "test_r2": 0.2289,
+  "test_mae_percentage_points": 20.91,
+  "mean_baseline_mae_percentage_points": 26.36,
+  "train_yield_mean_percent": 41.11,
+  "train_yield_std_percentage_points": 29.06,
+  "reference_values_from_course_example": {
+    "source": "교수 예시 results/propranolol/summary.json",
+    "train_plus_validation_samples": 577,
+    "test_samples": 225,
+    "mae_pp": 20.8,
+    "r2": 0.2315,
+    "mean_baseline_mae_pp": 26.36
+  },
+  "in_domain_controls": [
+    {
+      "reaction_smiles": "COC(=O)CN1CCNCC1.C1=CC(=CC=C1Br)Br.C1=CC=C(C=C1)P(C2=CC=CC=C2)C3=C(C4=CC=CC=C4C=C3)C5=C(C=CC6=CC=CC=C65)P(C7=CC=CC=C7)C8=CC=CC=C8.C1COCCO1.C(=O)([O-])[O-].[Cs+].[Cs+]>>COC(=O)CN1CCN(CC1)C2=CC=C(C=C2)Br",
+      "true_yield": 0.0,
+      "predicted_yield": 55.0,
+      "error": 55.0
+    },
+    {
+      "reaction_smiles": "C1CCNC1.CC(=O)N1CCN(CC1)C2=CC(=C(C=C2)NC3=NC=C(C(=N3)C4=CN=C5N4C=CC(=C5)Cl)Cl)OC.CC(C)C1=CC(=C(C(=C1)C(C)C)C2=CC=CC=C2P(C3CCCCC3)C4CCCCC4)C(C)C.COC1=CC=CC=C1.CC(C)(C)[O-].[Na+]>>CC(=O)N1CCN(CC1)C2=CC(=C(C=C2)NC3=NC=C(C(=N3)C4=CN=C5N4C=CC(=C5)N6CCCC6)Cl)OC",
+      "true_yield": 0.0,
+      "predicted_yield": 33.26,
+      "error": 33.26
+    },
+    {
+      "reaction_smiles": "COC1=C(C=CC(=C1)N)C#N.C1[C@H](OC2=C(CN1CCO)C=CC(=N2)Cl)C3=CC=CC=C3.C1CCC(CC1)P(C2CCCCC2)C3=CC=CC=C3C4=CC=CC=C4.COCCOC.C(=O)([O-])[O-].[Cs+].[Cs+]>>COC1=C(C=CC(=C1)NC2=NC3=C(CN(C[C@H](O3)C4=CC=CC=C4)CCO)C=C2)C#N",
+      "true_yield": 13.17,
+      "predicted_yield": 17.04,
+      "error": 3.87
+    },
+    {
+      "reaction_smiles": "CC1=CN=C(S1)N.C[C@@H](C1=NC=C(C=N1)F)NC2=NC(=NC(=N2)Cl)N3CCOCC3.C1=CC=C(C=C1)P(C2=CC=CC=C2)C3=C(C4=CC=CC=C4C=C3)C5=C(C=CC6=CC=CC=C65)P(C7=CC=CC=C7)C8=CC=CC=C8.C1COCCO1.C(=O)([O-])[O-].[Cs+].[Cs+]>>CC1=CN=C(S1)NC2=NC(=NC(=N2)N3CCOCC3)N[C@@H](C)C4=NC=C(C=N4)F",
+      "true_yield": 20.67,
+      "predicted_yield": 24.6,
+      "error": 3.93
+    },
+    {
+      "reaction_smiles": "C1=CC=C(C=C1)CN.C1=CC=C(C=C1)NC2=NC=CC(=C2)Cl.CC(C1CCCC1P(C2CCCCC2)C3CCCCC3)P(C(C)(C)C)C(C)(C)C.C1CCCC1.[Fe].CC(=O)N(C)C.CC(C)(C)[O-].[Na+]>>C1=CC=C(C=C1)CNC2=CC(=NC=C2)NC3=CC=CC=C3",
+      "true_yield": 5.65,
+      "predicted_yield": 55.41,
+      "error": 49.76
+    }
+  ],
+  "steps": {
+    "vortioxetine_step1": {
+      "label": "1단계 - 아릴 싸이오에터 형성",
+      "applicable_as_yield_prediction": false,
+      "judgement_reason": "황-탄소 결합을 만드는 반응이다. 학습 자료는 아릴 할라이드와 아민의 팔라듐 촉매 C-N 커플링만 담고 있어 반응 유형이 학습 범위 밖이다.",
+      "predicted_yield": null
+    },
+    "vortioxetine_step2": {
+      "label": "2단계 - Buchwald-Hartwig C-N 커플링",
+      "applicable_as_yield_prediction": true,
+      "judgement_reason": "아릴 브로마이드와 이차 아민의 팔라듐 촉매 C-N 커플링으로 반응 유형이 학습 범위 안이다. 입력도 아민·아릴할라이드·리간드·용매·염기로 학습 입력과 같은 구성이다.",
+      "reaction_smiles": "C1CNCCN1.Cc1ccc(Sc2ccccc2Br)c(C)c1.c1ccc(P(c2ccccc2)c2ccc3ccccc3c2c2c(P(c3ccccc3)c3ccccc3)ccc3ccccc32)cc1.Cc1ccccc1.CC(C)(C)O[Na]>>Cc1ccc(Sc2ccccc2N2CCNCC2)c(C)c1",
+      "condition_source": "ASKCOS v2 FP top-3 (Pd · BINAP · NaOtBu · 톨루엔, 47.3 °C)",
+      "predicted_yield": 28.43,
+      "tree_std_pp": 26.09,
+      "test_mae_pp": 20.91
+    }
+  },
+  "notes": [
+    "학습 입력에 온도가 들어 있지 않다. 따라서 이 모델의 예측값은 반응 온도에 반응하지 않는다.",
+    "단계별 산출율을 서로 곱해 전체 산출율로 적지 않는다."
+  ],
+  "run_at": "2026-12-18T04:35:36.704414+00:00"
+}

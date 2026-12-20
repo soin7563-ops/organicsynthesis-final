@@ -1,0 +1,65 @@
+[
+  {
+    "name": "propranolol",
+    "name_ko": "프로프라놀롤",
+    "smiles": "CC(C)NCC(O)COc1cccc2ccccc12",
+    "formula": "C16H21NO2",
+    "note": "대조군. 교수 예시와 동일한 물질"
+  },
+  {
+    "name": "vortioxetine",
+    "name_ko": "보티옥세틴",
+    "smiles": "Cc1ccc(Sc2ccccc2N2CCNCC2)c(C)c1",
+    "formula": "C18H22N2S",
+    "note": "Lundbeck 원 경로가 N-Boc-피페라진의 Buchwald-Hartwig 커플링"
+  },
+  {
+    "name": "olanzapine",
+    "name_ko": "올란자핀",
+    "smiles": "Cc1cc2c(s1)Nc1ccccc1N=C2N1CCN(C)CC1",
+    "formula": "C17H20N4S",
+    "note": "티에노벤조디아제핀. 아릴-N 다수"
+  },
+  {
+    "name": "clozapine",
+    "name_ko": "클로자핀",
+    "smiles": "CN1CCN(CC1)C1=Nc2cc(Cl)ccc2Nc2ccccc21",
+    "formula": "C18H19ClN4",
+    "note": "올란자핀과 골격 유사"
+  },
+  {
+    "name": "niraparib",
+    "name_ko": "니라파립",
+    "smiles": "NC(=O)c1cccc2cn(-c3ccc(C4CCCNC4)cc3)nc12",
+    "formula": "C19H20N4O",
+    "note": "인다졸 N-아릴 결합 보유"
+  },
+  {
+    "name": "erlotinib",
+    "name_ko": "엘로티닙",
+    "smiles": "C#Cc1cccc(Nc2ncnc3cc(OCCOC)c(OCCOC)cc23)c1",
+    "formula": "C22H23N3O4",
+    "note": "아닐리노-퀴나졸린. 문헌 경로는 SNAr"
+  },
+  {
+    "name": "aripiprazole",
+    "name_ko": "아리피프라졸",
+    "smiles": "Clc1cccc(Cl)c1N1CCN(CCCCOc2ccc3c(c2)NC(=O)CC3)CC1",
+    "formula": "C23H27Cl2N3O2",
+    "note": "N-아릴 피페라진. 문헌 경로는 알킬화"
+  },
+  {
+    "name": "gefitinib",
+    "name_ko": "게피티닙",
+    "smiles": "COc1cc2ncnc(Nc3ccc(F)c(Cl)c3)c2cc1OCCCN1CCOCC1",
+    "formula": "C22H24ClFN4O3",
+    "note": "엘로티닙과 같은 계열"
+  },
+  {
+    "name": "imatinib",
+    "name_ko": "이매티닙",
+    "smiles": "Cc1ccc(NC(=O)c2ccc(CN3CCN(C)CC3)cc2)cc1Nc1nccc(-c2cccnc2)n1",
+    "formula": "C29H31N7O",
+    "note": "분자가 커서 탐색 난이도 높음. 비교용"
+  }
+]

@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+~$*
+.DS_Store
+Thumbs.db
+
+# 중계기 기록은 report/ 로 옮긴 것만 커밋한다. 루트의 사본은 제외한다.
+/generation_log.txt

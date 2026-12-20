@@ -1,0 +1,70 @@
+{
+  "model": "SynthEx",
+  "role": "합성 경로 (두 번째 모델)",
+  "repository": "https://github.com/schwallergroup/synthex/tree/submission",
+  "branch": "submission",
+  "commit": "e4ff392ef0e9bdd58799922444901d6e76e5e6fd",
+  "executed_on_target": false,
+  "outcome": "표적 물질에는 실행하지 못했다. 설치와 오프라인 동작은 확인했다.",
+  "environment": {
+    "python": "3.11",
+    "rdkit": "2024.09.6",
+    "pydantic": "2.14.4",
+    "install": "pip install -e . (의존성은 pyproject의 core만)"
+  },
+  "what_worked": {
+    "install": "패키지 설치와 임포트 성공",
+    "offline_demo": {
+      "command": "python demo/run_demo.py",
+      "first_result": "실패 - ValueError: checkpoint digest mismatch: strategies.json",
+      "after_newline_fix": "SynthEx offline demo: PASS",
+      "stages_completed": [
+        "strategies",
+        "routes",
+        "reviewed_routes",
+        "analyses",
+        "stitched_routes"
+      ],
+      "note": "줄바꿈 처리만 바로잡으면 파이프라인 다섯 단계가 모두 돈다. 모델 자체의 문제가 아니다."
+    }
+  },
+  "blocker_1_windows_newline_bug": {
+    "summary": "윈도우에서는 오프라인 데모조차 돌지 않는다. 저장소 코드가 POSIX 줄바꿈을 가정한다.",
+    "location": "src/synthex/artifacts.py",
+    "mechanism": [
+      "write_checkpoint가 digest = sha256(text.encode())로 '문자열'의 해시를 저장한다.",
+      "같은 함수가 path.write_text(text)로 '텍스트 모드' 기록을 한다.",
+      "윈도우의 텍스트 모드는 \\n을 \\r\\n으로 바꾼다.",
+      "read_checkpoint는 digest_file()로 파일을 '바이너리'로 읽어 해시한다.",
+      "따라서 디스크 바이트의 해시가 저장된 해시와 항상 달라진다."
+    ],
+    "evidence": {
+      "file": "runs/nature-demo/strategies.json",
+      "size_bytes": 139,
+      "crlf_line_endings": 6,
+      "bare_lf_line_endings": 0,
+      "_digest_note": "아래 값은 SHA-256의 앞 32자리만 적은 것이다. 대조에는 전체 값을 썼다.",
+      "sha256_prefix_of_disk_bytes": "f52704c4b092582231684746aacc37e6",
+      "sha256_prefix_after_removing_cr": "7f62c2cb943e20ee4d3e91e6e3d6f1ab",
+      "sha256_prefix_expected_by_manifest": "7f62c2cb943e20ee4d3e91e6e3d6f1ab",
+      "conclusion": "매니페스트가 기대하는 해시는 CR을 제거한 문자열의 해시와 정확히 같다. 줄바꿈 변환이 원인임이 확정된다."
+    },
+    "workaround_used_for_diagnosis": "실행 중에만 Path.write_text가 newline=''로 기록하도록 바꿔 확인했다. 저장소 코드는 수정하지 않았다.",
+    "note": "저장소 README는 참조 환경을 macOS와 Ubuntu로 밝히고 있다. 윈도우는 시험 대상이 아니었다."
+  },
+  "blocker_2_missing_asset_manifest": {
+    "summary": "표적 실행에 필요한 자산 매니페스트 파일이 저장소에 없다.",
+    "error": "synthex: error: required environment variable 'SYNTHEX_ASSET_MANIFEST' is not set",
+    "what_it_is": "자산 경로와 SHA-256 요약을 담은 JSON 파일. instructions.md가 '별도로 공급되는 재고·정책 자산'이라고 밝히고 있다.",
+    "note": "AiZynthFinder 설정(SYNTHEX_AIZYNTHFINDER_CONFIG)은 우리가 가진 파일로 채울 수 있었으나, 이 매니페스트는 저자 쪽 자산의 해시를 담고 있어 우리 파일로 대신할 수 없다."
+  },
+  "blocker_3_gemini_credentials": {
+    "summary": "경로 탐색의 핵심 단계가 외부 유료 API 호출이다.",
+    "requirement": "GEMINI_API_KEY (Google Gen AI SDK)",
+    "source": "instructions.md - 'Live planning requires internet access and a Gemini API key'",
+    "why_it_matters": "SynthEx는 전략 생성과 비평을 대형 언어모델에 맡기는 구조다. 오프라인 데모가 도는 것은 미리 녹화된 응답(demo/replay-responses.json 5건)을 재생하기 때문이며, 새로운 표적에는 실제 호출이 필요하다.",
+    "decision": "유료 외부 API 자격증명을 쓰지 않기로 하여 실행하지 않았다."
+  },
+  "course_context": "수업 교안(w12 p.76)에서도 SynthEx 자율 실행이 'pipeline stage: routes · failed'로 끝났다. 이번 시도의 결과도 같은 방향이다.",
+  "conclusion": "경로 예측은 AiZynthFinder 단독 결과로 보고한다. SynthEx는 설치와 오프라인 동작까지 확인했고, 표적 실행을 막은 세 가지 원인을 위와 같이 특정했다."
+}

@@ -1,0 +1,460 @@
+{
+  "analysis": "반응 온도에서 물질의 상태 (가산점 4.2)",
+  "method": {
+    "tool": "EPI Suite MPBPWIN v1.44",
+    "access": "episuite.dev 공개 API (교안 4.2와 같은 경로)",
+    "rule": "실험값이 있으면 추정값보다 먼저 쓴다",
+    "cas_check": "CAS로 돌아온 구조를 우리 구조와 대조해 다르면 버린다"
+  },
+  "properties": {
+    "thiol": {
+      "label": "2-브로모벤젠싸이올",
+      "smiles": "Sc1ccccc1Br",
+      "role": "1단계 반응물",
+      "cas_requested": "6320-02-1",
+      "cas_used": "6320-02-1",
+      "cas_rejected_reason": null,
+      "name_from_database": "Benzenethiol, 2-bromo-",
+      "melting_point_C": 19.6,
+      "melting_point_kind": "추정값",
+      "boiling_point_C": 228.5,
+      "boiling_point_kind": "추정값",
+      "estimated_melting_point_C": 19.6,
+      "estimated_boiling_point_C": 228.5,
+      "source": "module:mpbpvp"
+    },
+    "aryl_iodide": {
+      "label": "1-아이오도-2,4-다이메틸벤젠",
+      "smiles": "Cc1ccc(I)c(C)c1",
+      "role": "1단계 반응물",
+      "cas_requested": "4214-28-2",
+      "cas_used": "4214-28-2",
+      "cas_rejected_reason": null,
+      "name_from_database": "Benzene, 1-iodo-2,4-dimethyl-",
+      "melting_point_C": 19.5,
+      "melting_point_kind": "추정값",
+      "boiling_point_C": 233.6,
+      "boiling_point_kind": "추정값",
+      "estimated_melting_point_C": 19.5,
+      "estimated_boiling_point_C": 233.6,
+      "source": "module:mpbpvp"
+    },
+    "intermediate": {
+      "label": "(2-브로모페닐)(2,4-다이메틸페닐)설페인",
+      "smiles": "Cc1ccc(Sc2ccccc2Br)c(C)c1",
+      "role": "1단계 생성물 / 2단계 반응물",
+      "cas_requested": null,
+      "cas_used": null,
+      "cas_rejected_reason": null,
+      "melting_point_C": 116.5,
+      "melting_point_kind": "추정값",
+      "boiling_point_C": 357.8,
+      "boiling_point_kind": "추정값",
+      "estimated_melting_point_C": 116.5,
+      "estimated_boiling_point_C": 357.8,
+      "source": "module:mpbpvp"
+    },
+    "piperazine": {
+      "label": "피페라진",
+      "smiles": "C1CNCCN1",
+      "role": "2단계 반응물",
+      "cas_requested": "110-85-0",
+      "cas_used": "110-85-0",
+      "cas_rejected_reason": null,
+      "name_from_database": "PIPERAZINE",
+      "melting_point_C": 106.0,
+      "melting_point_kind": "실험값",
+      "boiling_point_C": 146.0,
+      "boiling_point_kind": "실험값",
+      "estimated_melting_point_C": 7.3,
+      "estimated_boiling_point_C": 163.7,
+      "source": "experimental:EpiUnified:MeltingPoints"
+    },
+    "vortioxetine": {
+      "label": "보티옥세틴",
+      "smiles": "Cc1ccc(Sc2ccccc2N2CCNCC2)c(C)c1",
+      "role": "2단계 생성물",
+      "cas_requested": null,
+      "cas_used": null,
+      "cas_rejected_reason": null,
+      "melting_point_C": 174.6,
+      "melting_point_kind": "추정값",
+      "boiling_point_C": 425.9,
+      "boiling_point_kind": "추정값",
+      "estimated_melting_point_C": 174.6,
+      "estimated_boiling_point_C": 425.9,
+      "source": "module:mpbpvp"
+    },
+    "toluene": {
+      "label": "톨루엔",
+      "smiles": "Cc1ccccc1",
+      "role": "용매 (두 단계 모두)",
+      "cas_requested": "108-88-3",
+      "cas_used": "108-88-3",
+      "cas_rejected_reason": null,
+      "name_from_database": "TOLUENE",
+      "melting_point_C": -94.9,
+      "melting_point_kind": "실험값",
+      "boiling_point_C": 110.6,
+      "boiling_point_kind": "실험값",
+      "estimated_melting_point_C": -59.2,
+      "estimated_boiling_point_C": 125.7,
+      "source": "experimental:EpiUnified:MeltingPoints:LEIGHTON,DTJR & CALO,JM:1981"
+    },
+    "isopropanol": {
+      "label": "이소프로판올",
+      "smiles": "CC(C)O",
+      "role": "용매 (1단계 3순위)",
+      "cas_requested": "67-63-0",
+      "cas_used": "67-63-0",
+      "cas_rejected_reason": null,
+      "name_from_database": "ISOPROPANOL",
+      "melting_point_C": -89.5,
+      "melting_point_kind": "실험값",
+      "boiling_point_C": 82.3,
+      "boiling_point_kind": "실험값",
+      "estimated_melting_point_C": -89.2,
+      "estimated_boiling_point_C": 67.0,
+      "source": "experimental:EpiUnified:MeltingPoints:Physprop calculated - based upon VP / Water Sol data:"
+    },
+    "ethylene_glycol": {
+      "label": "에틸렌글라이콜",
+      "smiles": "OCCO",
+      "role": "용매 (1단계 3순위)",
+      "cas_requested": "107-21-1",
+      "cas_used": "107-21-1",
+      "cas_rejected_reason": null,
+      "name_from_database": "ETHYLENE GLYCOL",
+      "melting_point_C": -13.0,
+      "melting_point_kind": "실험값",
+      "boiling_point_C": 197.3,
+      "boiling_point_kind": "실험값",
+      "estimated_melting_point_C": -31.6,
+      "estimated_boiling_point_C": 153.5,
+      "source": "experimental:EpiUnified:MeltingPoints:Alcohol slope analogy:"
+    }
+  },
+  "estimate_vs_experiment": [
+    {
+      "compound": "피페라진",
+      "property": "녹는점",
+      "experimental": 106.0,
+      "estimated": 7.3,
+      "difference": -98.7
+    },
+    {
+      "compound": "톨루엔",
+      "property": "녹는점",
+      "experimental": -94.9,
+      "estimated": -59.2,
+      "difference": 35.7
+    },
+    {
+      "compound": "이소프로판올",
+      "property": "녹는점",
+      "experimental": -89.5,
+      "estimated": -89.2,
+      "difference": 0.3
+    },
+    {
+      "compound": "에틸렌글라이콜",
+      "property": "녹는점",
+      "experimental": -13.0,
+      "estimated": -31.6,
+      "difference": -18.6
+    }
+  ],
+  "assessments": [
+    {
+      "step": 1,
+      "step_id": "V2",
+      "model": "ASKCOS",
+      "rank": 1,
+      "temperature_C": 30.72,
+      "compounds": [
+        {
+          "compound": "2-브로모벤젠싸이올",
+          "melting_point_C": 19.6,
+          "boiling_point_C": 228.5,
+          "value_kind": "추정값",
+          "state": "액체"
+        },
+        {
+          "compound": "1-아이오도-2,4-다이메틸벤젠",
+          "melting_point_C": 19.5,
+          "boiling_point_C": 233.6,
+          "value_kind": "추정값",
+          "state": "액체"
+        },
+        {
+          "compound": "(2-브로모페닐)(2,4-다이메틸페닐)설페인",
+          "melting_point_C": 116.5,
+          "boiling_point_C": 357.8,
+          "value_kind": "추정값",
+          "state": "고체"
+        },
+        {
+          "compound": "톨루엔",
+          "melting_point_C": -94.9,
+          "boiling_point_C": 110.6,
+          "value_kind": "실험값",
+          "state": "액체"
+        }
+      ],
+      "solids_at_temperature": [
+        "(2-브로모페닐)(2,4-다이메틸페닐)설페인"
+      ],
+      "solids_from_experimental_values": [],
+      "solids_from_estimated_values": [
+        "(2-브로모페닐)(2,4-다이메틸페닐)설페인"
+      ]
+    },
+    {
+      "step": 1,
+      "step_id": "V2",
+      "model": "ASKCOS",
+      "rank": 2,
+      "temperature_C": 37.69,
+      "compounds": [
+        {
+          "compound": "2-브로모벤젠싸이올",
+          "melting_point_C": 19.6,
+          "boiling_point_C": 228.5,
+          "value_kind": "추정값",
+          "state": "액체"
+        },
+        {
+          "compound": "1-아이오도-2,4-다이메틸벤젠",
+          "melting_point_C": 19.5,
+          "boiling_point_C": 233.6,
+          "value_kind": "추정값",
+          "state": "액체"
+        },
+        {
+          "compound": "(2-브로모페닐)(2,4-다이메틸페닐)설페인",
+          "melting_point_C": 116.5,
+          "boiling_point_C": 357.8,
+          "value_kind": "추정값",
+          "state": "고체"
+        },
+        {
+          "compound": "톨루엔",
+          "melting_point_C": -94.9,
+          "boiling_point_C": 110.6,
+          "value_kind": "실험값",
+          "state": "액체"
+        }
+      ],
+      "solids_at_temperature": [
+        "(2-브로모페닐)(2,4-다이메틸페닐)설페인"
+      ],
+      "solids_from_experimental_values": [],
+      "solids_from_estimated_values": [
+        "(2-브로모페닐)(2,4-다이메틸페닐)설페인"
+      ]
+    },
+    {
+      "step": 1,
+      "step_id": "V2",
+      "model": "ASKCOS",
+      "rank": 3,
+      "temperature_C": 59.57,
+      "compounds": [
+        {
+          "compound": "2-브로모벤젠싸이올",
+          "melting_point_C": 19.6,
+          "boiling_point_C": 228.5,
+          "value_kind": "추정값",
+          "state": "액체"
+        },
+        {
+          "compound": "1-아이오도-2,4-다이메틸벤젠",
+          "melting_point_C": 19.5,
+          "boiling_point_C": 233.6,
+          "value_kind": "추정값",
+          "state": "액체"
+        },
+        {
+          "compound": "(2-브로모페닐)(2,4-다이메틸페닐)설페인",
+          "melting_point_C": 116.5,
+          "boiling_point_C": 357.8,
+          "value_kind": "추정값",
+          "state": "고체"
+        },
+        {
+          "compound": "톨루엔",
+          "melting_point_C": -94.9,
+          "boiling_point_C": 110.6,
+          "value_kind": "실험값",
+          "state": "액체"
+        }
+      ],
+      "solids_at_temperature": [
+        "(2-브로모페닐)(2,4-다이메틸페닐)설페인"
+      ],
+      "solids_from_experimental_values": [],
+      "solids_from_estimated_values": [
+        "(2-브로모페닐)(2,4-다이메틸페닐)설페인"
+      ]
+    },
+    {
+      "step": 2,
+      "step_id": "V1",
+      "model": "ASKCOS",
+      "rank": 1,
+      "temperature_C": 53.9,
+      "compounds": [
+        {
+          "compound": "피페라진",
+          "melting_point_C": 106.0,
+          "boiling_point_C": 146.0,
+          "value_kind": "실험값",
+          "state": "고체"
+        },
+        {
+          "compound": "(2-브로모페닐)(2,4-다이메틸페닐)설페인",
+          "melting_point_C": 116.5,
+          "boiling_point_C": 357.8,
+          "value_kind": "추정값",
+          "state": "고체"
+        },
+        {
+          "compound": "보티옥세틴",
+          "melting_point_C": 174.6,
+          "boiling_point_C": 425.9,
+          "value_kind": "추정값",
+          "state": "고체"
+        },
+        {
+          "compound": "톨루엔",
+          "melting_point_C": -94.9,
+          "boiling_point_C": 110.6,
+          "value_kind": "실험값",
+          "state": "액체"
+        }
+      ],
+      "solids_at_temperature": [
+        "피페라진",
+        "(2-브로모페닐)(2,4-다이메틸페닐)설페인",
+        "보티옥세틴"
+      ],
+      "solids_from_experimental_values": [
+        "피페라진"
+      ],
+      "solids_from_estimated_values": [
+        "(2-브로모페닐)(2,4-다이메틸페닐)설페인",
+        "보티옥세틴"
+      ]
+    },
+    {
+      "step": 2,
+      "step_id": "V1",
+      "model": "ASKCOS",
+      "rank": 2,
+      "temperature_C": 65.09,
+      "compounds": [
+        {
+          "compound": "피페라진",
+          "melting_point_C": 106.0,
+          "boiling_point_C": 146.0,
+          "value_kind": "실험값",
+          "state": "고체"
+        },
+        {
+          "compound": "(2-브로모페닐)(2,4-다이메틸페닐)설페인",
+          "melting_point_C": 116.5,
+          "boiling_point_C": 357.8,
+          "value_kind": "추정값",
+          "state": "고체"
+        },
+        {
+          "compound": "보티옥세틴",
+          "melting_point_C": 174.6,
+          "boiling_point_C": 425.9,
+          "value_kind": "추정값",
+          "state": "고체"
+        },
+        {
+          "compound": "톨루엔",
+          "melting_point_C": -94.9,
+          "boiling_point_C": 110.6,
+          "value_kind": "실험값",
+          "state": "액체"
+        }
+      ],
+      "solids_at_temperature": [
+        "피페라진",
+        "(2-브로모페닐)(2,4-다이메틸페닐)설페인",
+        "보티옥세틴"
+      ],
+      "solids_from_experimental_values": [
+        "피페라진"
+      ],
+      "solids_from_estimated_values": [
+        "(2-브로모페닐)(2,4-다이메틸페닐)설페인",
+        "보티옥세틴"
+      ]
+    },
+    {
+      "step": 2,
+      "step_id": "V1",
+      "model": "ASKCOS",
+      "rank": 3,
+      "temperature_C": 47.34,
+      "compounds": [
+        {
+          "compound": "피페라진",
+          "melting_point_C": 106.0,
+          "boiling_point_C": 146.0,
+          "value_kind": "실험값",
+          "state": "고체"
+        },
+        {
+          "compound": "(2-브로모페닐)(2,4-다이메틸페닐)설페인",
+          "melting_point_C": 116.5,
+          "boiling_point_C": 357.8,
+          "value_kind": "추정값",
+          "state": "고체"
+        },
+        {
+          "compound": "보티옥세틴",
+          "melting_point_C": 174.6,
+          "boiling_point_C": 425.9,
+          "value_kind": "추정값",
+          "state": "고체"
+        },
+        {
+          "compound": "톨루엔",
+          "melting_point_C": -94.9,
+          "boiling_point_C": 110.6,
+          "value_kind": "실험값",
+          "state": "액체"
+        }
+      ],
+      "solids_at_temperature": [
+        "피페라진",
+        "(2-브로모페닐)(2,4-다이메틸페닐)설페인",
+        "보티옥세틴"
+      ],
+      "solids_from_experimental_values": [
+        "피페라진"
+      ],
+      "solids_from_estimated_values": [
+        "(2-브로모페닐)(2,4-다이메틸페닐)설페인",
+        "보티옥세틴"
+      ]
+    }
+  ],
+  "conclusion": {
+    "piperazine_melting_point_C": 106.0,
+    "step2_recommended_temperatures_C": [
+      53.9,
+      65.09,
+      47.34
+    ],
+    "piperazine_solid_at_all_recommended_temperatures": true,
+    "statement": "피페라진의 녹는점은 106.0 °C(실험값)다. 2단계로 추천된 온도는 47.3~65.1 °C이므로 세 후보 모두에서 피페라진은 고체다. 톨루엔에 녹는 만큼만 반응에 쓰이므로 반응 속도가 떨어진다. 이 결과는 조건 모델이 제시한 온도가 Buchwald-Hartwig 커플링의 통상 범위(80~110 °C)보다 낮다는 앞선 지적과 같은 방향을 가리킨다.",
+    "caveat": "추정값은 믿고 쓰기 어렵다. 피페라진의 녹는점을 EPI Suite는 7.3 °C로 추정했으나 실험값은 106.0 °C로 98.7 °C 어긋난다. 따라서 실험값이 없는 중간체와 보티옥세틴의 상태 판정은 근거로 삼지 않는다. 위 결론은 실험값이 있는 피페라진에만 기댄 것이다."
+  },
+  "run_at": "2026-12-18T04:26:46.119019+00:00"
+}

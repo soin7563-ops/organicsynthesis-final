@@ -1,0 +1,1394 @@
+{
+  "model": "ASKCOS context_recommender v2 FP",
+  "endpoint": "POST /api/v2/condition/FP",
+  "queried_at": "2026-12-16T20:12:02.799553+00:00",
+  "results": {
+    "control_ccbr": {
+      "label": "교안 1.3절 보조예시 (CCBr + 물)",
+      "request": {
+        "smiles": "CCBr.O>>CCO",
+        "reagents": [
+          "O"
+        ],
+        "n_conditions": 10
+      },
+      "expected_from_course_material": {
+        "top1_agents": [
+          "CCBr (REACTANT)",
+          "O (REACTANT)",
+          "O amt 8.29",
+          "O[Na] amt 1.17"
+        ],
+        "top1_temperature_K": 324.79,
+        "top1_score": 0.0507,
+        "source": "w13 p.5"
+      },
+      "response": [
+        {
+          "agents": [
+            {
+              "smi_or_name": "CCBr",
+              "role": "REACTANT",
+              "amt": 1.0
+            },
+            {
+              "smi_or_name": "O",
+              "role": "REACTANT",
+              "amt": 1.8950011730194092
+            },
+            {
+              "smi_or_name": "O",
+              "amt": 22.415115356445312
+            }
+          ],
+          "temperature": 332.95893677473066,
+          "score": 0.0672377273440361
+        },
+        {
+          "agents": [
+            {
+              "smi_or_name": "CCBr",
+              "role": "REACTANT",
+              "amt": 1.0
+            },
+            {
+              "smi_or_name": "O",
+              "role": "REACTANT",
+              "amt": 1.647447109222412
+            },
+            {
+              "smi_or_name": "O",
+              "amt": 8.293418884277344
+            },
+            {
+              "smi_or_name": "O[Na]",
+              "amt": 1.1739853620529175
+            }
+          ],
+          "temperature": 324.78622857928275,
+          "score": 0.05070232893679183
+        },
+        {
+          "agents": [
+            {
+              "smi_or_name": "CCBr",
+              "role": "REACTANT",
+              "amt": 1.0
+            },
+            {
+              "smi_or_name": "O",
+              "role": "REACTANT",
+              "amt": 1.4167869091033936
+            },
+            {
+              "smi_or_name": "O",
+              "amt": 18.802833557128906
+            },
+            {
+              "smi_or_name": "CCOCC",
+              "amt": 4.01476526260376
+            }
+          ],
+          "temperature": 327.2167226850986,
+          "score": 0.0503299351963733
+        },
+        {
+          "agents": [
+            {
+              "smi_or_name": "CCBr",
+              "role": "REACTANT",
+              "amt": 1.0
+            },
+            {
+              "smi_or_name": "O",
+              "role": "REACTANT",
+              "amt": 1.666688084602356
+            },
+            {
+              "smi_or_name": "O",
+              "amt": 13.711244583129883
+            },
+            {
+              "smi_or_name": "C1CCOC1",
+              "amt": 4.309108257293701
+            }
+          ],
+          "temperature": 314.59763844609256,
+          "score": 0.03569279088184096
+        },
+        {
+          "agents": [
+            {
+              "smi_or_name": "CCBr",
+              "role": "REACTANT",
+              "amt": 1.0
+            },
+            {
+              "smi_or_name": "O",
+              "role": "REACTANT",
+              "amt": 1.9360880851745605
+            },
+            {
+              "smi_or_name": "O",
+              "amt": 9.007094383239746
+            },
+            {
+              "smi_or_name": "O=S(=O)(O)O",
+              "amt": 0.5544787645339966
+            }
+          ],
+          "temperature": 336.85377736687656,
+          "score": 0.03508569109617232
+        },
+        {
+          "agents": [
+            {
+              "smi_or_name": "CCBr",
+              "role": "REACTANT",
+              "amt": 1.0
+            },
+            {
+              "smi_or_name": "O",
+              "role": "REACTANT",
+              "amt": 1.7437996864318848
+            },
+            {
+              "smi_or_name": "O",
+              "amt": 6.585361480712891
+            },
+            {
+              "smi_or_name": "Cc1ccccc1",
+              "amt": 3.308022975921631
+            }
+          ],
+          "temperature": 330.90765992403027,
+          "score": 0.03224443688000811
+        },
+        {
+          "agents": [
+            {
+              "smi_or_name": "CCBr",
+              "role": "REACTANT",
+              "amt": 1.0
+            },
+            {
+              "smi_or_name": "O",
+              "role": "REACTANT",
+              "amt": 1.4075299501419067
+            },
+            {
+              "smi_or_name": "O",
+              "amt": 2.5252342224121094
+            },
+            {
+              "smi_or_name": "[Li][AlH4]",
+              "amt": 0.7293919920921326
+            },
+            {
+              "smi_or_name": "CCOCC",
+              "amt": 8.92919921875
+            }
+          ],
+          "temperature": 308.55875181555746,
+          "score": 0.032121691095351804
+        },
+        {
+          "agents": [
+            {
+              "smi_or_name": "CCBr",
+              "role": "REACTANT",
+              "amt": 1.0
+            },
+            {
+              "smi_or_name": "O",
+              "role": "REACTANT",
+              "amt": 1.6427159309387207
+            },
+            {
+              "smi_or_name": "CO",
+              "amt": 3.9446005821228027
+            },
+            {
+              "smi_or_name": "O",
+              "amt": 10.59219741821289
+            }
+          ],
+          "temperature": 333.3922069787979,
+          "score": 0.027832045295230756
+        },
+        {
+          "agents": [
+            {
+              "smi_or_name": "CCBr",
+              "role": "REACTANT",
+              "amt": 1.0
+            },
+            {
+              "smi_or_name": "O",
+              "role": "REACTANT",
+              "amt": 1.2683242559432983
+            },
+            {
+              "smi_or_name": "O",
+              "amt": 9.132329940795898
+            },
+            {
+              "smi_or_name": "CCOCC",
+              "amt": 2.181939125061035
+            },
+            {
+              "smi_or_name": "[Mg]",
+              "amt": 0.9250316619873047
+            }
+          ],
+          "temperature": 316.96554835438724,
+          "score": 0.026930025603024755
+        },
+        {
+          "agents": [
+            {
+              "smi_or_name": "CCBr",
+              "role": "REACTANT",
+              "amt": 1.0
+            },
+            {
+              "smi_or_name": "O",
+              "role": "REACTANT",
+              "amt": 1.5787301063537598
+            },
+            {
+              "smi_or_name": "CCO",
+              "amt": 1.639745831489563
+            },
+            {
+              "smi_or_name": "O",
+              "amt": 14.15555191040039
+            }
+          ],
+          "temperature": 341.99730620384213,
+          "score": 0.02572595489358387
+        }
+      ]
+    },
+    "control_propranolol_step1": {
+      "label": "교안 3.2절 프로프라놀롤 1단계",
+      "request": {
+        "smiles": "ClCC1CO1.Oc1cccc2ccccc12>>c1ccc2c(OCC3CO3)cccc2c1",
+        "reagents": [],
+        "n_conditions": 10
+      },
+      "expected_from_course_material": {
+        "top1_agents": [
+          "DMF",
+          "물",
+          "NaH"
+        ],
+        "top1_temperature_K": 290.55,
+        "top1_score": 0.01203,
+        "source": "w13 p.14"
+      },
+      "response": [
+        {
+          "agents": [
+            {
+              "smi_or_name": "ClCC1CO1",
+              "role": "REACTANT",
+              "amt": 2.101391077041626
+            },
+            {
+              "smi_or_name": "Oc1cccc2ccccc12",
+              "role": "REACTANT",
+              "amt": 1.0
+            },
+            {
+              "smi_or_name": "CN(C)C=O",
+              "amt": 25.22949981689453
+            },
+            {
+              "smi_or_name": "O",
+              "amt": 64.13456726074219
+            },
+            {
+              "smi_or_name": "[NaH]",
+              "amt": 1.626904845237732
+            }
+          ],
+          "temperature": 290.5476579844951,
+          "score": 0.012031712238433313
+        },
+        {
+          "agents": [
+            {
+              "smi_or_name": "ClCC1CO1",
+              "role": "REACTANT",
+              "amt": 2.3040428161621094
+            },
+            {
+              "smi_or_name": "Oc1cccc2ccccc12",
+              "role": "REACTANT",
+              "amt": 1.0
+            },
+            {
+              "smi_or_name": "CN(C)C=O",
+              "amt": 27.670164108276367
+            },
+            {
+              "smi_or_name": "[NaH]",
+              "amt": 1.7493374347686768
+            }
+          ],
+          "temperature": 291.28460156321523,
+          "score": 0.011616664403362334
+        },
+        {
+          "agents": [
+            {
+              "smi_or_name": "ClCC1CO1",
+              "role": "REACTANT",
+              "amt": 3.229182481765747
+            },
+            {
+              "smi_or_name": "Oc1cccc2ccccc12",
+              "role": "REACTANT",
+              "amt": 1.0
+            },
+            {
+              "smi_or_name": "O",
+              "amt": 20.591297149658203
+            },
+            {
+              "smi_or_name": "O[Na]",
+              "amt": 1.7861806154251099
+            }
+          ],
+          "temperature": 312.07460308670994,
+          "score": 0.009301162242588541
+        },
+        {
+          "agents": [
+            {
+              "smi_or_name": "ClCC1CO1",
+              "role": "REACTANT",
+              "amt": 2.8566620349884033
+            },
+            {
+              "smi_or_name": "Oc1cccc2ccccc12",
+              "role": "REACTANT",
+              "amt": 1.0
+            },
+            {
+              "smi_or_name": "O=C(O[K])O[K]",
+              "amt": 1.386359691619873
+            },
+            {
+              "smi_or_name": "CC(C)=O",
+              "amt": 28.216964721679688
+            }
+          ],
+          "temperature": 312.89861750006673,
+          "score": 0.007216695152127673
+        },
+        {
+          "agents": [
+            {
+              "smi_or_name": "ClCC1CO1",
+              "role": "REACTANT",
+              "amt": 2.6704423427581787
+            },
+            {
+              "smi_or_name": "Oc1cccc2ccccc12",
+              "role": "REACTANT",
+              "amt": 1.0
+            },
+            {
+              "smi_or_name": "O",
+              "amt": 21.24325942993164
+            },
+            {
+              "smi_or_name": "O[Na]",
+              "amt": 1.9459688663482666
+            },
+            {
+              "smi_or_name": "CCOCC",
+              "amt": 42.639930725097656
+            }
+          ],
+          "temperature": 297.53426213264464,
+          "score": 0.006179729844552325
+        },
+        {
+          "agents": [
+            {
+              "smi_or_name": "ClCC1CO1",
+              "role": "REACTANT",
+              "amt": 2.869220018386841
+            },
+            {
+              "smi_or_name": "Oc1cccc2ccccc12",
+              "role": "REACTANT",
+              "amt": 1.0
+            },
+            {
+              "smi_or_name": "CCO",
+              "amt": 40.53157043457031
+            },
+            {
+              "smi_or_name": "O",
+              "amt": 16.532339096069336
+            },
+            {
+              "smi_or_name": "O[Na]",
+              "amt": 1.6657581329345703
+            }
+          ],
+          "temperature": 305.39326785206794,
+          "score": 0.005631374339331173
+        },
+        {
+          "agents": [
+            {
+              "smi_or_name": "ClCC1CO1",
+              "role": "REACTANT",
+              "amt": 3.498889446258545
+            },
+            {
+              "smi_or_name": "Oc1cccc2ccccc12",
+              "role": "REACTANT",
+              "amt": 1.0
+            },
+            {
+              "smi_or_name": "O[Na]",
+              "amt": 1.8341052532196045
+            }
+          ],
+          "temperature": 320.0944326102733,
+          "score": 0.004745380706344449
+        },
+        {
+          "agents": [
+            {
+              "smi_or_name": "ClCC1CO1",
+              "role": "REACTANT",
+              "amt": 3.0981509685516357
+            },
+            {
+              "smi_or_name": "Oc1cccc2ccccc12",
+              "role": "REACTANT",
+              "amt": 1.0
+            },
+            {
+              "smi_or_name": "O",
+              "amt": 34.94498825073242
+            },
+            {
+              "smi_or_name": "O[Na]",
+              "amt": 1.7100067138671875
+            },
+            {
+              "smi_or_name": "CS(C)=O",
+              "amt": 8.994953155517578
+            }
+          ],
+          "temperature": 313.59189541339873,
+          "score": 0.003662149918659777
+        },
+        {
+          "agents": [
+            {
+              "smi_or_name": "ClCC1CO1",
+              "role": "REACTANT",
+              "amt": 2.596834182739258
+            },
+            {
+              "smi_or_name": "Oc1cccc2ccccc12",
+              "role": "REACTANT",
+              "amt": 1.0
+            },
+            {
+              "smi_or_name": "[NaH]",
+              "amt": 1.5742131471633911
+            }
+          ],
+          "temperature": 298.2128220140934,
+          "score": 0.00330692246021963
+        },
+        {
+          "agents": [
+            {
+              "smi_or_name": "ClCC1CO1",
+              "role": "REACTANT",
+              "amt": 3.0456981658935547
+            },
+            {
+              "smi_or_name": "Oc1cccc2ccccc12",
+              "role": "REACTANT",
+              "amt": 1.0
+            },
+            {
+              "smi_or_name": "O",
+              "amt": 12.780044555664062
+            },
+            {
+              "smi_or_name": "O[Na]",
+              "amt": 1.4781780242919922
+            },
+            {
+              "smi_or_name": "CC(C)O",
+              "amt": 11.159096717834473
+            }
+          ],
+          "temperature": 310.6795160114765,
+          "score": 0.0030681405697391435
+        }
+      ]
+    },
+    "control_propranolol_step2": {
+      "label": "교안 3.2절 프로프라놀롤 2단계",
+      "request": {
+        "smiles": "CC(C)N.c1ccc2c(OCC3CO3)cccc2c1>>CC(C)NCC(O)COc1cccc2ccccc12",
+        "reagents": [],
+        "n_conditions": 10
+      },
+      "expected_from_course_material": {
+        "top1_agents": [
+          "이소프로판올"
+        ],
+        "top1_temperature_K": 329.61,
+        "top1_score": 0.18382,
+        "source": "w13 p.14"
+      },
+      "response": [
+        {
+          "agents": [
+            {
+              "smi_or_name": "CC(C)N",
+              "role": "REACTANT",
+              "amt": 6.8256330490112305
+            },
+            {
+              "smi_or_name": "c1ccc2c(OCC3CO3)cccc2c1",
+              "role": "REACTANT",
+              "amt": 1.0
+            },
+            {
+              "smi_or_name": "CC(C)O",
+              "amt": 57.30826187133789
+            }
+          ],
+          "temperature": 329.6055374085903,
+          "score": 0.18381881979081882
+        },
+        {
+          "agents": [
+            {
+              "smi_or_name": "CC(C)N",
+              "role": "REACTANT",
+              "amt": 5.9000115394592285
+            },
+            {
+              "smi_or_name": "c1ccc2c(OCC3CO3)cccc2c1",
+              "role": "REACTANT",
+              "amt": 1.0
+            },
+            {
+              "smi_or_name": "CO",
+              "amt": 32.409812927246094
+            }
+          ],
+          "temperature": 318.8835488677025,
+          "score": 0.1771724265951775
+        },
+        {
+          "agents": [
+            {
+              "smi_or_name": "CC(C)N",
+              "role": "REACTANT",
+              "amt": 6.058754920959473
+            },
+            {
+              "smi_or_name": "c1ccc2c(OCC3CO3)cccc2c1",
+              "role": "REACTANT",
+              "amt": 1.0
+            },
+            {
+              "smi_or_name": "CCO",
+              "amt": 63.31929397583008
+            }
+          ],
+          "temperature": 329.89595804214474,
+          "score": 0.09079193159309273
+        },
+        {
+          "agents": [
+            {
+              "smi_or_name": "CC(C)N",
+              "role": "REACTANT",
+              "amt": 5.782310962677002
+            },
+            {
+              "smi_or_name": "c1ccc2c(OCC3CO3)cccc2c1",
+              "role": "REACTANT",
+              "amt": 1.0
+            },
+            {
+              "smi_or_name": "CCCCO",
+              "amt": 41.4864387512207
+            }
+          ],
+          "temperature": 337.4437034368515,
+          "score": 0.042454945482054196
+        },
+        {
+          "agents": [
+            {
+              "smi_or_name": "CC(C)N",
+              "role": "REACTANT",
+              "amt": 6.893918991088867
+            },
+            {
+              "smi_or_name": "c1ccc2c(OCC3CO3)cccc2c1",
+              "role": "REACTANT",
+              "amt": 1.0
+            },
+            {
+              "smi_or_name": "CCCO",
+              "amt": 38.29326248168945
+            }
+          ],
+          "temperature": 345.7092459440231,
+          "score": 0.03428810650406078
+        },
+        {
+          "agents": [
+            {
+              "smi_or_name": "CC(C)N",
+              "role": "REACTANT",
+              "amt": 5.647400379180908
+            },
+            {
+              "smi_or_name": "c1ccc2c(OCC3CO3)cccc2c1",
+              "role": "REACTANT",
+              "amt": 1.0
+            },
+            {
+              "smi_or_name": "CO",
+              "amt": 23.229694366455078
+            },
+            {
+              "smi_or_name": "CC(C)O",
+              "amt": 56.18794631958008
+            }
+          ],
+          "temperature": 314.9297384619713,
+          "score": 0.025393305006710172
+        },
+        {
+          "agents": [
+            {
+              "smi_or_name": "CC(C)N",
+              "role": "REACTANT",
+              "amt": 7.166408061981201
+            },
+            {
+              "smi_or_name": "c1ccc2c(OCC3CO3)cccc2c1",
+              "role": "REACTANT",
+              "amt": 1.0
+            }
+          ],
+          "temperature": 333.5900537967682,
+          "score": 0.019192619249224663
+        },
+        {
+          "agents": [
+            {
+              "smi_or_name": "CC(C)N",
+              "role": "REACTANT",
+              "amt": 6.935609340667725
+            },
+            {
+              "smi_or_name": "c1ccc2c(OCC3CO3)cccc2c1",
+              "role": "REACTANT",
+              "amt": 1.0
+            },
+            {
+              "smi_or_name": "O",
+              "amt": 9.435847282409668
+            },
+            {
+              "smi_or_name": "CC(C)O",
+              "amt": 34.15025329589844
+            }
+          ],
+          "temperature": 323.15877894759177,
+          "score": 0.019070131576851695
+        },
+        {
+          "agents": [
+            {
+              "smi_or_name": "CC(C)N",
+              "role": "REACTANT",
+              "amt": 5.964512825012207
+            },
+            {
+              "smi_or_name": "c1ccc2c(OCC3CO3)cccc2c1",
+              "role": "REACTANT",
+              "amt": 1.0
+            },
+            {
+              "smi_or_name": "Cl",
+              "amt": 1.894027829170227
+            },
+            {
+              "smi_or_name": "CC(C)O",
+              "amt": 68.26331329345703
+            }
+          ],
+          "temperature": 331.23624324202535,
+          "score": 0.017209638493324485
+        },
+        {
+          "agents": [
+            {
+              "smi_or_name": "CC(C)N",
+              "role": "REACTANT",
+              "amt": 4.877036094665527
+            },
+            {
+              "smi_or_name": "c1ccc2c(OCC3CO3)cccc2c1",
+              "role": "REACTANT",
+              "amt": 1.0
+            },
+            {
+              "smi_or_name": "CO",
+              "amt": 21.723302841186523
+            },
+            {
+              "smi_or_name": "CCOCC",
+              "amt": 52.55942153930664
+            }
+          ],
+          "temperature": 317.64238244891163,
+          "score": 0.01181702886340124
+        }
+      ]
+    },
+    "vortioxetine_step1": {
+      "label": "보티옥세틴 1단계 - 아릴 싸이오에터 형성",
+      "request": {
+        "smiles": "Sc1ccccc1Br.Cc1ccc(I)c(C)c1>>Cc1ccc(Sc2ccccc2Br)c(C)c1",
+        "reagents": [],
+        "n_conditions": 10
+      },
+      "expected_from_course_material": null,
+      "response": [
+        {
+          "agents": [
+            {
+              "smi_or_name": "Sc1ccccc1Br",
+              "role": "REACTANT",
+              "amt": 1.0
+            },
+            {
+              "smi_or_name": "Cc1ccc(I)c(C)c1",
+              "role": "REACTANT",
+              "amt": 1.0
+            },
+            {
+              "smi_or_name": "Cc1ccccc1",
+              "amt": 15.710356712341309
+            },
+            {
+              "smi_or_name": "[Pd]",
+              "amt": 0.009255056269466877
+            },
+            {
+              "smi_or_name": "CC(C)(C)O[Na]",
+              "amt": 3.209934949874878
+            },
+            {
+              "smi_or_name": "c1ccc(P(c2ccccc2)c2ccc3ccccc3c2c2c(P(c3ccccc3)c3ccccc3)ccc3ccccc32)cc1",
+              "amt": 0.01977962628006935
+            }
+          ],
+          "temperature": 303.87428230047226,
+          "score": 0.07500616763488345
+        },
+        {
+          "agents": [
+            {
+              "smi_or_name": "Sc1ccccc1Br",
+              "role": "REACTANT",
+              "amt": 1.0
+            },
+            {
+              "smi_or_name": "Cc1ccc(I)c(C)c1",
+              "role": "REACTANT",
+              "amt": 1.0
+            },
+            {
+              "smi_or_name": "Cc1ccccc1",
+              "amt": 16.12196922302246
+            },
+            {
+              "smi_or_name": "[Pd]",
+              "amt": 0.01477291900664568
+            },
+            {
+              "smi_or_name": "O=C(O[Cs])O[Cs]",
+              "amt": 1.5488994121551514
+            },
+            {
+              "smi_or_name": "c1ccc(P(c2ccccc2)c2ccc3ccccc3c2c2c(P(c3ccccc3)c3ccccc3)ccc3ccccc32)cc1",
+              "amt": 0.03147976100444794
+            }
+          ],
+          "temperature": 310.8399816334247,
+          "score": 0.007629703187640416
+        },
+        {
+          "agents": [
+            {
+              "smi_or_name": "Sc1ccccc1Br",
+              "role": "REACTANT",
+              "amt": 1.0
+            },
+            {
+              "smi_or_name": "Cc1ccc(I)c(C)c1",
+              "role": "REACTANT",
+              "amt": 1.0
+            },
+            {
+              "smi_or_name": "O=C(O[K])O[K]",
+              "amt": 0.8050664067268372
+            },
+            {
+              "smi_or_name": "CC(C)O",
+              "amt": 36.60902404785156
+            },
+            {
+              "smi_or_name": "[Cu]I",
+              "amt": 0.06879625469446182
+            },
+            {
+              "smi_or_name": "OCCO",
+              "amt": 6.785190105438232
+            }
+          ],
+          "temperature": 332.72449024915693,
+          "score": 0.00437989125041889
+        },
+        {
+          "agents": [
+            {
+              "smi_or_name": "Sc1ccccc1Br",
+              "role": "REACTANT",
+              "amt": 1.0
+            },
+            {
+              "smi_or_name": "Cc1ccc(I)c(C)c1",
+              "role": "REACTANT",
+              "amt": 1.0
+            },
+            {
+              "smi_or_name": "Cc1ccccc1",
+              "amt": 15.813986778259277
+            },
+            {
+              "smi_or_name": "CC(C)(C)O[Na]",
+              "amt": 3.398101329803467
+            },
+            {
+              "smi_or_name": "c1ccc(P(c2ccccc2)c2ccc3ccccc3c2c2c(P(c3ccccc3)c3ccccc3)ccc3ccccc32)cc1",
+              "amt": 0.02152387425303459
+            }
+          ],
+          "temperature": 301.24766716361046,
+          "score": 0.003289168898038465
+        },
+        {
+          "agents": [
+            {
+              "smi_or_name": "Sc1ccccc1Br",
+              "role": "REACTANT",
+              "amt": 1.0
+            },
+            {
+              "smi_or_name": "Cc1ccc(I)c(C)c1",
+              "role": "REACTANT",
+              "amt": 1.0
+            },
+            {
+              "smi_or_name": "Cc1ccccc1",
+              "amt": 7.9655327796936035
+            },
+            {
+              "smi_or_name": "O=C(O[K])O[K]",
+              "amt": 0.917140543460846
+            },
+            {
+              "smi_or_name": "[Cu]I",
+              "amt": 0.0715816542506218
+            },
+            {
+              "smi_or_name": "OCCO",
+              "amt": 7.916167736053467
+            }
+          ],
+          "temperature": 335.6657195985317,
+          "score": 0.0026623265758480476
+        },
+        {
+          "agents": [
+            {
+              "smi_or_name": "Sc1ccccc1Br",
+              "role": "REACTANT",
+              "amt": 1.0
+            },
+            {
+              "smi_or_name": "Cc1ccc(I)c(C)c1",
+              "role": "REACTANT",
+              "amt": 1.0
+            },
+            {
+              "smi_or_name": "Cc1ccccc1",
+              "amt": 8.2881441116333
+            },
+            {
+              "smi_or_name": "O=C(O[K])O[K]",
+              "amt": 1.4232633113861084
+            },
+            {
+              "smi_or_name": "[Cu]I",
+              "amt": 0.07139679789543152
+            }
+          ],
+          "temperature": 306.3798644185066,
+          "score": 0.002626327370991188
+        },
+        {
+          "agents": [
+            {
+              "smi_or_name": "Sc1ccccc1Br",
+              "role": "REACTANT",
+              "amt": 1.0
+            },
+            {
+              "smi_or_name": "Cc1ccc(I)c(C)c1",
+              "role": "REACTANT",
+              "amt": 1.0
+            },
+            {
+              "smi_or_name": "Cc1ccccc1",
+              "amt": 13.70460033416748
+            },
+            {
+              "smi_or_name": "[Pd]",
+              "amt": 0.019084565341472626
+            },
+            {
+              "smi_or_name": "c1ccc(P(c2ccccc2)c2ccc3ccccc3c2c2c(P(c3ccccc3)c3ccccc3)ccc3ccccc32)cc1",
+              "amt": 0.02622842974960804
+            }
+          ],
+          "temperature": 304.38378018736836,
+          "score": 0.002269339797133753
+        },
+        {
+          "agents": [
+            {
+              "smi_or_name": "Sc1ccccc1Br",
+              "role": "REACTANT",
+              "amt": 1.0
+            },
+            {
+              "smi_or_name": "Cc1ccc(I)c(C)c1",
+              "role": "REACTANT",
+              "amt": 1.0
+            },
+            {
+              "smi_or_name": "O=C(O[K])O[K]",
+              "amt": 0.9606091976165771
+            },
+            {
+              "smi_or_name": "[Cu]I",
+              "amt": 0.06492791324853897
+            },
+            {
+              "smi_or_name": "OCCO",
+              "amt": 9.170506477355957
+            }
+          ],
+          "temperature": 337.2268078386783,
+          "score": 0.0020251341854127455
+        },
+        {
+          "agents": [
+            {
+              "smi_or_name": "Sc1ccccc1Br",
+              "role": "REACTANT",
+              "amt": 1.0
+            },
+            {
+              "smi_or_name": "Cc1ccc(I)c(C)c1",
+              "role": "REACTANT",
+              "amt": 1.0
+            },
+            {
+              "smi_or_name": "Cc1ccccc1",
+              "amt": 17.243837356567383
+            },
+            {
+              "smi_or_name": "CC(=O)[O-].CC(=O)[O-].[Pd+2]",
+              "amt": 0.03248818963766098
+            },
+            {
+              "smi_or_name": "CC(C)(C)O[Na]",
+              "amt": 3.393984079360962
+            },
+            {
+              "smi_or_name": "c1ccc(P(c2ccccc2)c2ccc3ccccc3c2c2c(P(c3ccccc3)c3ccccc3)ccc3ccccc32)cc1",
+              "amt": 0.022508995607495308
+            }
+          ],
+          "temperature": 308.3705759167671,
+          "score": 0.001875990779913288
+        },
+        {
+          "agents": [
+            {
+              "smi_or_name": "Sc1ccccc1Br",
+              "role": "REACTANT",
+              "amt": 1.0
+            },
+            {
+              "smi_or_name": "Cc1ccc(I)c(C)c1",
+              "role": "REACTANT",
+              "amt": 1.0
+            },
+            {
+              "smi_or_name": "O=C(O[K])O[K]",
+              "amt": 1.2130836248397827
+            },
+            {
+              "smi_or_name": "CC(C)O",
+              "amt": 38.24526596069336
+            },
+            {
+              "smi_or_name": "[Cu]I",
+              "amt": 0.06761929392814636
+            }
+          ],
+          "temperature": 307.59726056456566,
+          "score": 0.001848251358447369
+        }
+      ]
+    },
+    "vortioxetine_step2": {
+      "label": "보티옥세틴 2단계 - Buchwald-Hartwig C-N 커플링",
+      "request": {
+        "smiles": "C1CNCCN1.Cc1ccc(Sc2ccccc2Br)c(C)c1>>Cc1ccc(Sc2ccccc2N2CCNCC2)c(C)c1",
+        "reagents": [],
+        "n_conditions": 10
+      },
+      "expected_from_course_material": null,
+      "response": [
+        {
+          "agents": [
+            {
+              "smi_or_name": "C1CNCCN1",
+              "role": "REACTANT",
+              "amt": 2.321843147277832
+            },
+            {
+              "smi_or_name": "Cc1ccc(Sc2ccccc2Br)c(C)c1",
+              "role": "REACTANT",
+              "amt": 1.0
+            },
+            {
+              "smi_or_name": "Cc1ccccc1",
+              "amt": 14.161676406860352
+            },
+            {
+              "smi_or_name": "[Pd]",
+              "amt": 0.031316127628088
+            },
+            {
+              "smi_or_name": "c1ccc(P(c2ccccc2)c2ccc3ccccc3c2c2c(P(c3ccccc3)c3ccccc3)ccc3ccccc32)cc1",
+              "amt": 0.0505153052508831
+            }
+          ],
+          "temperature": 327.0544987142086,
+          "score": 0.07828785099373867
+        },
+        {
+          "agents": [
+            {
+              "smi_or_name": "C1CNCCN1",
+              "role": "REACTANT",
+              "amt": 2.279000759124756
+            },
+            {
+              "smi_or_name": "Cc1ccc(Sc2ccccc2Br)c(C)c1",
+              "role": "REACTANT",
+              "amt": 1.0
+            },
+            {
+              "smi_or_name": "Cc1ccccc1",
+              "amt": 14.826249122619629
+            },
+            {
+              "smi_or_name": "CC(=O)[O-].CC(=O)[O-].[Pd+2]",
+              "amt": 0.05881568044424057
+            },
+            {
+              "smi_or_name": "c1ccc(P(c2ccccc2)c2ccc3ccccc3c2c2c(P(c3ccccc3)c3ccccc3)ccc3ccccc32)cc1",
+              "amt": 0.0546206533908844
+            }
+          ],
+          "temperature": 338.2377933561802,
+          "score": 0.05024801089566791
+        },
+        {
+          "agents": [
+            {
+              "smi_or_name": "C1CNCCN1",
+              "role": "REACTANT",
+              "amt": 1.9879083633422852
+            },
+            {
+              "smi_or_name": "Cc1ccc(Sc2ccccc2Br)c(C)c1",
+              "role": "REACTANT",
+              "amt": 1.0
+            },
+            {
+              "smi_or_name": "Cc1ccccc1",
+              "amt": 14.977947235107422
+            },
+            {
+              "smi_or_name": "[Pd]",
+              "amt": 0.017590224742889404
+            },
+            {
+              "smi_or_name": "CC(C)(C)O[Na]",
+              "amt": 2.5679640769958496
+            },
+            {
+              "smi_or_name": "c1ccc(P(c2ccccc2)c2ccc3ccccc3c2c2c(P(c3ccccc3)c3ccccc3)ccc3ccccc32)cc1",
+              "amt": 0.03924807906150818
+            }
+          ],
+          "temperature": 320.49230790138245,
+          "score": 0.03765821286749274
+        },
+        {
+          "agents": [
+            {
+              "smi_or_name": "C1CNCCN1",
+              "role": "REACTANT",
+              "amt": 2.090428113937378
+            },
+            {
+              "smi_or_name": "Cc1ccc(Sc2ccccc2Br)c(C)c1",
+              "role": "REACTANT",
+              "amt": 1.0
+            },
+            {
+              "smi_or_name": "Cc1ccccc1",
+              "amt": 15.229689598083496
+            },
+            {
+              "smi_or_name": "CC(C)(C)O[Na]",
+              "amt": 2.6169607639312744
+            },
+            {
+              "smi_or_name": "c1ccc(P(c2ccccc2)c2ccc3ccccc3c2c2c(P(c3ccccc3)c3ccccc3)ccc3ccccc32)cc1",
+              "amt": 0.04023107886314392
+            }
+          ],
+          "temperature": 322.6822663843632,
+          "score": 0.030513374917415948
+        },
+        {
+          "agents": [
+            {
+              "smi_or_name": "C1CNCCN1",
+              "role": "REACTANT",
+              "amt": 2.2425754070281982
+            },
+            {
+              "smi_or_name": "Cc1ccc(Sc2ccccc2Br)c(C)c1",
+              "role": "REACTANT",
+              "amt": 1.0
+            },
+            {
+              "smi_or_name": "Cc1ccccc1",
+              "amt": 14.908698081970215
+            },
+            {
+              "smi_or_name": "[Pd]",
+              "amt": 0.032809458673000336
+            },
+            {
+              "smi_or_name": "O=C(C=Cc1ccccc1)C=Cc1ccccc1",
+              "amt": 0.04322722926735878
+            },
+            {
+              "smi_or_name": "c1ccc(P(c2ccccc2)c2ccc3ccccc3c2c2c(P(c3ccccc3)c3ccccc3)ccc3ccccc32)cc1",
+              "amt": 0.04683243855834007
+            }
+          ],
+          "temperature": 320.76755463480947,
+          "score": 0.020047467385302338
+        },
+        {
+          "agents": [
+            {
+              "smi_or_name": "C1CNCCN1",
+              "role": "REACTANT",
+              "amt": 2.441584348678589
+            },
+            {
+              "smi_or_name": "Cc1ccc(Sc2ccccc2Br)c(C)c1",
+              "role": "REACTANT",
+              "amt": 1.0
+            },
+            {
+              "smi_or_name": "Cc1ccccc1",
+              "amt": 14.251360893249512
+            },
+            {
+              "smi_or_name": "c1ccc(P(c2ccccc2)c2ccc3ccccc3c2c2c(P(c3ccccc3)c3ccccc3)ccc3ccccc32)cc1",
+              "amt": 0.05154261365532875
+            }
+          ],
+          "temperature": 333.60379496812817,
+          "score": 0.019270134730840136
+        },
+        {
+          "agents": [
+            {
+              "smi_or_name": "C1CNCCN1",
+              "role": "REACTANT",
+              "amt": 1.9460166692733765
+            },
+            {
+              "smi_or_name": "Cc1ccc(Sc2ccccc2Br)c(C)c1",
+              "role": "REACTANT",
+              "amt": 1.0
+            },
+            {
+              "smi_or_name": "Cc1ccccc1",
+              "amt": 17.679521560668945
+            },
+            {
+              "smi_or_name": "CC(=O)[O-].CC(=O)[O-].[Pd+2]",
+              "amt": 0.056400738656520844
+            },
+            {
+              "smi_or_name": "O=C(O[Cs])O[Cs]",
+              "amt": 2.185084104537964
+            },
+            {
+              "smi_or_name": "c1ccc(P(c2ccccc2)c2ccc3ccccc3c2c2c(P(c3ccccc3)c3ccccc3)ccc3ccccc32)cc1",
+              "amt": 0.0608828142285347
+            }
+          ],
+          "temperature": 343.6874051570892,
+          "score": 0.01865544867564852
+        },
+        {
+          "agents": [
+            {
+              "smi_or_name": "C1CNCCN1",
+              "role": "REACTANT",
+              "amt": 1.9512279033660889
+            },
+            {
+              "smi_or_name": "Cc1ccc(Sc2ccccc2Br)c(C)c1",
+              "role": "REACTANT",
+              "amt": 1.0
+            },
+            {
+              "smi_or_name": "Cc1ccccc1",
+              "amt": 16.190532684326172
+            },
+            {
+              "smi_or_name": "CC(=O)[O-].CC(=O)[O-].[Pd+2]",
+              "amt": 0.04960155114531517
+            },
+            {
+              "smi_or_name": "CC(C)(C)O[Na]",
+              "amt": 2.679635524749756
+            },
+            {
+              "smi_or_name": "c1ccc(P(c2ccccc2)c2ccc3ccccc3c2c2c(P(c3ccccc3)c3ccccc3)ccc3ccccc32)cc1",
+              "amt": 0.042895738035440445
+            }
+          ],
+          "temperature": 329.69026377797127,
+          "score": 0.01456279613143298
+        },
+        {
+          "agents": [
+            {
+              "smi_or_name": "C1CNCCN1",
+              "role": "REACTANT",
+              "amt": 1.9825992584228516
+            },
+            {
+              "smi_or_name": "Cc1ccc(Sc2ccccc2Br)c(C)c1",
+              "role": "REACTANT",
+              "amt": 1.0
+            },
+            {
+              "smi_or_name": "Cc1ccccc1",
+              "amt": 16.843114852905273
+            },
+            {
+              "smi_or_name": "[Pd]",
+              "amt": 0.022624127566814423
+            },
+            {
+              "smi_or_name": "O=C(O[Cs])O[Cs]",
+              "amt": 2.13999080657959
+            },
+            {
+              "smi_or_name": "c1ccc(P(c2ccccc2)c2ccc3ccccc3c2c2c(P(c3ccccc3)c3ccccc3)ccc3ccccc32)cc1",
+              "amt": 0.0569395087659359
+            }
+          ],
+          "temperature": 337.02121126055715,
+          "score": 0.010211252084168175
+        },
+        {
+          "agents": [
+            {
+              "smi_or_name": "C1CNCCN1",
+              "role": "REACTANT",
+              "amt": 2.0848450660705566
+            },
+            {
+              "smi_or_name": "Cc1ccc(Sc2ccccc2Br)c(C)c1",
+              "role": "REACTANT",
+              "amt": 1.0
+            },
+            {
+              "smi_or_name": "Cc1ccccc1",
+              "amt": 17.098491668701172
+            },
+            {
+              "smi_or_name": "O=C(O[Cs])O[Cs]",
+              "amt": 2.0733354091644287
+            },
+            {
+              "smi_or_name": "c1ccc(P(c2ccccc2)c2ccc3ccccc3c2c2c(P(c3ccccc3)c3ccccc3)ccc3ccccc32)cc1",
+              "amt": 0.05803300812840462
+            }
+          ],
+          "temperature": 339.2859646975994,
+          "score": 0.006569002844601143
+        }
+      ]
+    }
+  }
+}

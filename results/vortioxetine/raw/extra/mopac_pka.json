@@ -1,0 +1,116 @@
+{
+  "analysis": "염기 적합성의 양자계산 점검 (가산점 4.3)",
+  "method": {
+    "hamiltonian": "PM6",
+    "geometry": "RDKit ETKDG v3 seed 42, MMFF94로 다듬은 뒤 MOPAC으로 다시 최적화",
+    "program": "MOPAC v23.2.6",
+    "two_calculations": {
+      "pka_keyword": "MOPAC의 PKA 기능. 1-나프톨을 맞출 때만 썼다. 용매 모형을 넣지 않는다. 이 기능은 용매 모형 없이 맞추어져 있어, COSMO를 함께 쓰면 실험값에서 오히려 멀어진다.",
+      "deprotonation_enthalpy": "중성 분자와 음이온의 생성열 차이. 표적 물질에 쓴 계산이다. COSMO eps=78.4(물)를 쓴다. 음이온을 기체 상태로 두면 실제와 너무 달라지기 때문이다."
+    },
+    "solvent_model": "탈양성자화 에너지 계산에만 COSMO, eps=78.4 (물). pKa 기능에는 용매 모형을 쓰지 않는다."
+  },
+  "run_at": "2026-12-19T16:53:53.116531+00:00",
+  "calibration": {
+    "molecule": "1-나프톨 (교안 4.3의 대조)",
+    "smiles": "Oc1cccc2ccccc12",
+    "course_reported_value": 11.305,
+    "experimental_value": 9.34,
+    "runs": {
+      "single_point": {
+        "keywords": "PM6 PKA 1SCF",
+        "description": "구조를 최적화하지 않음 (교안이 쓴 설정)",
+        "pka": 11.104,
+        "atom_index": 12
+      },
+      "optimized": {
+        "keywords": "PM6 PKA PRECISE",
+        "description": "MOPAC으로 구조를 최적화함",
+        "pka": 9.301,
+        "atom_index": 12
+      },
+      "optimized_cosmo": {
+        "keywords": "PM6 PKA EPS=78.4 PRECISE",
+        "description": "최적화 + COSMO 물",
+        "pka": 7.542,
+        "atom_index": 12
+      }
+    },
+    "reproduced_course_setting": true,
+    "finding": "교안이 보고한 11.305는 MOPAC으로 구조를 최적화하지 않은 값이다. 같은 설정(1SCF)으로 11.104를 얻어 재현했다. 구조를 최적화하면 9.301가 되어 실험값 9.34에 훨씬 가깝다. COSMO 물 모형을 함께 쓰면 7.542로 오히려 멀어지는데, MOPAC의 pKa 산출식이 용매 모형 없이 맞추어진 것이기 때문으로 보인다. 따라서 pKa 기능은 용매 모형 없이, 구조를 최적화해 쓴다. 이 결론은 pKa 기능에만 해당한다. 표적 물질에 쓴 탈양성자화 에너지 계산은 음이온을 다루므로 COSMO를 쓴다. 두 계산을 섞어 읽지 않는다."
+  },
+  "substrates": {
+    "step1_thiol": {
+      "label": "1단계 - 2-브로모벤젠싸이올의 S-H",
+      "smiles": "Sc1ccccc1Br",
+      "anion_smiles": "[H]c1c([H])c([H])c(Br)c([S-])c1[H]",
+      "acidic_element": "S",
+      "heat_neutral_kcal": 22.743,
+      "heat_anion_kcal": -80.205,
+      "deprotonation_enthalpy_kcal": -102.948,
+      "mopac_pka_keyword_applicable": false,
+      "mopac_pka_keyword_reason": "MOPAC의 pKa 기능은 O-H 수소만 계산한다. 이 자리는 S-H다.",
+      "reference": {
+        "label": "싸이오페놀",
+        "smiles": "Sc1ccccc1",
+        "experimental_pka": 6.62,
+        "deprotonation_enthalpy_kcal": -101.12
+      },
+      "relative_to_reference": {
+        "delta_kcal": -1.828,
+        "delta_pka_units": -1.34,
+        "estimated_pka": 5.28,
+        "note": "같은 작용기끼리 견준 상대값이다. 절대 계산값이 아니다."
+      }
+    },
+    "step2_amine": {
+      "label": "2단계 - 피페라진의 N-H",
+      "smiles": "C1CNCCN1",
+      "anion_smiles": "[H]N1C([H])([H])C([H])([H])[N-]C([H])([H])C1([H])[H]",
+      "acidic_element": "N",
+      "heat_neutral_kcal": -11.827,
+      "heat_anion_kcal": -58.121,
+      "deprotonation_enthalpy_kcal": -46.294,
+      "mopac_pka_keyword_applicable": false,
+      "mopac_pka_keyword_reason": "MOPAC의 pKa 기능은 O-H 수소만 계산한다. 이 자리는 N-H다.",
+      "reference": null,
+      "relative_to_reference": null,
+      "why_no_pka": "중성 2차 아민의 N-H를 떼면 아마이드 음이온이 된다. 그 산성도는 수용액 눈금을 한참 벗어나고, COSMO 물 모형으로는 그런 음이온을 제대로 다루지 못한다. 믿을 만한 실험 기준도 없다. 따라서 에너지 값만 적고 pKa로 환산하지 않는다."
+    }
+  },
+  "bases": [
+    {
+      "name": "소듐 tert-뷰톡사이드",
+      "smiles": "CC(C)(C)O[Na]",
+      "conjugate_acid": "tert-뷰탄올",
+      "conjugate_acid_pka": 18.0,
+      "note": "수용액 기준 값. 비수용매에서는 훨씬 세게 작용한다."
+    },
+    {
+      "name": "탄산세슘",
+      "smiles": "O=C([O-])[O-].[Cs+].[Cs+]",
+      "conjugate_acid": "탄산수소 이온",
+      "conjugate_acid_pka": 10.3,
+      "note": "두 번째 해리 기준."
+    },
+    {
+      "name": "탄산칼륨",
+      "smiles": "O=C([O-])[O-].[K+].[K+]",
+      "conjugate_acid": "탄산수소 이온",
+      "conjugate_acid_pka": 10.3,
+      "note": "ASKCOS 1단계 3순위 조건."
+    }
+  ],
+  "verdict": {
+    "step1": {
+      "estimated_pka": 5.28,
+      "weakest_base_conjugate_acid_pka": 10.3,
+      "sufficient": true,
+      "statement": "2-브로모벤젠싸이올의 S-H는 pKa 약 5.3로 추정된다. 추천된 염기 가운데 가장 약한 것의 짝산 pKa가 10.3이므로 세 염기 모두 이 수소를 떼어낼 수 있다."
+    },
+    "step2": {
+      "sufficient": null,
+      "statement": "자유 상태의 피페라진 N-H는 추천된 어떤 염기로도 떼기 어렵다. 그러나 Buchwald-Hartwig 반응에서는 아민이 먼저 팔라듐에 결합한 뒤 산성도가 크게 올라간 상태에서 염기가 작용한다. 자유 분자의 산성도만 보고 판정하면 이 단계를 잘못 평가하게 된다. 교안 4.3의 절차를 그대로 적용할 수 없는 경우다."
+    }
+  }
+}

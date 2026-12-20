@@ -1,0 +1,16 @@
+[
+  {
+    "forward_step": 1,
+    "unique_reaction_id": "V2",
+    "forward_reaction_smiles": "Sc1ccccc1Br.Cc1ccc(I)c(C)c1>>Cc1ccc(Sc2ccccc2Br)c(C)c1",
+    "supported_reaction_class": "aryl_thioether_formation_from_aryl_iodide",
+    "retrosynthetic_depth": 2
+  },
+  {
+    "forward_step": 2,
+    "unique_reaction_id": "V1",
+    "forward_reaction_smiles": "C1CNCCN1.Cc1ccc(Sc2ccccc2Br)c(C)c1>>Cc1ccc(Sc2ccccc2N2CCNCC2)c(C)c1",
+    "supported_reaction_class": "buchwald_hartwig_cn_coupling",
+    "retrosynthetic_depth": 1
+  }
+]

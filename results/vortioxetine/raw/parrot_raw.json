@@ -1,0 +1,770 @@
+{
+  "model": "Parrot (USPTO condition, enhance checkpoint)",
+  "repository": "https://github.com/wangxr0526/Parrot",
+  "checkpoint": "C:/Users/csb75/synth_final/parrot_models/Parrot_train_in_USPTO_Condition_enhance/Parrot_train_in_USPTO_Condition_enhance",
+  "config": "C:\\Users\\csb75\\synth_final\\work\\parrot_config.yaml",
+  "predicts_temperature": false,
+  "beam_widths": {
+    "0": 2,
+    "1": 3,
+    "2": 1,
+    "3": 3,
+    "4": 1
+  },
+  "score_meaning": "빔서치 순위 점수(로그 확률). 수율이나 성공 확률이 아니며 ASKCOS score와 비교하지 않는다.",
+  "results": {
+    "CCBr.O>>CCO": {
+      "label": "교안 1.4절 보조예시 (CCBr + 물)",
+      "row_count": 15,
+      "candidates": [
+        {
+          "top_k": "top-1",
+          "catalyst1": null,
+          "solvent1": "O",
+          "solvent2": null,
+          "reagent1": "[Na+].[OH-]",
+          "reagent2": null,
+          "score": -0.7926
+        },
+        {
+          "top_k": "top-2",
+          "catalyst1": null,
+          "solvent1": "O",
+          "solvent2": null,
+          "reagent1": null,
+          "reagent2": null,
+          "score": -2.6514
+        },
+        {
+          "top_k": "top-3",
+          "catalyst1": null,
+          "solvent1": "O",
+          "solvent2": null,
+          "reagent1": "CCO",
+          "reagent2": null,
+          "score": -2.9585
+        },
+        {
+          "top_k": "top-4",
+          "catalyst1": null,
+          "solvent1": "Cc1ccccc1",
+          "solvent2": null,
+          "reagent1": "[Na+].[OH-]",
+          "reagent2": null,
+          "score": -5.4565
+        },
+        {
+          "top_k": "top-5",
+          "catalyst1": null,
+          "solvent1": "CCO",
+          "solvent2": null,
+          "reagent1": "[Na+].[OH-]",
+          "reagent2": null,
+          "score": -5.745
+        },
+        {
+          "top_k": "top-6",
+          "catalyst1": null,
+          "solvent1": "CCO",
+          "solvent2": null,
+          "reagent1": null,
+          "reagent2": null,
+          "score": -6.4567
+        },
+        {
+          "top_k": "top-7",
+          "catalyst1": null,
+          "solvent1": "Cc1ccccc1",
+          "solvent2": null,
+          "reagent1": null,
+          "reagent2": null,
+          "score": -6.6027
+        },
+        {
+          "top_k": "top-8",
+          "catalyst1": null,
+          "solvent1": "CCO",
+          "solvent2": null,
+          "reagent1": "O=C([O-])[O-].[Ca+2]",
+          "reagent2": null,
+          "score": -6.8958
+        },
+        {
+          "top_k": "top-9",
+          "catalyst1": null,
+          "solvent1": "Cc1ccccc1",
+          "solvent2": null,
+          "reagent1": "O=C([O-])[O-].[Na+].[Na+]",
+          "reagent2": null,
+          "score": -7.096
+        },
+        {
+          "top_k": "top-10",
+          "catalyst1": "O=S(=O)(O)O",
+          "solvent1": "O",
+          "solvent2": null,
+          "reagent1": null,
+          "reagent2": null,
+          "score": -8.4945
+        },
+        {
+          "top_k": "top-11",
+          "catalyst1": "O=S(=O)(O)O",
+          "solvent1": null,
+          "solvent2": null,
+          "reagent1": null,
+          "reagent2": null,
+          "score": -8.5287
+        },
+        {
+          "top_k": "top-12",
+          "catalyst1": "O=S(=O)(O)O",
+          "solvent1": null,
+          "solvent2": null,
+          "reagent1": "[Na+].[OH-]",
+          "reagent2": null,
+          "score": -9.2323
+        },
+        {
+          "top_k": "top-13",
+          "catalyst1": "O=S(=O)(O)O",
+          "solvent1": "O",
+          "solvent2": null,
+          "reagent1": "[Na+].[OH-]",
+          "reagent2": null,
+          "score": -9.2896
+        },
+        {
+          "top_k": "top-14",
+          "catalyst1": "O=S(=O)(O)O",
+          "solvent1": "O",
+          "solvent2": null,
+          "reagent1": "CCOC(C)=O",
+          "reagent2": null,
+          "score": -10.0652
+        },
+        {
+          "top_k": "top-15",
+          "catalyst1": "O=S(=O)(O)O",
+          "solvent1": null,
+          "solvent2": null,
+          "reagent1": "CCO",
+          "reagent2": null,
+          "score": -11.3299
+        }
+      ],
+      "expected": {
+        "label": "교안 1.4절 보조예시 (CCBr + 물)",
+        "source": "w13 p.6",
+        "expected_top1": {
+          "solvent1": "O",
+          "reagent1": "[Na+].[OH-]"
+        },
+        "expected_score": -0.7926,
+        "expected_rows": 15
+      },
+      "control_check": {
+        "expected_score": -0.7926,
+        "observed_score": -0.7926,
+        "score_matches": true,
+        "top1_slots_match": true,
+        "expected_rows": 15,
+        "rows_match": true
+      }
+    },
+    "ClCC1CO1.Oc1cccc2ccccc12>>c1ccc2c(OCC3CO3)cccc2c1": {
+      "label": "교수 예시 프로프라놀롤 1단계",
+      "row_count": 15,
+      "candidates": [
+        {
+          "top_k": "top-1",
+          "catalyst1": null,
+          "solvent1": "O",
+          "solvent2": null,
+          "reagent1": "[Na+].[OH-]",
+          "reagent2": null,
+          "score": -1.5778
+        },
+        {
+          "top_k": "top-2",
+          "catalyst1": null,
+          "solvent1": "CC(C)=O",
+          "solvent2": null,
+          "reagent1": "O=C([O-])[O-].[K+].[K+]",
+          "reagent2": null,
+          "score": -2.1181
+        },
+        {
+          "top_k": "top-3",
+          "catalyst1": null,
+          "solvent1": "CCC(C)=O",
+          "solvent2": null,
+          "reagent1": "O=C([O-])[O-].[K+].[K+]",
+          "reagent2": null,
+          "score": -2.4582
+        },
+        {
+          "top_k": "top-4",
+          "catalyst1": null,
+          "solvent1": "O",
+          "solvent2": null,
+          "reagent1": "[K+].[OH-]",
+          "reagent2": null,
+          "score": -4.2947
+        },
+        {
+          "top_k": "top-5",
+          "catalyst1": null,
+          "solvent1": "O",
+          "solvent2": null,
+          "reagent1": "CCO",
+          "reagent2": "[Na+].[OH-]",
+          "score": -4.9904
+        },
+        {
+          "top_k": "top-6",
+          "catalyst1": null,
+          "solvent1": "CC(C)=O",
+          "solvent2": null,
+          "reagent1": "O",
+          "reagent2": "O=C([O-])[O-].[K+].[K+]",
+          "score": -5.4208
+        },
+        {
+          "top_k": "top-7",
+          "catalyst1": null,
+          "solvent1": "CC(C)=O",
+          "solvent2": null,
+          "reagent1": "[I-].[K+]",
+          "reagent2": null,
+          "score": -5.7627
+        },
+        {
+          "top_k": "top-8",
+          "catalyst1": null,
+          "solvent1": "CCC(C)=O",
+          "solvent2": null,
+          "reagent1": "[I-].[K+]",
+          "reagent2": null,
+          "score": -5.797
+        },
+        {
+          "top_k": "top-9",
+          "catalyst1": "C1CCNCC1",
+          "solvent1": null,
+          "solvent2": null,
+          "reagent1": null,
+          "reagent2": null,
+          "score": -6.1191
+        },
+        {
+          "top_k": "top-10",
+          "catalyst1": null,
+          "solvent1": "CCC(C)=O",
+          "solvent2": null,
+          "reagent1": "O",
+          "reagent2": "O=C([O-])[O-].[K+].[K+]",
+          "score": -6.1225
+        },
+        {
+          "top_k": "top-11",
+          "catalyst1": "C1CCNCC1",
+          "solvent1": null,
+          "solvent2": null,
+          "reagent1": "[Na+].[OH-]",
+          "reagent2": null,
+          "score": -7.5884
+        },
+        {
+          "top_k": "top-12",
+          "catalyst1": "C1CCNCC1",
+          "solvent1": "CC#N",
+          "solvent2": null,
+          "reagent1": null,
+          "reagent2": null,
+          "score": -7.9884
+        },
+        {
+          "top_k": "top-13",
+          "catalyst1": "C1CCNCC1",
+          "solvent1": null,
+          "solvent2": null,
+          "reagent1": "[K+].[OH-]",
+          "reagent2": null,
+          "score": -8.6076
+        },
+        {
+          "top_k": "top-14",
+          "catalyst1": "C1CCNCC1",
+          "solvent1": "CC(C)=O",
+          "solvent2": null,
+          "reagent1": null,
+          "reagent2": null,
+          "score": -8.9861
+        },
+        {
+          "top_k": "top-15",
+          "catalyst1": "C1CCNCC1",
+          "solvent1": "CC(C)=O",
+          "solvent2": null,
+          "reagent1": "O=C([O-])[O-].[K+].[K+]",
+          "reagent2": null,
+          "score": -9.3767
+        }
+      ],
+      "expected": {
+        "label": "교수 예시 프로프라놀롤 1단계",
+        "source": "summary.json conditions.U2.parrot",
+        "expected_top1": {
+          "solvent1": "O",
+          "reagent1": "[Na+].[OH-]"
+        },
+        "expected_score": -1.586
+      },
+      "control_check": {
+        "expected_score": -1.586,
+        "observed_score": -1.5778,
+        "score_matches": false,
+        "top1_slots_match": true
+      }
+    },
+    "CC(C)N.c1ccc2c(OCC3CO3)cccc2c1>>CC(C)NCC(O)COc1cccc2ccccc12": {
+      "label": "교수 예시 프로프라놀롤 2단계",
+      "row_count": 15,
+      "candidates": [
+        {
+          "top_k": "top-1",
+          "catalyst1": null,
+          "solvent1": "CC(C)O",
+          "solvent2": null,
+          "reagent1": null,
+          "reagent2": null,
+          "score": -0.7318
+        },
+        {
+          "top_k": "top-2",
+          "catalyst1": null,
+          "solvent1": "CO",
+          "solvent2": null,
+          "reagent1": null,
+          "reagent2": null,
+          "score": -1.6649
+        },
+        {
+          "top_k": "top-3",
+          "catalyst1": null,
+          "solvent1": "CC(C)(C)O",
+          "solvent2": null,
+          "reagent1": null,
+          "reagent2": null,
+          "score": -2.5167
+        },
+        {
+          "top_k": "top-4",
+          "catalyst1": null,
+          "solvent1": "CC(C)O",
+          "solvent2": null,
+          "reagent1": "O",
+          "reagent2": null,
+          "score": -4.8724
+        },
+        {
+          "top_k": "top-5",
+          "catalyst1": null,
+          "solvent1": "CC(C)O",
+          "solvent2": null,
+          "reagent1": "Cl",
+          "reagent2": null,
+          "score": -6.6253
+        },
+        {
+          "top_k": "top-6",
+          "catalyst1": null,
+          "solvent1": "CC(C)(C)O",
+          "solvent2": null,
+          "reagent1": "O",
+          "reagent2": null,
+          "score": -6.9546
+        },
+        {
+          "top_k": "top-7",
+          "catalyst1": null,
+          "solvent1": "CO",
+          "solvent2": null,
+          "reagent1": "O",
+          "reagent2": null,
+          "score": -7.4002
+        },
+        {
+          "top_k": "top-8",
+          "catalyst1": null,
+          "solvent1": "CO",
+          "solvent2": null,
+          "reagent1": "Cl",
+          "reagent2": null,
+          "score": -7.9132
+        },
+        {
+          "top_k": "top-9",
+          "catalyst1": null,
+          "solvent1": "CC(C)(C)O",
+          "solvent2": null,
+          "reagent1": "CCOC(C)=O",
+          "reagent2": null,
+          "score": -8.9956
+        },
+        {
+          "top_k": "top-10",
+          "catalyst1": "O",
+          "solvent1": "CO",
+          "solvent2": null,
+          "reagent1": null,
+          "reagent2": null,
+          "score": -9.454
+        },
+        {
+          "top_k": "top-11",
+          "catalyst1": "O",
+          "solvent1": null,
+          "solvent2": null,
+          "reagent1": null,
+          "reagent2": null,
+          "score": -10.2537
+        },
+        {
+          "top_k": "top-12",
+          "catalyst1": "O",
+          "solvent1": "C1CCOC1",
+          "solvent2": null,
+          "reagent1": null,
+          "reagent2": null,
+          "score": -10.3209
+        },
+        {
+          "top_k": "top-13",
+          "catalyst1": "O",
+          "solvent1": null,
+          "solvent2": null,
+          "reagent1": "CC(C)O",
+          "reagent2": null,
+          "score": -10.8507
+        },
+        {
+          "top_k": "top-14",
+          "catalyst1": "O",
+          "solvent1": null,
+          "solvent2": null,
+          "reagent1": "CCO",
+          "reagent2": null,
+          "score": -12.2662
+        },
+        {
+          "top_k": "top-15",
+          "catalyst1": "O",
+          "solvent1": "C1CCOC1",
+          "solvent2": null,
+          "reagent1": "Cl",
+          "reagent2": null,
+          "score": -14.8455
+        }
+      ],
+      "expected": {
+        "label": "교수 예시 프로프라놀롤 2단계",
+        "source": "summary.json conditions.U1.parrot",
+        "expected_top1": {
+          "solvent1": "CC(C)O"
+        },
+        "expected_score": -0.7318
+      },
+      "control_check": {
+        "expected_score": -0.7318,
+        "observed_score": -0.7318,
+        "score_matches": true,
+        "top1_slots_match": true
+      }
+    },
+    "Cc1ccc(I)c(C)c1.Sc1ccccc1Br>>Cc1ccc(Sc2ccccc2Br)c(C)c1": {
+      "label": "(대조표에 없는 반응)",
+      "row_count": 15,
+      "candidates": [
+        {
+          "top_k": "top-1",
+          "catalyst1": "[Cu]",
+          "solvent1": "CN(C)C=O",
+          "solvent2": null,
+          "reagent1": "[K+].[OH-]",
+          "reagent2": null,
+          "score": -2.6892
+        },
+        {
+          "top_k": "top-2",
+          "catalyst1": "[Cu]",
+          "solvent1": "CO",
+          "solvent2": null,
+          "reagent1": "[K+].[OH-]",
+          "reagent2": null,
+          "score": -3.0974
+        },
+        {
+          "top_k": "top-3",
+          "catalyst1": "[Cu]",
+          "solvent1": null,
+          "solvent2": null,
+          "reagent1": "[K+].[OH-]",
+          "reagent2": null,
+          "score": -3.2028
+        },
+        {
+          "top_k": "top-4",
+          "catalyst1": "[Cu]",
+          "solvent1": "CN(C)C=O",
+          "solvent2": null,
+          "reagent1": "O=C([O-])[O-].[K+].[K+]",
+          "reagent2": null,
+          "score": -3.9463
+        },
+        {
+          "top_k": "top-5",
+          "catalyst1": null,
+          "solvent1": "CN(C)C=O",
+          "solvent2": null,
+          "reagent1": "O=C([O-])[O-].[K+].[K+]",
+          "reagent2": null,
+          "score": -4.351
+        },
+        {
+          "top_k": "top-6",
+          "catalyst1": null,
+          "solvent1": "CN(C)C=O",
+          "solvent2": null,
+          "reagent1": "[K+].[OH-]",
+          "reagent2": null,
+          "score": -4.4061
+        },
+        {
+          "top_k": "top-7",
+          "catalyst1": null,
+          "solvent1": "CN(C)C=O",
+          "solvent2": null,
+          "reagent1": "[H-].[Na+]",
+          "reagent2": null,
+          "score": -4.6298
+        },
+        {
+          "top_k": "top-8",
+          "catalyst1": null,
+          "solvent1": "CCO",
+          "solvent2": null,
+          "reagent1": "[K+].[OH-]",
+          "reagent2": null,
+          "score": -5.0186
+        },
+        {
+          "top_k": "top-9",
+          "catalyst1": "[Cu]",
+          "solvent1": "CN(C)C=O",
+          "solvent2": null,
+          "reagent1": "C1COCCOCCOCCOCCOCCO1",
+          "reagent2": "O=C([O-])[O-].[K+].[K+]",
+          "score": -5.0691
+        },
+        {
+          "top_k": "top-10",
+          "catalyst1": "[Cu]",
+          "solvent1": null,
+          "solvent2": null,
+          "reagent1": null,
+          "reagent2": null,
+          "score": -5.576
+        },
+        {
+          "top_k": "top-11",
+          "catalyst1": null,
+          "solvent1": "CN1CCCC1=O",
+          "solvent2": null,
+          "reagent1": "[K+].[OH-]",
+          "reagent2": null,
+          "score": -5.7757
+        },
+        {
+          "top_k": "top-12",
+          "catalyst1": "[Cu]",
+          "solvent1": null,
+          "solvent2": null,
+          "reagent1": "O=C([O-])[O-].[K+].[K+]",
+          "reagent2": null,
+          "score": -6.1371
+        },
+        {
+          "top_k": "top-13",
+          "catalyst1": "[Cu]",
+          "solvent1": "CO",
+          "solvent2": null,
+          "reagent1": "O=C([O-])[O-].[K+].[K+]",
+          "reagent2": null,
+          "score": -6.1491
+        },
+        {
+          "top_k": "top-14",
+          "catalyst1": "[Cu]",
+          "solvent1": "CO",
+          "solvent2": null,
+          "reagent1": "[Na+].[OH-]",
+          "reagent2": null,
+          "score": -6.2045
+        },
+        {
+          "top_k": "top-15",
+          "catalyst1": null,
+          "solvent1": "CN1CCCC1=O",
+          "solvent2": null,
+          "reagent1": "O=C([O-])[O-].[K+].[K+]",
+          "reagent2": null,
+          "score": -6.7938
+        }
+      ]
+    },
+    "C1CNCCN1.Cc1ccc(Sc2ccccc2Br)c(C)c1>>Cc1ccc(Sc2ccccc2N2CCNCC2)c(C)c1": {
+      "label": "보티옥세틴 2단계 - Buchwald-Hartwig C-N 커플링",
+      "row_count": 15,
+      "candidates": [
+        {
+          "top_k": "top-1",
+          "catalyst1": null,
+          "solvent1": "O",
+          "solvent2": null,
+          "reagent1": null,
+          "reagent2": null,
+          "score": -2.2407
+        },
+        {
+          "top_k": "top-2",
+          "catalyst1": null,
+          "solvent1": "c1ccncc1",
+          "solvent2": null,
+          "reagent1": null,
+          "reagent2": null,
+          "score": -2.932
+        },
+        {
+          "top_k": "top-3",
+          "catalyst1": null,
+          "solvent1": "Cc1ccccc1",
+          "solvent2": null,
+          "reagent1": "c1ccc(P(c2ccccc2)c2ccc3ccccc3c2-c2c(P(c3ccccc3)c3ccccc3)ccc3ccccc23)cc1",
+          "reagent2": "O=C([O-])[O-].[Cs+].[Cs+]",
+          "score": -3.0575
+        },
+        {
+          "top_k": "top-4",
+          "catalyst1": null,
+          "solvent1": "Cc1ccccc1",
+          "solvent2": null,
+          "reagent1": null,
+          "reagent2": null,
+          "score": -3.9666
+        },
+        {
+          "top_k": "top-5",
+          "catalyst1": null,
+          "solvent1": "c1ccncc1",
+          "solvent2": null,
+          "reagent1": "O=C([O-])[O-].[K+].[K+]",
+          "reagent2": null,
+          "score": -4.1827
+        },
+        {
+          "top_k": "top-6",
+          "catalyst1": null,
+          "solvent1": "Cc1ccccc1",
+          "solvent2": null,
+          "reagent1": "CC(C)(C)[O-].[K+]",
+          "reagent2": null,
+          "score": -4.7275
+        },
+        {
+          "top_k": "top-7",
+          "catalyst1": null,
+          "solvent1": "O",
+          "solvent2": null,
+          "reagent1": "O=C([O-])[O-].[K+].[K+]",
+          "reagent2": null,
+          "score": -5.6072
+        },
+        {
+          "top_k": "top-8",
+          "catalyst1": "[Cu]I",
+          "solvent1": "CS(C)=O",
+          "solvent2": null,
+          "reagent1": "O=C(O)[C@@H]1CCCN1",
+          "reagent2": "O=C([O-])[O-].[K+].[K+]",
+          "score": -5.6738
+        },
+        {
+          "top_k": "top-9",
+          "catalyst1": null,
+          "solvent1": "c1ccncc1",
+          "solvent2": null,
+          "reagent1": "O",
+          "reagent2": null,
+          "score": -5.6987
+        },
+        {
+          "top_k": "top-10",
+          "catalyst1": null,
+          "solvent1": "O",
+          "solvent2": null,
+          "reagent1": "O=C([O-])[O-].[Na+].[Na+]",
+          "reagent2": null,
+          "score": -5.9543
+        },
+        {
+          "top_k": "top-11",
+          "catalyst1": "[Cu]I",
+          "solvent1": null,
+          "solvent2": null,
+          "reagent1": "O=C([O-])[O-].[K+].[K+]",
+          "reagent2": null,
+          "score": -6.0215
+        },
+        {
+          "top_k": "top-12",
+          "catalyst1": "[Cu]I",
+          "solvent1": null,
+          "solvent2": null,
+          "reagent1": null,
+          "reagent2": null,
+          "score": -6.0227
+        },
+        {
+          "top_k": "top-13",
+          "catalyst1": "[Cu]I",
+          "solvent1": null,
+          "solvent2": null,
+          "reagent1": "O=C(O)[C@@H]1CCCN1",
+          "reagent2": "O=C([O-])[O-].[K+].[K+]",
+          "score": -6.1204
+        },
+        {
+          "top_k": "top-14",
+          "catalyst1": "[Cu]I",
+          "solvent1": "CN(C)C=O",
+          "solvent2": null,
+          "reagent1": "O=C([O-])[O-].[K+].[K+]",
+          "reagent2": null,
+          "score": -6.1487
+        },
+        {
+          "top_k": "top-15",
+          "catalyst1": "[Cu]I",
+          "solvent1": "CS(C)=O",
+          "solvent2": null,
+          "reagent1": "O=C([O-])[O-].[K+].[K+]",
+          "reagent2": null,
+          "score": -7.1461
+        }
+      ]
+    }
+  },
+  "run_at": "2026-12-16T20:40:18.871518+00:00"
+}

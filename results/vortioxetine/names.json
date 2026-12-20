@@ -1,0 +1,120 @@
+{
+  "Cc1ccc(Sc2ccccc2N2CCNCC2)c(C)c1": {
+    "en": "vortioxetine",
+    "ko": "보티옥세틴",
+    "source": "표적 물질"
+  },
+  "Cc1ccc(Sc2ccccc2Br)c(C)c1": {
+    "en": "(2-bromophenyl)(2,4-dimethylphenyl)sulfane",
+    "ko": "(2-브로모페닐)(2,4-다이메틸페닐)설페인",
+    "source": "AiZynthFinder 중간체"
+  },
+  "Sc1ccccc1Br": {
+    "en": "2-bromobenzenethiol",
+    "ko": "2-브로모벤젠싸이올",
+    "source": "ZINC 재고"
+  },
+  "Cc1ccc(I)c(C)c1": {
+    "en": "1-iodo-2,4-dimethylbenzene",
+    "ko": "1-아이오도-2,4-다이메틸벤젠",
+    "source": "ZINC 재고"
+  },
+  "C1CNCCN1": {
+    "en": "piperazine",
+    "ko": "피페라진",
+    "source": "ZINC 재고"
+  },
+
+  "_note_candidates": "아래는 고르지 않은 후보 경로에 나오는 출발물질이다. 경로 후보 표를 읽기 쉽게 하려고 이름을 붙여 둔다. 모두 ZINC 재고에 있다.",
+
+  "Cc1ccc(S)c(C)c1": {
+    "en": "2,4-dimethylbenzenethiol",
+    "ko": "2,4-다이메틸벤젠싸이올",
+    "source": "ZINC 재고 (다른 후보 경로)"
+  },
+  "Nc1ccccc1N1CCNCC1": {
+    "en": "2-(piperazin-1-yl)aniline",
+    "ko": "2-(피페라진-1-일)아닐린",
+    "source": "ZINC 재고 (다른 후보 경로)"
+  },
+  "Clc1ccccc1N1CCNCC1": {
+    "en": "1-(2-chlorophenyl)piperazine",
+    "ko": "1-(2-클로로페닐)피페라진",
+    "source": "ZINC 재고 (다른 후보 경로)"
+  },
+  "Fc1ccccc1N1CCNCC1": {
+    "en": "1-(2-fluorophenyl)piperazine",
+    "ko": "1-(2-플루오로페닐)피페라진",
+    "source": "ZINC 재고 (다른 후보 경로)"
+  },
+  "Brc1ccccc1N1CCNCC1": {
+    "en": "1-(2-bromophenyl)piperazine",
+    "ko": "1-(2-브로모페닐)피페라진",
+    "source": "ZINC 재고 (다른 후보 경로)"
+  },
+  "Cc1ccc(N)c(C)c1": {
+    "en": "2,4-dimethylaniline",
+    "ko": "2,4-다이메틸아닐린",
+    "source": "ZINC 재고 (다른 후보 경로)"
+  },
+  "ClCCNCCCl": {
+    "en": "bis(2-chloroethyl)amine",
+    "ko": "비스(2-클로로에틸)아민",
+    "source": "ZINC 재고 (다른 후보 경로)"
+  },
+  "Nc1ccccc1S": {
+    "en": "2-aminobenzenethiol",
+    "ko": "2-아미노벤젠싸이올",
+    "source": "ZINC 재고 (다른 후보 경로)"
+  },
+  "Fc1ccccc1S": {
+    "en": "2-fluorobenzenethiol",
+    "ko": "2-플루오로벤젠싸이올",
+    "source": "ZINC 재고 (다른 후보 경로)"
+  },
+  "Cc1ccc(Br)c(C)c1": {
+    "en": "1-bromo-2,4-dimethylbenzene",
+    "ko": "1-브로모-2,4-다이메틸벤젠",
+    "source": "ZINC 재고 (다른 후보 경로)"
+  },
+  "Cc1ccc(Cl)c(C)c1": {
+    "en": "1-chloro-2,4-dimethylbenzene",
+    "ko": "1-클로로-2,4-다이메틸벤젠",
+    "source": "ZINC 재고 (다른 후보 경로)"
+  },
+  "Cc1ccc(F)c(C)c1": {
+    "en": "1-fluoro-2,4-dimethylbenzene",
+    "ko": "1-플루오로-2,4-다이메틸벤젠",
+    "source": "ZINC 재고 (다른 후보 경로)"
+  },
+  "Nc1ccccc1Br": {
+    "en": "2-bromoaniline",
+    "ko": "2-브로모아닐린",
+    "source": "ZINC 재고 (다른 후보 경로)"
+  },
+  "Nc1ccccc1I": {
+    "en": "2-iodoaniline",
+    "ko": "2-아이오도아닐린",
+    "source": "ZINC 재고 (다른 후보 경로)"
+  },
+  "Nc1ccccc1Cl": {
+    "en": "2-chloroaniline",
+    "ko": "2-클로로아닐린",
+    "source": "ZINC 재고 (다른 후보 경로)"
+  },
+  "Nc1ccccc1F": {
+    "en": "2-fluoroaniline",
+    "ko": "2-플루오로아닐린",
+    "source": "ZINC 재고 (다른 후보 경로)"
+  },
+  "Brc1ccccc1Br": {
+    "en": "1,2-dibromobenzene",
+    "ko": "1,2-다이브로모벤젠",
+    "source": "ZINC 재고 (다른 후보 경로)"
+  },
+  "Fc1ccccc1I": {
+    "en": "1-fluoro-2-iodobenzene",
+    "ko": "1-플루오로-2-아이오도벤젠",
+    "source": "ZINC 재고 (다른 후보 경로)"
+  }
+}

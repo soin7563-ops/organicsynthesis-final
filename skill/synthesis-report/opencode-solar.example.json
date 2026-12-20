@@ -1,0 +1,57 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "_comment": [
+    "이 보고서를 만들 때 쓴 OpenCode 설정이다. 통째로 덮어쓰지 말고 provider 항목만",
+    "기존 설정에 합친다. API 키는 이 파일에 적지 않는다. 환경변수로 준다.",
+    "",
+    "  Upstage Console 경로:  UPSTAGE_API_KEY",
+    "  AIMy 게이트웨이 경로:  FACTCHAT_API_KEY",
+    "",
+    "body.reasoning_effort 가 핵심이다. 이 값을 적지 않으면 Solar는 추론이 꺼진 채",
+    "답한다. 어느 경로로 부르든 요청 본문에 그대로 실려 간다."
+  ],
+  "provider": {
+    "upstage": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Upstage Console",
+      "env": ["UPSTAGE_API_KEY"],
+      "options": {
+        "baseURL": "https://api.upstage.ai/v1"
+      },
+      "models": {
+        "solar-pro-4": {
+          "name": "Solar Pro 4",
+          "reasoning": true,
+          "body": {
+            "reasoning_effort": "medium"
+          },
+          "limit": {
+            "context": 524288,
+            "output": 131072
+          }
+        }
+      }
+    },
+    "factchat": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "AIMy",
+      "env": ["FACTCHAT_API_KEY"],
+      "options": {
+        "baseURL": "https://factchat-cloud.mindlogic.ai/v1/gateway"
+      },
+      "models": {
+        "solar-pro4": {
+          "name": "Solar Pro 4 (AIMy)",
+          "reasoning": true,
+          "body": {
+            "reasoning_effort": "medium"
+          },
+          "limit": {
+            "context": 512000,
+            "output": 131072
+          }
+        }
+      }
+    }
+  }
+}

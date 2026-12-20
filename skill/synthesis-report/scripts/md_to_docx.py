@@ -1,0 +1,338 @@
+"""보고서 마크다운을 Word 문서로 바꾸고, 가능하면 PDF까지 만든다.
+
+Solar가 쓴 report.md를 읽어 report.docx를 만든다. 쪽 번호와 머리글을 넣고,
+표와 그림을 자리에 맞춰 넣는다. 그림 아래에는 번호와 제목을 단다.
+
+PDF는 Word가 설치되어 있으면 함께 만든다. 없으면 docx만 만들고 넘어간다.
+PDF가 없다고 실패로 보지 않는다.
+
+사용법:
+    python md_to_docx.py --md report/report.md --out report/report.docx
+"""
+
+import argparse
+import re
+import sys
+from pathlib import Path
+
+from docx import Document
+from docx.enum.section import WD_SECTION
+from docx.enum.table import WD_TABLE_ALIGNMENT
+from docx.enum.text import WD_ALIGN_PARAGRAPH
+from docx.oxml import OxmlElement
+from docx.oxml.ns import qn
+from docx.shared import Cm, Pt, RGBColor
+
+BODY_FONT = "맑은 고딕"
+MONO_FONT = "Consolas"
+INK = RGBColor(0x1A, 0x1A, 0x1A)
+MUTED = RGBColor(0x6B, 0x6B, 0x6B)
+
+# 변환하면서 찾지 못한 그림. 끝에 모아서 알린다.
+MISSING_IMAGES = []
+
+# 표와 그림의 설명 줄. '*표 1. ...*' 또는 '*그림 1. ...*' 한 줄짜리.
+# 이것을 알아보지 못하면 별표가 그대로 본문에 찍힌다.
+CAPTION_RE = re.compile(r"\*((?:표|그림)\s*\d+[.)]?\s.*?)\*")
+
+
+def set_font(run, name=BODY_FONT, size=10.5, bold=False, color=INK, italic=False):
+    run.font.name = name
+    run.font.size = Pt(size)
+    run.font.bold = bold
+    run.font.italic = italic
+    run.font.color.rgb = color
+    # 한글은 동아시아 글꼴 설정을 따로 해 주어야 한다.
+    run._element.rPr.rFonts.set(qn("w:eastAsia"), name)
+
+
+def add_field(paragraph, instruction):
+    """쪽 번호처럼 Word가 계산하는 항목을 넣는다."""
+    run = paragraph.add_run()
+    begin = OxmlElement("w:fldChar")
+    begin.set(qn("w:fldCharType"), "begin")
+    instr = OxmlElement("w:instrText")
+    instr.set(qn("xml:space"), "preserve")
+    instr.text = instruction
+    end = OxmlElement("w:fldChar")
+    end.set(qn("w:fldCharType"), "end")
+    for el in (begin, instr, end):
+        run._r.append(el)
+    return run
+
+
+def setup_page(doc, title):
+    section = doc.sections[0]
+    section.page_width = Cm(21.0)
+    section.page_height = Cm(29.7)
+    # 20쪽 제한이 빠듯하다. 보고서에 흔한 2.0 cm로 둔다. 더 좁히면 읽기
+    # 불편해지므로 여기까지만 한다.
+    for attr in ("top_margin", "bottom_margin"):
+        setattr(section, attr, Cm(2.0))
+    for attr in ("left_margin", "right_margin"):
+        setattr(section, attr, Cm(2.0))
+
+    header = section.header.paragraphs[0]
+    header.alignment = WD_ALIGN_PARAGRAPH.RIGHT
+    set_font(header.add_run(title), size=8.5, color=MUTED)
+
+    footer = section.footer.paragraphs[0]
+    footer.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    add_field(footer, "PAGE")
+    for run in footer.runs:
+        set_font(run, size=9, color=MUTED)
+
+
+def add_heading(doc, text, level):
+    sizes = {1: 16, 2: 13, 3: 11.5}
+    p = doc.add_paragraph()
+    p.paragraph_format.space_before = Pt(16 if level <= 2 else 10)
+    p.paragraph_format.space_after = Pt(6)
+    p.paragraph_format.keep_with_next = True
+    set_font(p.add_run(text), size=sizes.get(level, 11), bold=True)
+    return p
+
+
+def add_body(doc, text):
+    p = doc.add_paragraph()
+    p.paragraph_format.space_after = Pt(7)
+    p.paragraph_format.line_spacing = 1.45
+    # **굵게** 표기만 처리한다. 나머지 기호는 그대로 둔다.
+    for i, chunk in enumerate(re.split(r"\*\*(.+?)\*\*", text)):
+        if chunk:
+            set_font(p.add_run(chunk), bold=(i % 2 == 1))
+    return p
+
+
+def add_bullet(doc, text, ordered=False):
+    p = doc.add_paragraph(style="List Number" if ordered else "List Bullet")
+    p.paragraph_format.space_after = Pt(3)
+    for i, chunk in enumerate(re.split(r"\*\*(.+?)\*\*", text)):
+        if chunk:
+            set_font(p.add_run(chunk), bold=(i % 2 == 1))
+    return p
+
+
+def add_table(doc, rows):
+    header, body = rows[0], rows[1:]
+    table = doc.add_table(rows=len(rows), cols=len(header))
+    table.style = "Table Grid"
+    table.alignment = WD_TABLE_ALIGNMENT.CENTER
+    for c, cell_text in enumerate(header):
+        cell = table.cell(0, c)
+        cell.text = ""
+        set_font(cell.paragraphs[0].add_run(cell_text), size=9, bold=True)
+    for r, row in enumerate(body, 1):
+        for c in range(len(header)):
+            cell = table.cell(r, c)
+            cell.text = ""
+            value = row[c] if c < len(row) else ""
+            set_font(cell.paragraphs[0].add_run(value), size=9)
+    doc.add_paragraph().paragraph_format.space_after = Pt(4)
+    return table
+
+
+def add_caption(doc, text, space_after=12):
+    """표와 그림의 설명 줄. 본문보다 작게, 흐리게, 가운데로 둔다."""
+    cap = doc.add_paragraph()
+    cap.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    cap.paragraph_format.space_after = Pt(space_after)
+    set_font(cap.add_run(text), size=9, color=MUTED)
+    return cap
+
+
+def add_image(doc, path, caption, width_cm=17.0):
+    if not Path(path).exists():
+        # 그림이 빠진 PDF를 모르고 제출하는 일이 없도록 크게 알린다.
+        print(f"  !! 그림을 찾지 못했다 — {path}")
+        print(f"     마크다운의 경로는 report.md 가 있는 폴더 기준이다. "
+              f"'figures/fig1_route.png' 처럼 적는다.")
+        add_caption(doc, f"[그림 없음: {Path(path).name}]")
+        MISSING_IMAGES.append(Path(path).name)
+        return
+    p = doc.add_paragraph()
+    p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    p.add_run().add_picture(str(path), width=Cm(width_cm))
+    if caption:
+        add_caption(doc, caption)
+
+
+def read_caption(lines, i, require_star=True):
+    """설명 줄 '*표 1. ...*' 을 읽어 (글, 다음 줄 번호)로 돌려준다.
+
+    두 줄로 넘어간 설명도 한 덩어리로 묶는다. 설명이 아니면 (None, i)다.
+    require_star=False 는 그림 바로 아래 줄에만 쓴다. 별표 없이 '그림 1.'로
+    시작해도 설명으로 본다. 본문에서는 쓰지 않는다. "표 3에서 보듯"으로
+    시작하는 보통 문단까지 설명으로 삼키기 때문이다.
+    """
+    head = lines[i].strip()
+    pattern = r"\*(?:표|그림)\s*\d" if require_star else r"\*?(?:표|그림)\s*\d"
+    if not re.match(pattern, head):
+        return None, i
+    buf, j = [], i
+    while j < len(lines) and lines[j].strip():
+        buf.append(lines[j].strip())
+        closed = lines[j].rstrip().endswith("*")
+        j += 1
+        if closed:
+            break
+    return " ".join(buf).strip().strip("*").strip(), j
+
+
+def parse_table_block(lines, i):
+    """마크다운 표를 읽어 행 목록으로 돌려준다."""
+    rows = []
+    while i < len(lines) and lines[i].lstrip().startswith("|"):
+        cells = [c.strip() for c in lines[i].strip().strip("|").split("|")]
+        if not all(re.fullmatch(r":?-{2,}:?", c) for c in cells if c):
+            rows.append(cells)
+        i += 1
+    return rows, i
+
+
+def convert(md_path, out_path, base_dir, title):
+    # utf-8-sig로 읽어 파일 맨 앞의 BOM을 떼어 낸다. BOM이 남으면 첫 제목에
+    # 보이지 않는 문자가 섞여 들어간다.
+    lines = Path(md_path).read_text(encoding="utf-8-sig").splitlines()
+    doc = Document()
+    setup_page(doc, title)
+
+    i = 0
+    while i < len(lines):
+        line = lines[i]
+        stripped = line.strip()
+
+        if not stripped:
+            i += 1
+            continue
+
+        # 그림
+        m = re.match(r"!\[(.*?)\]\((.+?)\)", stripped)
+        if m:
+            caption, rel = m.group(1), m.group(2)
+            i += 1
+            # 바로 아래 줄이 '그림 N.'으로 시작하면 그것을 설명으로 쓴다.
+            # 빈 줄이 한 줄 끼어 있어도 설명으로 본다.
+            at = i + 1 if (i < len(lines) and not lines[i].strip()) else i
+            if at < len(lines):
+                found, after = read_caption(lines, at, require_star=False)
+                if found:
+                    caption, i = found, after
+            add_image(doc, (Path(base_dir) / rel).resolve(), caption)
+            continue
+
+        # 제목
+        m = re.match(r"(#{1,4})\s+(.*)", stripped)
+        if m:
+            add_heading(doc, m.group(2).strip(), len(m.group(1)))
+            i += 1
+            continue
+
+        # 표
+        if stripped.startswith("|"):
+            rows, i = parse_table_block(lines, i)
+            if rows:
+                add_table(doc, rows)
+            continue
+
+        # 표·그림 설명. 이 가지가 없으면 '*표 1. ...*' 의 별표가 본문 크기로
+        # 그대로 찍힌다. 표 가지 바로 뒤에 두어야 한다.
+        caption, after = read_caption(lines, i)
+        if caption:
+            add_caption(doc, caption, space_after=10)
+            i = after
+            continue
+
+        # 목록
+        m = re.match(r"[-*]\s+(.*)", stripped)
+        if m:
+            add_bullet(doc, m.group(1))
+            i += 1
+            continue
+        m = re.match(r"\d+\.\s+(.*)", stripped)
+        if m:
+            add_bullet(doc, m.group(1), ordered=True)
+            i += 1
+            continue
+
+        # 구분선
+        if re.fullmatch(r"-{3,}|\*{3,}", stripped):
+            i += 1
+            continue
+
+        # 본문. 이어지는 줄을 한 문단으로 묶는다.
+        buf = [stripped]
+        i += 1
+        while i < len(lines) and lines[i].strip() and not re.match(
+            r"(#{1,4}\s|\||[-*]\s|\d+\.\s|!\[)", lines[i].strip()
+        ):
+            buf.append(lines[i].strip())
+            i += 1
+        add_body(doc, " ".join(buf))
+
+    doc.save(out_path)
+    print(f"저장: {out_path}")
+    return out_path
+
+
+def to_pdf(docx_path):
+    """Word가 있으면 PDF로 내보낸다. 없으면 조용히 넘어간다."""
+    pdf_path = Path(docx_path).with_suffix(".pdf")
+    try:
+        import win32com.client
+    except ImportError:
+        print("  PDF 변환 건너뜀: pywin32가 없다")
+        return None
+    word = None
+    try:
+        word = win32com.client.Dispatch("Word.Application")
+        word.Visible = False
+        document = word.Documents.Open(str(Path(docx_path).resolve()))
+        # 쪽 번호 같은 필드를 갱신한 뒤 내보낸다.
+        document.Fields.Update()
+        document.ExportAsFixedFormat(str(pdf_path.resolve()), 17)
+        document.Close(False)
+        print(f"저장: {pdf_path}")
+        return pdf_path
+    except Exception as exc:
+        print(f"  PDF 변환 건너뜀: {exc}")
+        return None
+    finally:
+        if word is not None:
+            try:
+                word.Quit()
+            except Exception:
+                pass
+
+
+def main():
+    parser = argparse.ArgumentParser("md_to_docx")
+    parser.add_argument("--md", required=True)
+    parser.add_argument("--out", required=True)
+    parser.add_argument("--title", default="AI 신약 유기합성 기말 프로젝트")
+    parser.add_argument("--no-pdf", action="store_true")
+    args = parser.parse_args()
+
+    md = Path(args.md)
+    if not md.exists():
+        print(f"보고서 파일이 없다: {md}")
+        return 1
+    out = Path(args.out)
+    out.parent.mkdir(parents=True, exist_ok=True)
+
+    convert(md, out, md.parent, args.title)
+    if not args.no_pdf:
+        to_pdf(out)
+
+    if MISSING_IMAGES:
+        # 그림이 빠진 보고서는 가독성 30점의 근거가 통째로 사라진 보고서다.
+        # 조용히 끝내지 않는다.
+        print(f"\n!! 그림 {len(MISSING_IMAGES)}장을 넣지 못했다: "
+              f"{', '.join(MISSING_IMAGES)}")
+        print("   report.md 의 그림 경로를 'figures/<이름>.png' 로 고치고 다시 돌린다.")
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

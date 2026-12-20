@@ -1,0 +1,93 @@
+{
+  "analysis": "반응 중심의 3차원 접근성 (가산점 4.4~4.5)",
+  "method": {
+    "conformers": "RDKit ETKDG v3, seed 42, 최대 30개 생성 후 MMFF94 최적화. 겹치는 형태는 걸러지므로 실제로 나온 개수는 분자마다 다르다.",
+    "selection": "에너지가 낮은 쪽에서 최대 18개. 분자별 실제 개수는 각 결과의 conformers_used에 적었다.",
+    "probe_distance_A": 3.0,
+    "count_radius_A": 3.5,
+    "excluded": "반응 중심, 할로젠, 반응 중심과 직접 결합한 원자",
+    "note": "교안 4.5는 끊어질 결합의 반대쪽에서 보았다. 그 예시의 반응 중심은 에폭사이드의 sp3 탄소였고, 친핵체가 뒤쪽에서 들어오므로 그 방향이 맞았다. 그러나 아릴 할라이드의 반응 중심은 고리 위의 sp2 탄소여서, 결합의 반대쪽은 고리 안쪽을 가리킨다. 실제로 그 자리에서 가장 가까운 원자까지의 거리가 0.3 A 안팎으로 나와, 접근 지점이 분자 안에 들어가 있음을 확인했다. 따라서 이 반응에는 고리면에 수직인 방향을 쓴다. 팔라듐이 아릴 할라이드에 끼어들 때 실제로 다가가는 방향이기도 하다. probe_inside_molecule이 true인 값은 판정에 쓰지 않는다."
+  },
+  "results": {
+    "intermediate_CBr": {
+      "label": "중간체의 C-Br 자리 (2단계 반응 중심)",
+      "smiles": "Cc1ccc(Sc2ccccc2Br)c(C)c1",
+      "note": "브로민의 오르토 자리에 싸이오에터가 붙어 있다.",
+      "reaction_center_atom_index": 11,
+      "halogen_atom_index": 12,
+      "conformers_generated": 10,
+      "conformers_used": 10,
+      "perpendicular_to_ring": {
+        "mean_heavy_atoms_within_3.5A": 2.8,
+        "max_heavy_atoms": 4,
+        "min_heavy_atoms": 2,
+        "mean_nearest_distance_A": 2.12,
+        "min_nearest_distance_A": 1.25,
+        "probe_inside_molecule": false
+      },
+      "opposite_to_bond": {
+        "mean_heavy_atoms_within_3.5A": 3.0,
+        "max_heavy_atoms": 3,
+        "min_heavy_atoms": 3,
+        "mean_nearest_distance_A": 0.3,
+        "min_nearest_distance_A": 0.27,
+        "probe_inside_molecule": true
+      }
+    },
+    "reference_bromobenzene": {
+      "label": "브로모벤젠 (곁가지 없는 기준)",
+      "smiles": "Brc1ccccc1",
+      "note": "비교 기준. 아릴 브로마이드 가운데 가장 단순하다.",
+      "reaction_center_atom_index": 1,
+      "halogen_atom_index": 0,
+      "conformers_generated": 1,
+      "conformers_used": 1,
+      "perpendicular_to_ring": {
+        "mean_heavy_atoms_within_3.5A": 0.0,
+        "max_heavy_atoms": 0,
+        "min_heavy_atoms": 0,
+        "mean_nearest_distance_A": 3.7,
+        "min_nearest_distance_A": 3.7,
+        "probe_inside_molecule": false
+      },
+      "opposite_to_bond": {
+        "mean_heavy_atoms_within_3.5A": 3.0,
+        "max_heavy_atoms": 3,
+        "min_heavy_atoms": 3,
+        "mean_nearest_distance_A": 0.22,
+        "min_nearest_distance_A": 0.22,
+        "probe_inside_molecule": true
+      }
+    },
+    "step1_aryl_iodide": {
+      "label": "1-아이오도-2,4-다이메틸벤젠의 C-I 자리 (1단계 반응 중심)",
+      "smiles": "Cc1ccc(I)c(C)c1",
+      "note": "아이오딘의 오르토 자리에 메틸이 하나 있다.",
+      "reaction_center_atom_index": 4,
+      "halogen_atom_index": 5,
+      "conformers_generated": 1,
+      "conformers_used": 1,
+      "perpendicular_to_ring": {
+        "mean_heavy_atoms_within_3.5A": 0.0,
+        "max_heavy_atoms": 0,
+        "min_heavy_atoms": 0,
+        "mean_nearest_distance_A": 3.45,
+        "min_nearest_distance_A": 3.45,
+        "probe_inside_molecule": false
+      },
+      "opposite_to_bond": {
+        "mean_heavy_atoms_within_3.5A": 4.0,
+        "max_heavy_atoms": 4,
+        "min_heavy_atoms": 4,
+        "mean_nearest_distance_A": 0.26,
+        "min_nearest_distance_A": 0.26,
+        "probe_inside_molecule": true
+      }
+    }
+  },
+  "comparison": {
+    "intermediate_minus_bromobenzene_heavy_atoms": 2.8,
+    "verdict": "기준보다 가려져 있다"
+  },
+  "run_at": "2026-12-19T16:52:29.484272+00:00"
+}

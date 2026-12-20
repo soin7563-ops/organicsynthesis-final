@@ -1,0 +1,505 @@
+{
+  "analysis": "AiZynthFinder가 내놓은 경로 후보 전체",
+  "exported_route_count": 25,
+  "step_count_distribution": {
+    "1": 4,
+    "2": 21
+  },
+  "shortest_route_steps": 1,
+  "chosen_index": 7,
+  "chosen_rank_among_exported": 8,
+  "routes_with_pd_required_cn_step": 7,
+  "pd_required_route_indices": [
+    5,
+    7,
+    8,
+    9,
+    10,
+    11,
+    19
+  ],
+  "snar_route_indices": [
+    6,
+    20,
+    21,
+    22,
+    23,
+    24
+  ],
+  "selection": {
+    "how": "모델의 순위로 고르지 않았다. 사람이 화학으로 판단해 골랐다. 그 사실을 보고서에 밝힌다.",
+    "step_1_filter": "내보낸 경로 25개 가운데 4개는 1단계 경로다. 1단계 경로에는 아릴 할라이드와 아민을 잇는 단계가 없어 산출율 모델을 적용할 수 없다. 경로 길이만 보면 1단계가 짧지만, 이 프로젝트는 경로와 조건과 산출율을 모두 다루는 것이 목적이므로 2단계 경로에서 골랐다.",
+    "step_2_filter": "2단계 경로 21개 가운데 C-N 결합 단계가 팔라듐을 정말 필요로 하는 것은 7개다. 나머지는 C-N 형성 단계가 아예 없거나, 아릴 플루오라이드를 써서 팔라듐 없이 치환되는(SNAr) 경우다.",
+    "step_3_choice": "남은 7개 가운데 7번을 골랐다. 1단계가 아릴 아이오다이드와 싸이올을 잇는 반응이어서 싸이오에터를 만드는 가장 표준적인 조합이기 때문이다. 5번과 8번은 아릴기 공급원이 아닐린이라 싸이오에터를 만들려면 다이아조화를 따로 거쳐야 하는데 그 단계가 경로에 드러나 있지 않다. 19번은 7번과 출발물질이 같다.",
+    "alternatives_remain": "9번, 10번, 11번도 화학적으로 성립하는 경로다. 7번을 고른 것이 유일한 답은 아니다."
+  },
+  "routes": [
+    {
+      "steps": 1,
+      "leaves": [
+        "Cc1ccc(S)c(C)c1",
+        "Nc1ccccc1N1CCNCC1"
+      ],
+      "leaves_ko": [
+        "2,4-다이메틸벤젠싸이올",
+        "2-(피페라진-1-일)아닐린"
+      ],
+      "all_leaves_in_stock": true,
+      "cn_step_kind": "C-N 형성 단계 없음",
+      "pd_required_cn_step": false,
+      "index": 0,
+      "is_chosen": false,
+      "same_starting_materials_as_chosen": false
+    },
+    {
+      "steps": 1,
+      "leaves": [
+        "Cc1ccc(S)c(C)c1",
+        "Clc1ccccc1N1CCNCC1"
+      ],
+      "leaves_ko": [
+        "2,4-다이메틸벤젠싸이올",
+        "1-(2-클로로페닐)피페라진"
+      ],
+      "all_leaves_in_stock": true,
+      "cn_step_kind": "C-N 형성 단계 없음",
+      "pd_required_cn_step": false,
+      "index": 1,
+      "is_chosen": false,
+      "same_starting_materials_as_chosen": false
+    },
+    {
+      "steps": 1,
+      "leaves": [
+        "Cc1ccc(S)c(C)c1",
+        "Fc1ccccc1N1CCNCC1"
+      ],
+      "leaves_ko": [
+        "2,4-다이메틸벤젠싸이올",
+        "1-(2-플루오로페닐)피페라진"
+      ],
+      "all_leaves_in_stock": true,
+      "cn_step_kind": "C-N 형성 단계 없음",
+      "pd_required_cn_step": false,
+      "index": 2,
+      "is_chosen": false,
+      "same_starting_materials_as_chosen": false
+    },
+    {
+      "steps": 1,
+      "leaves": [
+        "Brc1ccccc1N1CCNCC1",
+        "Cc1ccc(S)c(C)c1"
+      ],
+      "leaves_ko": [
+        "1-(2-브로모페닐)피페라진",
+        "2,4-다이메틸벤젠싸이올"
+      ],
+      "all_leaves_in_stock": true,
+      "cn_step_kind": "C-N 형성 단계 없음",
+      "pd_required_cn_step": false,
+      "index": 3,
+      "is_chosen": false,
+      "same_starting_materials_as_chosen": false
+    },
+    {
+      "steps": 2,
+      "leaves": [
+        "Cc1ccc(N)c(C)c1",
+        "ClCCNCCCl",
+        "Nc1ccccc1S"
+      ],
+      "leaves_ko": [
+        "2,4-다이메틸아닐린",
+        "비스(2-클로로에틸)아민",
+        "2-아미노벤젠싸이올"
+      ],
+      "all_leaves_in_stock": true,
+      "cn_step_kind": "C-N 형성 단계 없음",
+      "pd_required_cn_step": false,
+      "index": 4,
+      "is_chosen": false,
+      "same_starting_materials_as_chosen": false
+    },
+    {
+      "steps": 2,
+      "leaves": [
+        "C1CNCCN1",
+        "Cc1ccc(N)c(C)c1",
+        "Sc1ccccc1Br"
+      ],
+      "leaves_ko": [
+        "피페라진",
+        "2,4-다이메틸아닐린",
+        "2-브로모벤젠싸이올"
+      ],
+      "all_leaves_in_stock": true,
+      "cn_step_kind": "진짜 BH (Pd 필요)",
+      "pd_required_cn_step": true,
+      "index": 5,
+      "is_chosen": false,
+      "same_starting_materials_as_chosen": false
+    },
+    {
+      "steps": 2,
+      "leaves": [
+        "C1CNCCN1",
+        "Cc1ccc(N)c(C)c1",
+        "Fc1ccccc1S"
+      ],
+      "leaves_ko": [
+        "피페라진",
+        "2,4-다이메틸아닐린",
+        "2-플루오로벤젠싸이올"
+      ],
+      "all_leaves_in_stock": true,
+      "cn_step_kind": "SNAr (활성 아릴할라이드 + N-H, Pd 불필요)",
+      "pd_required_cn_step": false,
+      "index": 6,
+      "is_chosen": false,
+      "same_starting_materials_as_chosen": false
+    },
+    {
+      "steps": 2,
+      "leaves": [
+        "C1CNCCN1",
+        "Cc1ccc(I)c(C)c1",
+        "Sc1ccccc1Br"
+      ],
+      "leaves_ko": [
+        "피페라진",
+        "1-아이오도-2,4-다이메틸벤젠",
+        "2-브로모벤젠싸이올"
+      ],
+      "all_leaves_in_stock": true,
+      "cn_step_kind": "진짜 BH (Pd 필요)",
+      "pd_required_cn_step": true,
+      "index": 7,
+      "is_chosen": true,
+      "same_starting_materials_as_chosen": true
+    },
+    {
+      "steps": 2,
+      "leaves": [
+        "C1CNCCN1",
+        "Cc1ccc(N)c(C)c1",
+        "Sc1ccccc1Br"
+      ],
+      "leaves_ko": [
+        "피페라진",
+        "2,4-다이메틸아닐린",
+        "2-브로모벤젠싸이올"
+      ],
+      "all_leaves_in_stock": true,
+      "cn_step_kind": "진짜 BH (Pd 필요)",
+      "pd_required_cn_step": true,
+      "index": 8,
+      "is_chosen": false,
+      "same_starting_materials_as_chosen": false
+    },
+    {
+      "steps": 2,
+      "leaves": [
+        "C1CNCCN1",
+        "Cc1ccc(Br)c(C)c1",
+        "Sc1ccccc1Br"
+      ],
+      "leaves_ko": [
+        "피페라진",
+        "1-브로모-2,4-다이메틸벤젠",
+        "2-브로모벤젠싸이올"
+      ],
+      "all_leaves_in_stock": true,
+      "cn_step_kind": "진짜 BH (Pd 필요)",
+      "pd_required_cn_step": true,
+      "index": 9,
+      "is_chosen": false,
+      "same_starting_materials_as_chosen": false
+    },
+    {
+      "steps": 2,
+      "leaves": [
+        "C1CNCCN1",
+        "Cc1ccc(S)c(C)c1",
+        "Nc1ccccc1Br"
+      ],
+      "leaves_ko": [
+        "피페라진",
+        "2,4-다이메틸벤젠싸이올",
+        "2-브로모아닐린"
+      ],
+      "all_leaves_in_stock": true,
+      "cn_step_kind": "진짜 BH (Pd 필요)",
+      "pd_required_cn_step": true,
+      "index": 10,
+      "is_chosen": false,
+      "same_starting_materials_as_chosen": false
+    },
+    {
+      "steps": 2,
+      "leaves": [
+        "Brc1ccccc1Br",
+        "C1CNCCN1",
+        "Cc1ccc(S)c(C)c1"
+      ],
+      "leaves_ko": [
+        "1,2-다이브로모벤젠",
+        "피페라진",
+        "2,4-다이메틸벤젠싸이올"
+      ],
+      "all_leaves_in_stock": true,
+      "cn_step_kind": "진짜 BH (Pd 필요)",
+      "pd_required_cn_step": true,
+      "index": 11,
+      "is_chosen": false,
+      "same_starting_materials_as_chosen": false
+    },
+    {
+      "steps": 2,
+      "leaves": [
+        "Cc1ccc(I)c(C)c1",
+        "ClCCNCCCl",
+        "Nc1ccccc1S"
+      ],
+      "leaves_ko": [
+        "1-아이오도-2,4-다이메틸벤젠",
+        "비스(2-클로로에틸)아민",
+        "2-아미노벤젠싸이올"
+      ],
+      "all_leaves_in_stock": true,
+      "cn_step_kind": "C-N 형성 단계 없음",
+      "pd_required_cn_step": false,
+      "index": 12,
+      "is_chosen": false,
+      "same_starting_materials_as_chosen": false
+    },
+    {
+      "steps": 2,
+      "leaves": [
+        "Cc1ccc(Cl)c(C)c1",
+        "ClCCNCCCl",
+        "Nc1ccccc1S"
+      ],
+      "leaves_ko": [
+        "1-클로로-2,4-다이메틸벤젠",
+        "비스(2-클로로에틸)아민",
+        "2-아미노벤젠싸이올"
+      ],
+      "all_leaves_in_stock": true,
+      "cn_step_kind": "C-N 형성 단계 없음",
+      "pd_required_cn_step": false,
+      "index": 13,
+      "is_chosen": false,
+      "same_starting_materials_as_chosen": false
+    },
+    {
+      "steps": 2,
+      "leaves": [
+        "Cc1ccc(F)c(C)c1",
+        "ClCCNCCCl",
+        "Nc1ccccc1S"
+      ],
+      "leaves_ko": [
+        "1-플루오로-2,4-다이메틸벤젠",
+        "비스(2-클로로에틸)아민",
+        "2-아미노벤젠싸이올"
+      ],
+      "all_leaves_in_stock": true,
+      "cn_step_kind": "C-N 형성 단계 없음",
+      "pd_required_cn_step": false,
+      "index": 14,
+      "is_chosen": false,
+      "same_starting_materials_as_chosen": false
+    },
+    {
+      "steps": 2,
+      "leaves": [
+        "Cc1ccc(S)c(C)c1",
+        "ClCCNCCCl",
+        "Nc1ccccc1I"
+      ],
+      "leaves_ko": [
+        "2,4-다이메틸벤젠싸이올",
+        "비스(2-클로로에틸)아민",
+        "2-아이오도아닐린"
+      ],
+      "all_leaves_in_stock": true,
+      "cn_step_kind": "C-N 형성 단계 없음",
+      "pd_required_cn_step": false,
+      "index": 15,
+      "is_chosen": false,
+      "same_starting_materials_as_chosen": false
+    },
+    {
+      "steps": 2,
+      "leaves": [
+        "Cc1ccc(S)c(C)c1",
+        "ClCCNCCCl",
+        "Nc1ccccc1Cl"
+      ],
+      "leaves_ko": [
+        "2,4-다이메틸벤젠싸이올",
+        "비스(2-클로로에틸)아민",
+        "2-클로로아닐린"
+      ],
+      "all_leaves_in_stock": true,
+      "cn_step_kind": "C-N 형성 단계 없음",
+      "pd_required_cn_step": false,
+      "index": 16,
+      "is_chosen": false,
+      "same_starting_materials_as_chosen": false
+    },
+    {
+      "steps": 2,
+      "leaves": [
+        "Cc1ccc(S)c(C)c1",
+        "ClCCNCCCl",
+        "Nc1ccccc1F"
+      ],
+      "leaves_ko": [
+        "2,4-다이메틸벤젠싸이올",
+        "비스(2-클로로에틸)아민",
+        "2-플루오로아닐린"
+      ],
+      "all_leaves_in_stock": true,
+      "cn_step_kind": "C-N 형성 단계 없음",
+      "pd_required_cn_step": false,
+      "index": 17,
+      "is_chosen": false,
+      "same_starting_materials_as_chosen": false
+    },
+    {
+      "steps": 2,
+      "leaves": [
+        "Cc1ccc(I)c(C)c1",
+        "ClCCNCCCl",
+        "Nc1ccccc1S"
+      ],
+      "leaves_ko": [
+        "1-아이오도-2,4-다이메틸벤젠",
+        "비스(2-클로로에틸)아민",
+        "2-아미노벤젠싸이올"
+      ],
+      "all_leaves_in_stock": true,
+      "cn_step_kind": "C-N 형성 단계 없음",
+      "pd_required_cn_step": false,
+      "index": 18,
+      "is_chosen": false,
+      "same_starting_materials_as_chosen": false
+    },
+    {
+      "steps": 2,
+      "leaves": [
+        "C1CNCCN1",
+        "Cc1ccc(I)c(C)c1",
+        "Sc1ccccc1Br"
+      ],
+      "leaves_ko": [
+        "피페라진",
+        "1-아이오도-2,4-다이메틸벤젠",
+        "2-브로모벤젠싸이올"
+      ],
+      "all_leaves_in_stock": true,
+      "cn_step_kind": "진짜 BH (Pd 필요)",
+      "pd_required_cn_step": true,
+      "index": 19,
+      "is_chosen": false,
+      "same_starting_materials_as_chosen": true
+    },
+    {
+      "steps": 2,
+      "leaves": [
+        "C1CNCCN1",
+        "Cc1ccc(I)c(C)c1",
+        "Fc1ccccc1S"
+      ],
+      "leaves_ko": [
+        "피페라진",
+        "1-아이오도-2,4-다이메틸벤젠",
+        "2-플루오로벤젠싸이올"
+      ],
+      "all_leaves_in_stock": true,
+      "cn_step_kind": "SNAr (활성 아릴할라이드 + N-H, Pd 불필요)",
+      "pd_required_cn_step": false,
+      "index": 20,
+      "is_chosen": false,
+      "same_starting_materials_as_chosen": false
+    },
+    {
+      "steps": 2,
+      "leaves": [
+        "C1CNCCN1",
+        "Cc1ccc(S)c(C)c1",
+        "Fc1ccccc1I"
+      ],
+      "leaves_ko": [
+        "피페라진",
+        "2,4-다이메틸벤젠싸이올",
+        "1-플루오로-2-아이오도벤젠"
+      ],
+      "all_leaves_in_stock": true,
+      "cn_step_kind": "SNAr (활성 아릴할라이드 + N-H, Pd 불필요)",
+      "pd_required_cn_step": false,
+      "index": 21,
+      "is_chosen": false,
+      "same_starting_materials_as_chosen": false
+    },
+    {
+      "steps": 2,
+      "leaves": [
+        "C1CNCCN1",
+        "Cc1ccc(Br)c(C)c1",
+        "Fc1ccccc1S"
+      ],
+      "leaves_ko": [
+        "피페라진",
+        "1-브로모-2,4-다이메틸벤젠",
+        "2-플루오로벤젠싸이올"
+      ],
+      "all_leaves_in_stock": true,
+      "cn_step_kind": "SNAr (활성 아릴할라이드 + N-H, Pd 불필요)",
+      "pd_required_cn_step": false,
+      "index": 22,
+      "is_chosen": false,
+      "same_starting_materials_as_chosen": false
+    },
+    {
+      "steps": 2,
+      "leaves": [
+        "C1CNCCN1",
+        "Cc1ccc(F)c(C)c1",
+        "Fc1ccccc1S"
+      ],
+      "leaves_ko": [
+        "피페라진",
+        "1-플루오로-2,4-다이메틸벤젠",
+        "2-플루오로벤젠싸이올"
+      ],
+      "all_leaves_in_stock": true,
+      "cn_step_kind": "SNAr (활성 아릴할라이드 + N-H, Pd 불필요)",
+      "pd_required_cn_step": false,
+      "index": 23,
+      "is_chosen": false,
+      "same_starting_materials_as_chosen": false
+    },
+    {
+      "steps": 2,
+      "leaves": [
+        "C1CNCCN1",
+        "Cc1ccc(S)c(C)c1",
+        "Nc1ccccc1F"
+      ],
+      "leaves_ko": [
+        "피페라진",
+        "2,4-다이메틸벤젠싸이올",
+        "2-플루오로아닐린"
+      ],
+      "all_leaves_in_stock": true,
+      "cn_step_kind": "SNAr (활성 아릴할라이드 + N-H, Pd 불필요)",
+      "pd_required_cn_step": false,
+      "index": 24,
+      "is_chosen": false,
+      "same_starting_materials_as_chosen": false
+    }
+  ]
+}
