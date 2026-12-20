@@ -60,6 +60,17 @@ WARN_CHARS = 16000       # 약 17.5쪽. 여기를 넘으면 줄일 자리가 있
 MAX_CHARS = 17500        # 약 19쪽. 20쪽 제한에 한 쪽을 남긴다.
 MAX_TABLE_ROWS = 150     # 표 머리와 구분선을 포함한 줄 수
 
+# 절별 목표 글자 수. 합계 15,000자. SKILL.md 5절과 같은 값이다.
+# 총량만 알려 주면 어디를 줄여야 할지 알 수 없어, 절마다 따로 센다.
+SECTION_BUDGET = {
+    "요약": 500,
+    "1": 900, "2": 2200, "3": 2100, "4": 1500,
+    "5": 2300, "6": 1500, "7": 3000, "8": 400,
+    "참고": 600,
+}
+# 목표의 몇 배까지 봐주는가. 절 하나가 1.5배를 넘으면 그 절을 줄인다.
+SECTION_SLACK = 1.5
+
 
 def compares_scores(sentence):
     if "점수" not in sentence and "score" not in sentence.lower():
@@ -244,6 +255,30 @@ def main():
             f"쪽수를 채울 까닭은 없다. "
             f"같은 말을 두 번 한 자리와 늘여 쓴 자리를 줄인다"
         ))
+    # 6-2-2. 절마다 따로 센다. 총량만 알려 주면 어디를 줄일지 알 수 없다.
+    sections, cur = {}, None
+    for line in lines:
+        m = re.match(r"^##\s+(?:(\d+)\.|(요약|참고))", line.strip())
+        if m:
+            cur = m.group(1) or m.group(2)
+            sections.setdefault(cur, 0)
+            continue
+        if cur:
+            sections[cur] += len(line)
+
+    over = []
+    for name, budget in SECTION_BUDGET.items():
+        got = sections.get(name, 0)
+        if got > budget * SECTION_SLACK:
+            over.append((name, got, budget))
+    for name, got, budget in over:
+        label = name if name in ("요약", "참고") else f"{name}절"
+        problems.append((
+            0, "절이 너무 길다",
+            f"{label} {got:,}자 — 목표 {budget:,}자의 {got / budget:.1f}배. "
+            f"표와 그림은 두고 줄글을 줄인다"
+        ))
+
     if table_rows > MAX_TABLE_ROWS:
         problems.append((
             0, "표가 너무 많다",
@@ -365,7 +400,16 @@ def main():
     print(f"대조 자료: {args.results}")
     print(f"허용 수치 {len(allowed)}개를 모았다.")
     print(f"분량 {len(text):,}자 (공백 빼고 {body_chars:,}자) — 약 {est_pages}쪽, "
-          f"표 {table_rows}행\n")
+          f"표 {table_rows}행")
+    if sections:
+        print("절별 글자 수 (목표 대비):")
+        for name, budget in SECTION_BUDGET.items():
+            got = sections.get(name, 0)
+            label = name if name in ("요약", "참고") else f"{name}절"
+            mark = "  <-- 줄인다" if got > budget * SECTION_SLACK else ""
+            print(f"   {label:>4}  {got:>6,} / {budget:>6,}자"
+                  f"  ({got / budget:.1f}배){mark}")
+    print()
 
     if not problems:
         print("점검 통과. 지적 사항 없음.")
