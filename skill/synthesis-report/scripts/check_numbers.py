@@ -94,6 +94,21 @@ SECTION_FLOOR = 0.35   # 예산의 35 % 에 못 미치면 쓴 것이 아니라 �
 # 거의 표로 이루어진 절. 줄글이 몇 줄뿐인 것이 정상이라 미달 검사에서 뺀다.
 TABLE_SECTIONS = {"참고"}
 
+# 절마다 적어도 몇 개의 표가 있어야 하는가.
+#   표와 그림은 가독성 30점의 조건이다. 그런데 분량에서 뺐다고 안심할 수 없다.
+#   실제로 2판에서 모델이 5절의 표 셋을 통째로 줄글에 녹여 버렸고, 검사기는
+#   번호만 보고 있어서 '통과'라고 했다. 있어야 할 것이 있는지를 따로 센다.
+MIN_TABLES = {"1": 1, "2": 2, "3": 2, "4": 2, "5": 3, "참고": 1}
+
+# 그림은 넉 장이고, 저마다 들어갈 절이 정해져 있다. 한 장을 두 절에 쓰거나
+# 한 장을 빠뜨리면 지적한다. 2판은 fig1 을 1절과 2절에 두 번 넣었다.
+FIGURE_HOME = {
+    "figures/fig1_route.png": "2",
+    "figures/fig2_conditions.png": "3",
+    "figures/fig3_yields.png": "4",
+    "figures/fig4_extra.png": "5",
+}
+
 
 def compares_scores(sentence):
     if "점수" not in sentence and "score" not in sentence.lower():
@@ -297,6 +312,55 @@ def main():
             continue
         if cur and is_prose(line):
             sections[cur] += len(line)
+
+    # 표가 절마다 있는지. 그림이 제자리에 한 번씩 있는지.
+    sec_tables, sec_figs, cur2, intab = {}, {}, None, False
+    for line in lines:
+        s = line.strip()
+        m = re.match(r"^(?:##\s+(?:(\d+)\.|(요약|참고)))", s)
+        if m:
+            cur2 = m.group(1) or m.group(2)
+            intab = False
+            continue
+        if s.startswith("|"):
+            if not intab and cur2:
+                sec_tables[cur2] = sec_tables.get(cur2, 0) + 1
+            intab = True
+            continue
+        intab = False
+        fm = re.match(r"^!\[.*?\]\((.+?)\)", s)
+        if fm and cur2:
+            sec_figs.setdefault(fm.group(1).replace("\\", "/"), []).append(cur2)
+
+    for name, least in MIN_TABLES.items():
+        got = sec_tables.get(name, 0)
+        if got < least:
+            label = name if name in ("요약", "참고") else f"{name}절"
+            problems.append((
+                0, "표가 모자란다",
+                f"{label} 표 {got}개 — 적어도 {least}개는 있어야 한다. "
+                f"표는 가독성 배점이 걸린 항목이다. 줄글로 녹이지 말고 표로 둔다"
+            ))
+
+    for path, home in FIGURE_HOME.items():
+        where = sec_figs.get(path, [])
+        if not where:
+            problems.append((0, "그림이 빠졌다",
+                             f"{path} 가 어디에도 없다. {home}절에 넣는다"))
+        elif len(where) > 1:
+            problems.append((
+                0, "그림을 두 번 썼다",
+                f"{path} 가 {', '.join(w + '절' for w in where)} 에 들어갔다. "
+                f"{home}절에 한 번만 쓴다"
+            ))
+        elif where[0] != home:
+            problems.append((0, "그림이 엉뚱한 절에 있다",
+                             f"{path} 가 {where[0]}절에 있다. {home}절이 제자리다"))
+
+    for path in sec_figs:
+        if path not in FIGURE_HOME:
+            problems.append((0, "모르는 그림",
+                             f"{path} — 미리 만들어 둔 그림 넉 장 말고는 쓰지 않는다"))
 
     for name, budget in SECTION_BUDGET.items():
         got = sections.get(name, 0)
