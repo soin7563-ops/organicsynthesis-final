@@ -6,3 +6,5 @@ Thumbs.db
 
 # 중계기 기록은 report/ 로 옮긴 것만 커밋한다. 루트의 사본은 제외한다.
 /generation_log.txt
+# Solar가 쓰는 중인 파일과 임시 스크립트. 완성되면 따로 올린다.
+/debug_check.py
