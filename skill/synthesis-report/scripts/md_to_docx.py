@@ -23,6 +23,12 @@ from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 from docx.shared import Cm, Pt, RGBColor
 
+# 20쪽 제한은 공지의 하드 조건이다. 기본 서식으로 넘치면 --compact 로
+# 글꼴과 줄간격만 조인다. 보고서 글은 건드리지 않는다.
+BODY_SIZE = 10.5
+LINE_SPACING = 1.45
+PAGE_LIMIT = 20
+
 BODY_FONT = "맑은 고딕"
 MONO_FONT = "Consolas"
 INK = RGBColor(0x1A, 0x1A, 0x1A)
@@ -36,9 +42,9 @@ MISSING_IMAGES = []
 CAPTION_RE = re.compile(r"\*((?:표|그림)\s*\d+[.)]?\s.*?)\*")
 
 
-def set_font(run, name=BODY_FONT, size=10.5, bold=False, color=INK, italic=False):
+def set_font(run, name=BODY_FONT, size=None, bold=False, color=INK, italic=False):
     run.font.name = name
-    run.font.size = Pt(size)
+    run.font.size = Pt(BODY_SIZE if size is None else size)
     run.font.bold = bold
     run.font.italic = italic
     run.font.color.rgb = color
@@ -96,7 +102,7 @@ def add_heading(doc, text, level):
 def add_body(doc, text):
     p = doc.add_paragraph()
     p.paragraph_format.space_after = Pt(7)
-    p.paragraph_format.line_spacing = 1.45
+    p.paragraph_format.line_spacing = LINE_SPACING
     # **굵게** 표기만 처리한다. 나머지 기호는 그대로 둔다.
     for i, chunk in enumerate(re.split(r"\*\*(.+?)\*\*", text)):
         if chunk:
@@ -275,6 +281,33 @@ def convert(md_path, out_path, base_dir, title):
     return out_path
 
 
+def count_pages(docx_path):
+    """Word 에게 쪽수를 직접 물어본다. 글자 수로 어림하지 않는다."""
+    try:
+        import win32com.client
+    except ImportError:
+        return None
+    word = None
+    try:
+        word = win32com.client.Dispatch("Word.Application")
+        word.Visible = False
+        d = word.Documents.Open(str(Path(docx_path).resolve()))
+        d.Repaginate()
+        pages = d.ComputeStatistics(2)   # 2 = wdStatisticPages
+        words = d.ComputeStatistics(0)   # 0 = wdStatisticWords
+        d.Close(False)
+        return pages, words
+    except Exception as exc:
+        print(f"  쪽수를 세지 못했다: {exc}")
+        return None
+    finally:
+        if word is not None:
+            try:
+                word.Quit()
+            except Exception:
+                pass
+
+
 def to_pdf(docx_path):
     """Word가 있으면 PDF로 내보낸다. 없으면 조용히 넘어간다."""
     pdf_path = Path(docx_path).with_suffix(".pdf")
@@ -311,7 +344,14 @@ def main():
     parser.add_argument("--out", required=True)
     parser.add_argument("--title", default="AI 신약 유기합성 기말 프로젝트")
     parser.add_argument("--no-pdf", action="store_true")
+    parser.add_argument("--compact", action="store_true",
+                        help="20쪽을 넘을 때. 글꼴 10pt, 줄간격 1.30으로 조인다")
     args = parser.parse_args()
+
+    global BODY_SIZE, LINE_SPACING
+    if args.compact:
+        BODY_SIZE, LINE_SPACING = 10.0, 1.30
+        print("조인 서식으로 만든다 (10pt / 줄간격 1.30)")
 
     md = Path(args.md)
     if not md.exists():
@@ -321,6 +361,25 @@ def main():
     out.parent.mkdir(parents=True, exist_ok=True)
 
     convert(md, out, md.parent, args.title)
+
+    # 쪽수는 Word 에게 물어본다. 20쪽은 공지의 하드 조건이라 어림하면 안 된다.
+    stat = count_pages(out)
+    if stat:
+        pages, words = stat
+        print(f"쪽수 {pages}쪽 / 낱말 {words:,}개  (상한 {PAGE_LIMIT}쪽)")
+        if pages > PAGE_LIMIT:
+            over = pages - PAGE_LIMIT
+            print(f"  !! {over}쪽 넘었다.")
+            if not args.compact:
+                print("     먼저 --compact 를 붙여 다시 돌려 본다. 글은 그대로 두고")
+                print("     글꼴과 줄간격만 조인다. 보통 두세 쪽이 줄어든다.")
+            else:
+                print("     조인 서식으로도 넘쳤다. 보고서를 줄여야 한다.")
+                print("     보고서 글을 직접 고치지 말고 SKILL.md의 분량 지시를")
+                print("     다듬어 다시 생성한다.")
+    else:
+        print("쪽수를 세지 못했다 (Word 없음). PDF를 열어 직접 확인한다.")
+
     if not args.no_pdf:
         to_pdf(out)
 
