@@ -158,8 +158,21 @@ CELL_PAD = 0.50          # 칸 좌우 안쪽 여백
 TOKEN_SAFETY = 1.10      # 낱말이 끊기지 않게 두는 여유
 
 
+# 너비 0 공백. 여기서 줄을 바꿔도 된다고 Word 에게 알리는 글자이며 찍히지
+# 않는다. 'aryl_thioether_formation_from_aryl_iodide' 같은 기계 식별자는
+# 공백이 없어서, 칸보다 길면 Word 가 글자 한가운데를 끊는다. 실제로
+# 'from_a / ryl_iodide' 로 갈라졌다. 밑줄 뒤에서 끊기게 한다.
+ZWSP = "\u200b"
+
+
+def breakable(s):
+    """기계 식별자가 단어 한가운데서 끊기지 않게 밑줄 뒤에 숨은 틈을 둔다."""
+    return s.replace("_", "_" + ZWSP) if "_" in s else s
+
+
 def _text_cm(s):
     """글이 한 줄로 차지하는 폭을 cm 로 어림한다."""
+    s = s.replace(ZWSP, "")          # 숨은 틈은 폭이 없다
     ko = sum(1 for c in s if ord(c) > 0x2000)
     return ko * CH_KO + (len(s) - ko) * CH_EN
 
@@ -220,11 +233,11 @@ def add_rich(para, text, size):
         if not part:
             continue
         if part.startswith("**") and part.endswith("**"):
-            set_font(para.add_run(part[2:-2]), size=size, bold=True)
+            set_font(para.add_run(breakable(part[2:-2])), size=size, bold=True)
         elif part.startswith("`") and part.endswith("`"):
-            set_font(para.add_run(part[1:-1]), name=MONO_FONT, size=size - 0.5)
+            set_font(para.add_run(breakable(part[1:-1])), name=MONO_FONT, size=size - 0.5)
         else:
-            set_font(para.add_run(part), size=size)
+            set_font(para.add_run(breakable(part)), size=size)
 
 
 def _keep_rows_whole(table):
@@ -563,13 +576,17 @@ def main():
     parser.add_argument("--title", default="AI 신약 유기합성 기말 프로젝트")
     parser.add_argument("--no-pdf", action="store_true")
     parser.add_argument("--compact", action="store_true",
-                        help="20쪽을 넘을 때. 글꼴 10pt, 줄간격 1.30으로 조인다")
+                        help="20쪽을 넘을 때. 글꼴 10pt, 줄간격 1.10으로 조인다")
     args = parser.parse_args()
 
     global BODY_SIZE, LINE_SPACING
     if args.compact:
-        BODY_SIZE, LINE_SPACING = 10.0, 1.30
-        print("조인 서식으로 만든다 (10pt / 줄간격 1.30)")
+        # 한 번 어긋났던 자리다. 기본 줄간격을 1.45 에서 1.20 까지 줄이는
+        # 동안 여기만 1.30 으로 남아 있어서, --compact 가 오히려 줄간격을
+        # 늘렸다. 조이라고 했는데 더 느슨해지면 알아차리기 어렵다.
+        BODY_SIZE = min(10.0, BODY_SIZE)
+        LINE_SPACING = min(1.10, LINE_SPACING)
+        print(f"조인 서식으로 만든다 ({BODY_SIZE}pt / 줄간격 {LINE_SPACING})")
 
     md = Path(args.md)
     if not md.exists():

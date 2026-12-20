@@ -50,7 +50,7 @@ VAGUE_PAIR = re.compile(r"(?<![가-힣])두 모델")
 # 지적한다.
 COMPARISON_WORDS = ("보다", "대비", "비교", "더 높", "더 낮", "우수", "앞선", "나은", "우위")
 
-FIGURES = ["fig1_route", "fig2_conditions", "fig3_yields", "fig4_extra"]
+
 
 # 분량. 그림 네 장을 넣고 맑은 고딕으로 변환해 쪽수를 직접 세어 얻은 값이다.
 # 19,197자가 21쪽이었다.
@@ -117,6 +117,10 @@ FIGURE_HOME = {
 # 보여 주고 고른 것을 뒤에 둔다. 결과를 먼저 들이밀면 '7번'이 어디서 나온
 # 번호인지 알 수 없다.
 FIGURE_ORDER = ["figures/fig1_funnel.png", "figures/fig2_route.png"]
+
+# 그림 이름을 두 군데 적지 않는다. 한 번 어긋나서, 이름을 바꾼 뒤에도 옛
+# 목록이 남아 멀쩡히 들어 있는 그림을 '없다'고 했다. FIGURE_HOME 하나만 고친다.
+FIGURES = [Path(f).stem for f in FIGURE_HOME]
 
 
 def compares_scores(sentence):
