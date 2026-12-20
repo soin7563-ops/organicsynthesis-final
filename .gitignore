@@ -9,3 +9,7 @@ Thumbs.db
 # Solar가 쓰는 중인 파일과 임시 스크립트. 완성되면 따로 올린다.
 /debug_*.py
 /tmp_*.py
+
+# Word 가 PDF 를 내보내며 남기는 임시 파일
+mso*.tmp
+~$*.docx
